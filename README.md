@@ -2,6 +2,8 @@
 
 Implementação das US24 (SCRUM-63), US29 (SCRUM-68) e US36 (SCRUM-75) nos serviços existentes.
 
+A US42 (SCRUM-81) acrescenta dispositivos por conta, pareamento seguro, contrato v2, leituras assíncronas e notificações Web/Mobile. Consulte o [guia da plataforma](docs/us42-platform.md) e o [relatório com PRs, testes, publicações e pendências](docs/us42-delivery-report.md).
+
 `ESP32/Wokwi → HTTP Function → Queue Storage → Queue Trigger → LoginAPICeos → MongoDB Atlas → REST`
 
 O fluxo publicado foi validado: ingestão, consumo, persistência, consulta, duplicatas, poison e replay.
@@ -14,6 +16,7 @@ O Consumer está habilitado; as filas principal e poison terminaram vazias.
 - Storage: `stceosiotv0kc1f`; fila principal: `ceos-iot-medicoes`.
 - Poison: `ceos-iot-medicoes-poison`, criada automaticamente pelo host.
 - Ingestão: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura`.
+- Ingestão v2: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements`, com credencial própria do dispositivo.
 - Backend: `https://loginapiceos.onrender.com`; consultas JWT em `/iot/measurements`.
 
 A infraestrutura já existe. Não executar Terraform apply/destroy/import, criar recursos
