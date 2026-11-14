@@ -137,7 +137,7 @@ Exemplo em [firmware/esp32-ceos](../firmware/esp32-ceos). Copie config.h.example
 
 Cadastre os quatro sensores com os IDs do modelo meteorológico da interface. Copie o token exibido uma vez e execute o pareamento no dispositivo. Remova o token de provisionamento do código depois de consumido; a credencial retornada fica em NVS. Para rotação, gere outro token e apague apenas a credencial CEOS antiga do NVS antes de parear novamente. Projetos Wokwi públicos não devem conter nenhuma credencial ativa; provisionamento em ambiente privado é obrigatório.
 
-O exemplo demonstra o adaptador ESP32, não comprova compatibilidade de todo hardware/firmware. A compilação e teste físico devem constar nas evidências antes de afirmar validação no equipamento.
+O exemplo foi compilado para esp32:esp32:esp32 com Arduino CLI1.6.0, core ESP32 3.3.12 e ArduinoJson7.4.3. [Evidência de compilação](us42-firmware-compile.json). Usou apenas placeholders do config.h.example, 1.069.600 bytes de programa e 50.464 bytes de RAM. O exemplo demonstra o adaptador ESP32; compilação não comprova execução física, certificados configurados ou compatibilidade de todo hardware.
 
 ## Web e Mobile
 
@@ -187,4 +187,4 @@ Evidência do runtime: [us42-runtime-evidence.json](../functions/test/integratio
 | SCRUM-402 ST42.09 validar duas plataformas | Testes automatizados e builds; revisão visual Web/nativa e hardware devem ser registrados separadamente quando executados |
 | SCRUM-403 ST42.10 documentação | Este guia, contratos no código, firmware parametrizado e evidências locais |
 
-Extensões além da US42 original: IoTDevice, provisionamento/rotação, v2 variável, outbox/claims, IoTReadRequest, correlação, limites/rate limiting, notificações persistentes globais e migração explícita. Não fechar outras histórias. A ausência de uma validação visual/hardware/produção não deve ser convertida em conclusão integral do Jira.
+Extensões além da US42 original: IoTDevice, provisionamento/rotação, v2 variável, outbox/claims, IoTReadRequest, correlação, limites/rate limiting, notificações persistentes globais e migração explícita. Dispositivos desvinculados com medições próprias aparecem como ARCHIVED/historyOnly: o histórico continua acessível e não reativa a credencial nem comandos. Não fechar outras histórias. A ausência de uma validação visual/hardware/produção não deve ser convertida em conclusão integral do Jira. [Relatório da entrega e pendências](us42-delivery-report.md).

@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-14T17:14:05.150Z",
+  "queues": [
+    {
+      "name": "ceos-iot-medicoes",
+      "count": 0
+    },
+    {
+      "name": "ceos-iot-medicoes-poison",
+      "count": 0
+    }
+  ]
+}

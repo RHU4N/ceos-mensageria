@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-14T17:38:41.8588909Z",
+  "compiled": true,
+  "hardwareTested": false,
+  "fqbn": "esp32:esp32:esp32",
+  "arduinoJson": "7.4.3",
+  "cli": "1.6.0",
+  "esp32": "3.3.12",
+  "programBytes": 1069600,
+  "ramBytes": 50464,
+  "dht": "1.4.7",
+  "bmp085": "1.2.4",
+  "configuration": "config.h.example placeholders; no live credentials or hardware"
+}
