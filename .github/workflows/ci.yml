@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: RHU4N/LoginAPICeos
-          ref: c4642faf7b3e2532564455ef8b07addf502b12d8
+          ref: caed82abebfa8a2b7bede7d6b16eb46926fd73e9
           path: backend
       - uses: actions/setup-node@v4
         with:

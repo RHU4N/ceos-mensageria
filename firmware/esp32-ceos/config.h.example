@@ -1,0 +1,14 @@
+#pragma once
+// Copy to config.h locally. Never publish the configured file or NVS dump.
+#define CEOS_LEGACY_MODE false
+#define CEOS_API "https://loginapiceos.onrender.com"
+#define CEOS_INGRESS "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements"
+#define CEOS_LEGACY_URL "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura"
+#define CEOS_LEGACY_FUNCTION_KEY ""
+#define CEOS_DEVICE_ID "REPLACE_WITH_GENERATED_DEVICE_ID"
+#define CEOS_PROVISIONING_TOKEN "REPLACE_WITH_SINGLE_USE_PROVISIONING_TOKEN"
+// PEM root certificates trusted for BOTH API and Azure hosts; obtain from your TLS administrator.
+// TLS verification is mandatory. Do not substitute setInsecure().
+static const char CEOS_ROOT_CA[] = R"PEM(
+REPLACE_WITH_TRUSTED_ROOT_CA_PEM_BUNDLE
+)PEM";
