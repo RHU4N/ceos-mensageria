@@ -39,6 +39,14 @@ revisado, contendo host.json, package.json, package-lock.json e src na raiz.
 A CLI usa config-zip com build remoto no destino fixo. Não incluir .env,
 local.settings.json, state, tfvars, diretórios de testes ou caches.
 
+No Windows PowerShell, gerar o pacote com
+`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-functions.ps1`.
+O script inclui somente código, host e manifests, com separadores `/` nas entradas
+ZIP. Não usar Compress-Archive para esse pacote Linux sem verificar os separadores:
+na versão de PowerShell usada nesta execução ele produziu entradas com `\` e o
+host não encontrou as funções. A publicação deve ser confirmada por function list
+e pela resposta do endpoint, mesmo que a CLI informe sucesso.
+
 O deploy deve usar Node.js 22 no Azure. A execução local registrada usa Node.js 24;
 a CI usa Node.js 22 para validar a versão de destino. Um teste local não prova
 que configuração, rede e credenciais de produção estejam corretas.

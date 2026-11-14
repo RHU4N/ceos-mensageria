@@ -78,3 +78,8 @@ publicada estiver pendente. A matriz contém o status individual das 36 subtaref
 A CI Node.js 22 passou em testes unit?rios, contrato, segredos e fluxo completo
 com runtime real: [execu??o](https://github.com/RHU4N/ceos-mensageria/actions/runs/43587306642).
 As verifica??es HTTPS do Backend est?o em live-backend-evidence.json.
+
+A primeira publica??o Functions foi aceita pela CLI, mas o endpoint retornou 404.
+A inspe??o identificou entradas ZIP com separadores Windows. Foi acrescentado
+um empacotador com caminhos POSIX; a corre??o est? sendo republicada e s? ser?
+considerada conclu?da ap?s verificar o endpoint e os triggers.
