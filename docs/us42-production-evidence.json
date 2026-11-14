@@ -1,0 +1,47 @@
+{
+  "environment": "production, authorized technical account and explicitly simulated HTTP device",
+  "tests": [
+    {
+      "name": "deployed Backend readiness, authenticated device inventory and notifications",
+      "at": "2026-11-14T16:39:03.890Z",
+      "devices": 1
+    },
+    {
+      "name": "production registration and single-use pairing",
+      "at": "2026-11-14T16:45:44.467Z",
+      "deviceId": "ceos-c61f61a6-7019-48e3-9985-e57a67b7878b"
+    },
+    {
+      "name": "production HTTPS v2 -> Azure Queue -> Consumer -> Atlas, explicit simulated device",
+      "at": "2026-11-14T16:48:46.489Z",
+      "eventId": "29738abb-7378-41a6-8b26-6fb0b08fd332",
+      "measurements": 2
+    },
+    {
+      "name": "production HTTP202 -> Timer -> leased READ_ONCE -> Azure ingress -> queue -> Atlas -> COMPLETED -> unique notification",
+      "at": "2026-11-14T16:55:02.249Z",
+      "requestId": "d771f57a-476f-48dd-9ae8-126a41d89955",
+      "eventId": "58237c85-9273-4117-9783-8f0f7ec7297e"
+    },
+    {
+      "name": "production offline request queued; no device polling",
+      "at": "2026-11-14T16:59:37.435Z",
+      "requestId": "fa118df2-9d1b-409e-a640-d0285fe63ecc"
+    },
+    {
+      "name": "production Timer expiration with persistent offline notification",
+      "at": "2026-11-14T17:02:48.901Z",
+      "requestId": "fa118df2-9d1b-409e-a640-d0285fe63ecc"
+    },
+    {
+      "name": "production unlink preserves owned dashboard/history and rejects the old credential",
+      "at": "2026-11-14T17:49:43.681Z",
+      "deviceId": "ceos-c61f61a6-7019-48e3-9985-e57a67b7878b"
+    },
+    {
+      "name": "deployed Backend readiness, authenticated device inventory and notifications",
+      "at": "2026-11-14T17:49:48.600Z",
+      "devices": 2
+    }
+  ]
+}
