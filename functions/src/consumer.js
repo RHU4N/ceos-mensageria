@@ -39,9 +39,10 @@ function createConsumer({ fetchImpl = globalThis.fetch, env = process.env } = {}
         let body;
         try { body = await response.json(); } catch { throw new ProcessingError('INVALID_PERSISTENCE_ACK', true); }
         const receipts = body?.data?.measurements;
+        const expected = event.measurements.length;
         if (body?.success !== true || body.data?.eventId !== event.eventId || body.data?.deviceId !== event.deviceId ||
-            body.data.persisted !== 4 || !Array.isArray(receipts) || receipts.length !== 4 ||
-            new Set(receipts.map((r) => r.idempotencyKey)).size !== 4 ||
+            body.data.persisted !== expected || !Array.isArray(receipts) || receipts.length !== expected ||
+            new Set(receipts.map((r) => r.idempotencyKey)).size !== expected ||
             !event.measurements.every((m) => receipts.some((r) => r.idempotencyKey === m.idempotencyKey && typeof r.id === 'string' && r.id.length > 0))) {
           throw new ProcessingError('INVALID_PERSISTENCE_ACK', true);
         }
@@ -49,7 +50,7 @@ function createConsumer({ fetchImpl = globalThis.fetch, env = process.env } = {}
         if (error instanceof ProcessingError) throw error;
         throw new ProcessingError(abort.signal.aborted ? 'BACKEND_TIMEOUT' : 'BACKEND_NETWORK_ERROR', true);
       } finally { clearTimeout(timer); }
-      structuredLog(context, { eventId: event.eventId, deviceId: event.deviceId, etapa: 'persistencia', resultado: 'confirmado', quantidade: 4 });
+      structuredLog(context, { eventId: event.eventId, deviceId: event.deviceId, etapa: 'persistencia', resultado: 'confirmado', quantidade: event.measurements.length });
     } catch (error) {
       structuredLog(context, { eventId: event?.eventId, deviceId: event?.deviceId, etapa: 'consumo', resultado: 'falha',
         tipoErro: error.code || 'PROCESSING_ERROR', transitorio: error.transient === true, status: error.status });

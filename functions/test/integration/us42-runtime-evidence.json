@@ -1,0 +1,56 @@
+{
+  "ambiente": "local isolado",
+  "runtime": "v24.15.0",
+  "testes": [
+    {
+      "nome": "HTTP -> output binding -> Azurite -> Queue Trigger -> Backend -> MongoDB",
+      "resultado": "aprovado",
+      "eventId": "0f913072-dad3-428e-bbd9-0d3dc568631f",
+      "registros": 4
+    },
+    {
+      "nome": "consulta REST autenticada após persistência",
+      "resultado": "aprovado",
+      "registros": 4
+    },
+    {
+      "nome": "duas entregas do mesmo evento conservam quatro registros",
+      "resultado": "aprovado",
+      "eventId": "4f6a604d-e217-47ad-9a01-1fa25e550187"
+    },
+    {
+      "nome": "retry do host recupera Backend 503",
+      "resultado": "aprovado",
+      "eventId": "f0654367-5d7c-4385-8b28-695496b015d2"
+    },
+    {
+      "nome": "JSON inválido esgota cinco tentativas e cria poison queue",
+      "resultado": "aprovado"
+    },
+    {
+      "nome": "reprocessamento revisado de poison após recuperação preserva eventId",
+      "resultado": "aprovado",
+      "eventId": "32b24e13-b50c-4a0b-8c16-a4ca3a9a1f5f",
+      "registros": 4
+    },
+    {
+      "nome": "mensagem legada Base64 persiste com as chaves originais",
+      "resultado": "aprovado",
+      "eventId": "ae2f85ad-8640-4f1f-af54-167535ee40e3"
+    },
+    {
+      "nome": "v2 register -> pair -> HTTP202 -> timer -> leased command -> Azure HTTP -> queue -> Mongo -> COMPLETED -> unique notification",
+      "resultado": "aprovado",
+      "eventId": "58f76289-b7eb-4b7b-93f9-92c0d593f45c",
+      "requestId": "5d496a12-9c21-4b32-9d74-f1161f522dec"
+    },
+    {
+      "nome": "multiuser device, result and notification isolation with real authenticated REST",
+      "resultado": "aprovado"
+    },
+    {
+      "nome": "timer expires offline request and persists offline notification without an open UI",
+      "resultado": "aprovado"
+    }
+  ]
+}
