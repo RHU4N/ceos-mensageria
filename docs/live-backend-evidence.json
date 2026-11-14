@@ -29,5 +29,12 @@
       "status": 400,
       "errorCode": "VALIDATION_ERROR"
     }
-  ]
+  ],
+  "finalCheckedAt": "2026-11-14T11:12:48.515Z",
+  "resolvedOwnerWithTechnicalAccount": true,
+  "finalReadiness": {
+    "status": 200,
+    "ready": true,
+    "idempotencyIndex": true
+  }
 }

@@ -1,273 +1,273 @@
 [
   {
     "key": "SCRUM-63",
-    "summary": "US24 ? Configurar e implementar mensageria do CEOS",
-    "description": "**Como** equipe de desenvolvimento do CEOS,  \n**quero** configurar a solu??o de mensageria selecionada e implementar seus componentes de publica??o e consumo,  \n**para** permitir a troca ass?ncrona e segura de mensagens entre os servi?os do CEOS.\n\n**Crit?rios de aceite:**\n\n* Tecnologia de mensageria escolhida e justificada na US23 (RabbitMQ ou alternativa selecionada, como Azure Queue Storage);\n* Ambiente de mensageria configurado com filas, destinos, permiss?es e roteamento conforme a tecnologia escolhida;\n* Credenciais, configura??es de conex?o e segredos protegidos fora do c?digo-fonte;\n* Conex?o entre a mensageria e os componentes do Backend validada;\n* Publisher implementado e conectado ao destino correto;\n* Payload publicado conforme o contrato de dados do CEOS/EP02, com todos os campos necess?rios;\n* Publica??o testada com mensagens v?lidas e falhas de envio identificadas e tratadas;\n* Consumer implementado, conectado ao destino correto e capaz de receber mensagens;\n* Payload recebido interpretado, validado e disponibilizado para processamento;\n* Confirma??o/remo??o da mensagem realizada ap?s processamento bem-sucedido, de acordo com o mecanismo da tecnologia escolhida, evitando exclus?o prematura;\n* Mensagens inv?lidas e erros b?sicos de consumo tratados sem interromper permanentemente o Consumer;\n* Publica??o, recep??o e processamento demonstrados em teste ponta a ponta Publisher ? mensageria ? Consumer, com evid?ncias;\n* Configura??o, contratos e opera??o dos componentes documentados.\n\n**Limites de escopo e consolida??o:**\n\nEsta Story consolida **US26 (publica??o)** e **US27 (consumo)** em uma entrega t?cnica ?nica. A **US29** continua respons?vel por estrat?gias detalhadas de novas tentativas, reprocessamento, duplica??o e recupera??o ap?s falhas. A integra??o espec?fica das medi??es IoT com o fluxo e a persist?ncia do Backend ser? validada na **US36**, sem exigir um broker espec?fico.",
+    "summary": "US24 — Configurar e implementar mensageria do CEOS",
+    "description": "**Como** equipe de desenvolvimento do CEOS,  \n**quero** configurar a solução de mensageria selecionada e implementar seus componentes de publicação e consumo,  \n**para** permitir a troca assíncrona e segura de mensagens entre os serviços do CEOS.\n\n**Critérios de aceite:**\n\n* Tecnologia de mensageria escolhida e justificada na US23 (RabbitMQ ou alternativa selecionada, como Azure Queue Storage);\n* Ambiente de mensageria configurado com filas, destinos, permissões e roteamento conforme a tecnologia escolhida;\n* Credenciais, configurações de conexão e segredos protegidos fora do código-fonte;\n* Conexão entre a mensageria e os componentes do Backend validada;\n* Publisher implementado e conectado ao destino correto;\n* Payload publicado conforme o contrato de dados do CEOS/EP02, com todos os campos necessários;\n* Publicação testada com mensagens válidas e falhas de envio identificadas e tratadas;\n* Consumer implementado, conectado ao destino correto e capaz de receber mensagens;\n* Payload recebido interpretado, validado e disponibilizado para processamento;\n* Confirmação/remoção da mensagem realizada após processamento bem-sucedido, de acordo com o mecanismo da tecnologia escolhida, evitando exclusão prematura;\n* Mensagens inválidas e erros básicos de consumo tratados sem interromper permanentemente o Consumer;\n* Publicação, recepção e processamento demonstrados em teste ponta a ponta Publisher → mensageria → Consumer, com evidências;\n* Configuração, contratos e operação dos componentes documentados.\n\n**Limites de escopo e consolidação:**\n\nEsta Story consolida **US26 (publicação)** e **US27 (consumo)** em uma entrega técnica única. A **US29** continua responsável por estratégias detalhadas de novas tentativas, reprocessamento, duplicação e recuperação após falhas. A integração específica das medições IoT com o fluxo e a persistência do Backend será validada na **US36**, sem exigir um broker específico.",
     "status": "A fazer",
     "parent": "SCRUM-3"
   },
   {
     "key": "SCRUM-68",
-    "summary": "US29 ? Tratar falhas e reprocessamento de mensagens",
-    "description": "**Como** sistema de mensageria do CEOS,  \n**quero** tratar falhas durante o recebimento e processamento das mensagens,  \n**para** evitar a perda de informa??es e garantir maior confiabilidade na comunica??o ass?ncrona.\n\n**Crit?rios de aceite:**\n\n* Mensagens inv?lidas identificadas e tratadas;\n* Falhas tempor?rias de processamento detectadas;\n* Estrat?gia de novas tentativas definida;\n* Limite de tentativas ou mecanismo equivalente implementado quando aplic?vel;\n* Mensagens que esgotarem as tentativas encaminhadas para tratamento apropriado;\n* Processamento duplicado tratado quando necess?rio;\n* Falhas registradas para diagn?stico;\n* Consumidor continua funcional ap?s mensagens inv?lidas;\n* Cen?rios de falha e recupera??o testados;\n* Estrat?gia documentada conforme a tecnologia selecionada.\n\n",
+    "summary": "US29 — Tratar falhas e reprocessamento de mensagens",
+    "description": "**Como** sistema de mensageria do CEOS,  \n**quero** tratar falhas durante o recebimento e processamento das mensagens,  \n**para** evitar a perda de informações e garantir maior confiabilidade na comunicação assíncrona.\n\n**Critérios de aceite:**\n\n* Mensagens inválidas identificadas e tratadas;\n* Falhas temporárias de processamento detectadas;\n* Estratégia de novas tentativas definida;\n* Limite de tentativas ou mecanismo equivalente implementado quando aplicável;\n* Mensagens que esgotarem as tentativas encaminhadas para tratamento apropriado;\n* Processamento duplicado tratado quando necessário;\n* Falhas registradas para diagnóstico;\n* Consumidor continua funcional após mensagens inválidas;\n* Cenários de falha e recuperação testados;\n* Estratégia documentada conforme a tecnologia selecionada.\n\n",
     "status": "A fazer",
     "parent": "SCRUM-3"
   },
   {
     "key": "SCRUM-75",
-    "summary": "US36 ? Integrar IoT ? mensageria e ao Backend",
-    "description": "**Como** equipe de desenvolvimento do CEOS,  \n**quero** integrar a fonte de medi??es IoT f?sica ou simulada ao fluxo de mensageria e ao Backend,  \n**para** receber, processar, armazenar e consultar os dados ambientais pelo sistema, preservando as APIs REST existentes.\n\n**Crit?rios de aceite:**\n\n* Fluxo ponta a ponta da coleta at? o Backend definido e documentado;\n* Fonte IoT f?sica ou simulada conectada ao mecanismo de transmiss?o selecionado;\n* Publisher e Consumer implementados na US24 incorporados ao fluxo de medi??es, quando a arquitetura adotar mensageria;\n* Dados publicados, entregues e consumidos corretamente no fluxo ass?ncrono selecionado;\n* Mensagens compat?veis com o contrato definido no EP02 (identifica??o da fonte, tipo, valor, unidade e timestamp);\n* Dados recebidos pelo Backend interpretados, validados e disponibilizados para processamento;\n* Temperatura e umidade persistidas e recuper?veis quando a arquitetura exigir armazenamento;\n* Integra??o com medi??es reais ou simuladas testada, incluindo identifica??o de erros;\n* Comunica??o REST existente preservada e funcionamento conjunto com o fluxo ass?ncrono validado;\n* Teste ponta a ponta IoT ? mensageria ? Backend executado, incluindo consulta dos dados;\n* Resultados, limita??es e evid?ncias t?cnicas documentados.\n\n**Limites de escopo e consolida??o:**\n\nEsta Story incorpora a antiga **US28 (integra??o da mensageria ao fluxo do CEOS)**, no contexto do fluxo de medi??es IoT. A implementa??o b?sica de Publisher e Consumer permanece na **US24**; as pol?ticas detalhadas de falhas e reprocessamento permanecem na **US29**. MQTT, ESP32 e uma tecnologia espec?fica de broker s? ser?o exigidos se forem escolhidos na arquitetura.",
+    "summary": "US36 — Integrar IoT à mensageria e ao Backend",
+    "description": "**Como** equipe de desenvolvimento do CEOS,  \n**quero** integrar a fonte de medições IoT física ou simulada ao fluxo de mensageria e ao Backend,  \n**para** receber, processar, armazenar e consultar os dados ambientais pelo sistema, preservando as APIs REST existentes.\n\n**Critérios de aceite:**\n\n* Fluxo ponta a ponta da coleta até o Backend definido e documentado;\n* Fonte IoT física ou simulada conectada ao mecanismo de transmissão selecionado;\n* Publisher e Consumer implementados na US24 incorporados ao fluxo de medições, quando a arquitetura adotar mensageria;\n* Dados publicados, entregues e consumidos corretamente no fluxo assíncrono selecionado;\n* Mensagens compatíveis com o contrato definido no EP02 (identificação da fonte, tipo, valor, unidade e timestamp);\n* Dados recebidos pelo Backend interpretados, validados e disponibilizados para processamento;\n* Temperatura e umidade persistidas e recuperáveis quando a arquitetura exigir armazenamento;\n* Integração com medições reais ou simuladas testada, incluindo identificação de erros;\n* Comunicação REST existente preservada e funcionamento conjunto com o fluxo assíncrono validado;\n* Teste ponta a ponta IoT → mensageria → Backend executado, incluindo consulta dos dados;\n* Resultados, limitações e evidências técnicas documentados.\n\n**Limites de escopo e consolidação:**\n\nEsta Story incorpora a antiga **US28 (integração da mensageria ao fluxo do CEOS)**, no contexto do fluxo de medições IoT. A implementação básica de Publisher e Consumer permanece na **US24**; as políticas detalhadas de falhas e reprocessamento permanecem na **US29**. MQTT, ESP32 e uma tecnologia específica de broker só serão exigidos se forem escolhidos na arquitetura.",
     "status": "A fazer",
     "parent": "SCRUM-4"
   },
   {
     "key": "SCRUM-233",
-    "summary": "ST24.01 ? Definir ambiente da mensageria",
+    "summary": "ST24.01 — Definir ambiente da mensageria",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-234",
-    "summary": "ST24.02 ? Configurar servi?o de mensageria",
+    "summary": "ST24.02 — Configurar serviço de mensageria",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-235",
-    "summary": "ST24.03 ? Configurar credenciais e permiss?es",
+    "summary": "ST24.03 — Configurar credenciais e permissões",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-236",
-    "summary": "ST24.04 ? Criar filas necess?rias",
+    "summary": "ST24.04 — Criar filas necessárias",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-237",
-    "summary": "ST24.05 ? Configurar roteamento quando aplic?vel",
+    "summary": "ST24.05 — Configurar roteamento quando aplicável",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-238",
-    "summary": "ST24.06 ? Configurar conex?o com o Backend",
+    "summary": "ST24.06 — Configurar conexão com o Backend",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-239",
-    "summary": "ST24.07 ? Validar infraestrutura e conex?es da mensageria",
+    "summary": "ST24.07 — Validar infraestrutura e conexões da mensageria",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-275",
-    "summary": "ST29.01 ? Identificar poss?veis falhas no fluxo de mensagens",
+    "summary": "ST29.01 — Identificar possíveis falhas no fluxo de mensagens",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-276",
-    "summary": "ST29.02 ? Implementar valida??o de mensagens recebidas",
+    "summary": "ST29.02 — Implementar validação de mensagens recebidas",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-277",
-    "summary": "ST29.03 ? Implementar tratamento de mensagens inv?lidas",
+    "summary": "ST29.03 — Implementar tratamento de mensagens inválidas",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-278",
-    "summary": "ST29.04 ? Configurar comportamento para falhas de processamento",
+    "summary": "ST29.04 — Configurar comportamento para falhas de processamento",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-279",
-    "summary": "ST29.05 ? Definir estrat?gia de reprocessamento",
+    "summary": "ST29.05 — Definir estratégia de reprocessamento",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-280",
-    "summary": "ST29.06 ? Implementar reprocessamento de mensagens",
+    "summary": "ST29.06 — Implementar reprocessamento de mensagens",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-281",
-    "summary": "ST29.07 ? Validar comportamento do Consumer ap?s falhas",
+    "summary": "ST29.07 — Validar comportamento do Consumer após falhas",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-282",
-    "summary": "ST29.08 ? Testar mensagens inv?lidas",
+    "summary": "ST29.08 — Testar mensagens inválidas",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-283",
-    "summary": "ST29.09 ? Documentar tratamento de falhas e reprocessamento",
+    "summary": "ST29.09 — Documentar tratamento de falhas e reprocessamento",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-334",
-    "summary": "ST36.01 ? Definir fluxo ponta a ponta da integra??o",
+    "summary": "ST36.01 — Definir fluxo ponta a ponta da integração",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-335",
-    "summary": "ST36.02 ? Conectar fonte IoT ao fluxo de transmiss?o",
+    "summary": "ST36.02 — Conectar fonte IoT ao fluxo de transmissão",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-336",
-    "summary": "ST36.03 ? Integrar Publisher e Consumer ao fluxo IoT",
+    "summary": "ST36.03 — Integrar Publisher e Consumer ao fluxo IoT",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-337",
-    "summary": "ST36.04 ? Validar publica??o, consumo e entrega das medi??es",
+    "summary": "ST36.04 — Validar publicação, consumo e entrega das medições",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-338",
-    "summary": "ST36.05 ? Integrar medi??es ao Backend",
+    "summary": "ST36.05 — Integrar medições ao Backend",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-339",
-    "summary": "ST36.06 ? Validar contrato das medi??es",
+    "summary": "ST36.06 — Validar contrato das medições",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-340",
-    "summary": "ST36.07 ? Testar persist?ncia dos dados",
+    "summary": "ST36.07 — Testar persistência dos dados",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-341",
-    "summary": "ST36.08 ? Validar consulta das medi??es",
+    "summary": "ST36.08 — Validar consulta das medições",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-342",
-    "summary": "ST36.09 ? Testar fluxo IoT?mensageria?Backend e preservar APIs REST",
+    "summary": "ST36.09 — Testar fluxo IoT–mensageria–Backend e preservar APIs REST",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-343",
-    "summary": "ST36.10 ? Documentar integra??o e evid?ncias do fluxo",
+    "summary": "ST36.10 — Documentar integração e evidências do fluxo",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-75"
   },
   {
     "key": "SCRUM-673",
-    "summary": "ST24.08 ? Documentar configura??o, Publisher e Consumer",
+    "summary": "ST24.08 — Documentar configuração, Publisher e Consumer",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-674",
-    "summary": "ST29.10 ? Validar comportamento com mensagens duplicadas",
+    "summary": "ST29.10 — Validar comportamento com mensagens duplicadas",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-675",
-    "summary": "ST29.11 ? Testar falhas tempor?rias e recupera??o",
+    "summary": "ST29.11 — Testar falhas temporárias e recuperação",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-68"
   },
   {
     "key": "SCRUM-721",
-    "summary": "ST24.09 ? Implementar Publisher e conex?o com a fila",
+    "summary": "ST24.09 — Implementar Publisher e conexão com a fila",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-722",
-    "summary": "ST24.10 ? Publicar payload conforme contrato do CEOS",
+    "summary": "ST24.10 — Publicar payload conforme contrato do CEOS",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-723",
-    "summary": "ST24.11 ? Testar publica??o e tratar falhas de envio",
+    "summary": "ST24.11 — Testar publicação e tratar falhas de envio",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-724",
-    "summary": "ST24.12 ? Implementar Consumer e recebimento de mensagens",
+    "summary": "ST24.12 — Implementar Consumer e recebimento de mensagens",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-725",
-    "summary": "ST24.13 ? Validar payload e processar mensagens recebidas",
+    "summary": "ST24.13 — Validar payload e processar mensagens recebidas",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-726",
-    "summary": "ST24.14 ? Confirmar processamento e tratar erros b?sicos do Consumer",
+    "summary": "ST24.14 — Confirmar processamento e tratar erros básicos do Consumer",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"
   },
   {
     "key": "SCRUM-727",
-    "summary": "ST24.15 ? Testar fluxo Publisher ? mensageria ? Consumer",
+    "summary": "ST24.15 — Testar fluxo Publisher → mensageria → Consumer",
     "description": "",
     "status": "A fazer",
     "parent": "SCRUM-63"

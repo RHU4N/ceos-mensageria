@@ -1,63 +1,61 @@
 # Mensageria CEOS
 
-Implementa??o das US24 (SCRUM-63), US29 (SCRUM-68) e US36 (SCRUM-75), usando os
-servi?os existentes de Azure Queue Storage e LoginAPICeos.
+Implementação das US24 (SCRUM-63), US29 (SCRUM-68) e US36 (SCRUM-75) nos serviços existentes.
 
-`ESP32/Wokwi ? HTTP Function ? Queue Storage ? Queue Trigger ? LoginAPICeos ? MongoDB ? REST`
+`ESP32/Wokwi → HTTP Function → Queue Storage → Queue Trigger → LoginAPICeos → MongoDB Atlas → REST`
 
-O Publisher mant?m o corpo Wokwi original e exige Function Key. O Consumer valida
-quatro medi??es de dois sensores f?sicos, autentica o servi?o e s? conclui ap?s
-quatro recibos de persist?ncia. O Backend resolve o propriet?rio por configura??o e
-usa ?ndice ?nico/upsert para reentregas e falhas parciais. H? retry limitado,
-poison queue e recupera??o manual por evento revisado.
+O fluxo publicado foi validado: ingestão, consumo, persistência, consulta, duplicatas, poison e replay.
+O Consumer está habilitado; as filas principal e poison terminaram vazias.
 
 ## Recursos existentes
 
 - Resource Group: `rg-ceos-iot-v0kc1f`.
 - Function App: `func-ceos-iot-v0kc1f`, Node.js 22/v4/Flex FC1, East US 2.
-- Storage: `stceosiotv0kc1f`; fila: `ceos-iot-medicoes`.
-- Ingest?o: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura`.
+- Storage: `stceosiotv0kc1f`; fila principal: `ceos-iot-medicoes`.
+- Poison: `ceos-iot-medicoes-poison`, criada automaticamente pelo host.
+- Ingestão: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura`.
 - Backend: `https://loginapiceos.onrender.com`; consultas JWT em `/iot/measurements`.
 
-A infraestrutura j? existe. N?o executar Terraform apply/destroy/import, criar
-recursos duplicados, reconstruir state ou publicar arquivos sens?veis.
-O Consumer fica desabilitado at? a prontid?o do Backend e a associa??o do propriet?rio.
+A infraestrutura já existe. Não executar Terraform apply/destroy/import, criar recursos
+duplicados, reconstruir state ou publicar arquivos sensíveis.
 
-## Execu??o e testes
+## Implementação e testes
+
+O Publisher preserva o corpo Wokwi e exige Function Key. O evento contém quatro medições
+de dois sensores físicos, UUID e horário de recebimento. O Consumer só conclui após
+quatro recibos de gravação. O Backend resolve o proprietário por configuração e usa
+índice único/upsert. O host aplica retry e poison; replay exige evento, hash e revisão.
 
 ```powershell
 cd functions
 npm ci
 npm run lint
 npm test
-# Backend em ../LoginAPICeos, com npm ci executado:
+# Backend em ../LoginAPICeos com npm ci:
 npm run test:integration
 ```
 
-O teste de integra??o inicia Azure Functions host, Azurite, Express e MongoDB
-descart?vel. Cobre entrega real por Queue Trigger, consulta REST, duplicatas,
-retry 503, cria??o de poison e replay seguro. A CI executa Node.js 22.
-O teste local registrado usa Node.js 24; n?o equivale a validar servi?os publicados.
-A fixture representa o mesmo payload Wokwi informado pelo usu?rio.
+São 40 testes da mensageria, 61 Jest e 7 integrações MongoDB no Backend. O fluxo local
+usa Functions host, Azurite, Express e MongoDB reais descartáveis. A CI usa Node.js 22.
+A validação publicada foi executada separadamente no Azure e Atlas.
 
-Copiar `functions/local.settings.example.json` para um arquivo local ignorado,
-configurar segredo e Backend, e manter a flag Disabled at? o destino estar pronto.
-No Backend, usar `.env.example` e o mapa de propriet?rios documentado.
-Nunca colocar chave real no projeto p?blico do Wokwi.
+Usar functions/local.settings.example.json como modelo local, mantendo o Consumer
+desabilitado até Backend, segredo, índice e proprietário estarem prontos.
+Publicar com scripts/package-functions.ps1 e scripts/deploy-code.ps1: pacote POSIX
+com dependências de produção, sem build remoto. Rollback: scripts/rollback-code.ps1.
 
-## Documenta??o e evid?ncias
+A conta técnica foi criada com autorização explícita do usuário. Suas credenciais
+ficam nas configurações protegidas e em .secrets, ignorado pelo Git.
 
-- [Arquitetura](docs/architecture.md) e [contrato](docs/event-contract.md).
-- [Integra??o Backend](docs/backend-integration.md).
-- [Retry, poison e idempot?ncia](docs/reliability.md).
-- [Publica??o e rollback](docs/deployment.md).
-- [Diagn?stico](docs/troubleshooting.md).
-- [Matriz Jira completa](docs/jira-acceptance-matrix.md).
-- [Auditoria de branches e diferen?as](docs/repository-audit.txt).
-- [Evid?ncia local ponta a ponta](docs/local-e2e-evidence.json).
-- [Situa??o da entrega e evid?ncias publicadas](docs/delivery-report.md).
+## Documentação e evidências
 
-A branch `us20-funcoes-personalizadas` foi preservada: possui tr?s commits exclusivos,
-embora a PR #8 tenha sido integrada por squash. O c?digo ?til de valida??o de
-f?rmulas e contratos j? existe na principal; n?o reaplicar commits cegamente.
-Demais branches fora deste escopo permanecem preservadas.
+- [Arquitetura](docs/architecture.md), [contrato](docs/event-contract.md) e [Backend](docs/backend-integration.md).
+- [Retry, poison e idempotência](docs/reliability.md).
+- [Publicação e rollback](docs/deployment.md) e [diagnóstico](docs/troubleshooting.md).
+- [Matriz Jira: 36 subtarefas](docs/jira-acceptance-matrix.md).
+- [Auditoria de branches](docs/repository-audit.txt) e [PRs](docs/github-pr-audit.json).
+- [Integração local](docs/local-e2e-evidence.json) e [fluxo publicado](docs/live-e2e-evidence.json).
+- [Atlas](docs/atlas-evidence.json), [consulta REST](docs/rest-evidence.json) e [relatório final](docs/delivery-report.md).
+
+A branch us20-funcoes-personalizadas e as demais branches fora do escopo foram preservadas.
+Nenhum force push foi utilizado. Credenciais MongoDB antigas no histórico precisam ser rotacionadas.
