@@ -1,0 +1,6 @@
+# Escolha exatamente UMA regiao da lista permitida.
+location = "eastus2"
+
+# Ative apenas se quiser Application Insights + Log Analytics.
+# Esses recursos podem consumir creditos da assinatura.
+enable_monitoring = false
