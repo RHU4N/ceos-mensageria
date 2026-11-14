@@ -30,4 +30,16 @@ try {
         finally { $outputStream.Dispose(); $inputStream.Dispose() }
     }
 } finally { $archive.Dispose(); $stream.Dispose() }
+$checkStream = [IO.File]::OpenRead($packagePath)
+$checkArchive = [IO.Compression.ZipArchive]::new($checkStream, [IO.Compression.ZipArchiveMode]::Read)
+try {
+    $names = @($checkArchive.Entries | ForEach-Object { $_.FullName })
+    foreach ($required in @('host.json', 'package.json', 'node_modules/@azure/functions/package.json', 'src/functions/registrarLeitura.js', 'src/functions/processarMedicao.js')) {
+        if ($names -notcontains $required) { throw "Arquivo obrigatorio ausente: $required" }
+    }
+    if ($names | Where-Object { $_.Contains('\') -or $_ -match '^node_modules/(azure-functions-core-tools|azurite)/|^\.env|^local\.settings|\.tfstate' }) {
+        throw 'Pacote contem caminhos, dependencias de teste ou arquivos sensiveis indevidos.'
+    }
+    if ((Get-Item -LiteralPath $packagePath).Length -gt 50MB) { throw 'Pacote excede o limite conservador de 50 MB; revisar dependencias.' }
+} finally { $checkArchive.Dispose(); $checkStream.Dispose() }
 Write-Output $packagePath
