@@ -1,0 +1,42 @@
+{
+  "ambiente": "local isolado",
+  "runtime": "v24.15.0",
+  "testes": [
+    {
+      "nome": "HTTP -> output binding -> Azurite -> Queue Trigger -> Backend -> MongoDB",
+      "resultado": "aprovado",
+      "eventId": "f77163e3-957e-4dff-be5b-7bbc65a6b797",
+      "registros": 4
+    },
+    {
+      "nome": "consulta REST autenticada após persistência",
+      "resultado": "aprovado",
+      "registros": 4
+    },
+    {
+      "nome": "duas entregas do mesmo evento conservam quatro registros",
+      "resultado": "aprovado",
+      "eventId": "16e959df-4ea5-45ab-8335-38b9dba958a7"
+    },
+    {
+      "nome": "retry do host recupera Backend 503",
+      "resultado": "aprovado",
+      "eventId": "2284d2c8-79c2-49f3-bde0-20f9a7e16ee7"
+    },
+    {
+      "nome": "JSON inválido esgota cinco tentativas e cria poison queue",
+      "resultado": "aprovado"
+    },
+    {
+      "nome": "reprocessamento revisado de poison após recuperação preserva eventId",
+      "resultado": "aprovado",
+      "eventId": "3ae36dcb-a3d5-46c7-a0bb-5069451f5d1b",
+      "registros": 4
+    },
+    {
+      "nome": "mensagem legada Base64 persiste com as chaves originais",
+      "resultado": "aprovado",
+      "eventId": "dbbf4d2f-4c18-43be-8948-f73729906907"
+    }
+  ]
+}

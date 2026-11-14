@@ -1,0 +1,229 @@
+﻿## ceos_mensageria - base origin/main
+ M .gitignore
+ M functions/host.json
+ M functions/package.json
+ M functions/src/functions/registrarLeitura.js
+ M functions/src/normalizeWeatherReading.js
+?? docs/repository-audit.txt
+?? functions/package-lock.json
+?? functions/src/consumer.js
+?? functions/src/eventContract.js
+?? functions/src/functions/processarMedicao.js
+?? functions/src/publisher.js
+?? functions/test/fixtures/
+?? functions/test/messaging.test.js
+?? scripts/audit-repositories.ps1
+### feat/SCRUM-63-68-75-mensageria (behind / exclusive: 0	0)
+### main (behind / exclusive: 0	0)
+### origin/main (behind / exclusive: 0	0)
+## LoginAPICeos - base origin/master
+ M index.js
+ M package-lock.json
+ M package.json
+ M src/application/use_cases/IoTUseCases.js
+ M src/config/database.js
+ M src/infrastructure/middleware/ErrorHandler.js
+ M src/infrastructure/repositories/IoTMeasurementRepositoryImpl.js
+ M src/interfaces/controllers/IoTController.js
+ M src/interfaces/routes/IoTRoutes.js
+?? .npm/
+?? __tests__/IoTIngestion.test.js
+?? src/application/contracts/
+?? src/application/validators/IoTEventValidator.js
+?? src/infrastructure/middleware/ServiceAuthMiddleware.js
+?? tests/fixtures/
+?? tests/integration/
+### Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis (behind / exclusive: 10	0)
+### feat/SCRUM-75-iot-ingestion (behind / exclusive: 0	0)
+### fix/ceos-contract-integration (behind / exclusive: 7	0)
+### fix/ci-session-contracts (behind / exclusive: 6	0)
+### fix/loginapi-ci-contracts (behind / exclusive: 8	0)
+### master (behind / exclusive: 0	0)
+### newArch (behind / exclusive: 20	0)
+### us20-funcoes-personalizadas (behind / exclusive: 6	3)
+7f8dec9 fix(api): align mobile session and history contracts
+da41a30 fix: validate custom formula syntax
+d5d97ea US20 - Implementar funçoes personalizadas no Backend
+ README.md                                          |  14 ++-
+ __tests__/ControllersResponses.test.js             |  49 +++++++++-
+ __tests__/FormulaValidator.test.js                 |  13 +++
+ .../use_cases/CustomFunctionUseCases.js            |   4 +-
+ src/application/validators/FormulaValidator.js     | 105 +++++++++++++++++++++
+ src/config/auth.js                                 |   2 +-
+ src/dto/index.js                                   |   8 +-
+ src/interfaces/controllers/AuthController.js       |  75 ++++++++++-----
+ src/interfaces/controllers/HistoricoController.js  |   7 +-
+ 9 files changed, 240 insertions(+), 37 deletions(-)
+### origin/Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis (behind / exclusive: 12	0)
+### origin/deleteHistorico (behind / exclusive: 52	1)
+62daf80 deletehistorico
+ src/application/use_cases/UserUseCases.js             | 4 ++++
+ src/domain/repositories/UserRepository.js             | 1 +
+ src/infrastructure/db/db.js                           | 2 +-
+ src/infrastructure/repositories/UserRepositoryImpl.js | 7 +++++++
+ src/interfaces/controllers/UserController.js          | 9 +++++++++
+ 5 files changed, 22 insertions(+), 1 deletion(-)
+### origin/devops (behind / exclusive: 30	0)
+### origin/logoff (behind / exclusive: 54	1)
+c276e81 logout
+ package-lock.json                                  |  1 +
+ src/application/use_cases/LoginUseCase.js          | 15 +++++++++--
+ src/application/use_cases/LogoutUseCase.js         | 12 +++++++++
+ src/infrastructure/middleware/AuthMiddleware.js    | 18 +++++++++++---
+ src/infrastructure/providers/JwtTokenProvider.js   | 10 ++++++--
+ .../repositories/TokenBlacklistRepository.js       | 29 ++++++++++++++++++++++
+ .../repositories/TokenStoreRepository.js           | 29 ++++++++++++++++++++++
+ src/interfaces/controllers/LogoutController.js     | 19 ++++++++++++++
+ src/interfaces/routes/AuthRoutes.js                |  9 ++++++-
+ 9 files changed, 133 insertions(+), 9 deletions(-)
+### origin/logout (behind / exclusive: 52	1)
+88a41fe logout + expo
+ package.json                                       |  3 +-
+ smoke_tests/smoke_auth_logout.js                   | 88 ++++++++++++++++++++++
+ src/infrastructure/middleware/AuthMiddleware.js    | 32 +++++---
+ src/infrastructure/models/TokenBlacklist.js        | 10 +++
+ src/infrastructure/repositories/TokenRepository.js | 21 ++++++
+ src/interfaces/controllers/UserController.js       | 42 +++++++++++
+ src/interfaces/routes/AuthRoutes.js                | 33 ++++++--
+ src/interfaces/routes/UserRoutes.js                |  3 +
+ 8 files changed, 216 insertions(+), 16 deletions(-)
+### origin/master (behind / exclusive: 0	0)
+### origin/newArch (behind / exclusive: 21	0)
+### origin/snyk-fix-3ecafa86673ae530e578d30305432a23 (behind / exclusive: 24	1)
+74256f3 fix: package.json & package-lock.json to reduce vulnerabilities
+ package-lock.json | 21 +++++++++------------
+ package.json      |  2 +-
+ 2 files changed, 10 insertions(+), 13 deletions(-)
+### origin/snyk-fix-8ce37f352e29ecd47744413ef48da5ec (behind / exclusive: 25	1)
+8f11a79 fix: package.json & package-lock.json to reduce vulnerabilities
+ package-lock.json | 15 ++++++---------
+ package.json      |  2 +-
+ 2 files changed, 7 insertions(+), 10 deletions(-)
+### origin/snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27 (behind / exclusive: 24	1)
+df7225b fix: upgrade body-parser from 2.2.0 to 2.2.1
+ package-lock.json | 81 ++++++++++++++++++++++++++++++-------------------------
+ package.json      |  2 +-
+ 2 files changed, 46 insertions(+), 37 deletions(-)
+### origin/snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29 (behind / exclusive: 24	1)
+ac88475 fix: upgrade nodemon from 3.1.10 to 3.1.11
+ package-lock.json | 11 ++++-------
+ package.json      |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+### origin/snyk-upgrade-abaac84096abf4a8735f93cdc410accd (behind / exclusive: 24	1)
+7678ccf fix: upgrade mongoose from 8.15.0 to 8.19.3
+ package-lock.json | 61 ++++++-------------------------------------------------
+ package.json      |  2 +-
+ 2 files changed, 7 insertions(+), 56 deletions(-)
+### origin/snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29 (behind / exclusive: 24	1)
+b1d0f45 fix: upgrade mongodb from 6.20.0 to 6.21.0
+ package-lock.json | 11 ++++-------
+ package.json      |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+### origin/swagger (behind / exclusive: 54	0)
+### origin/us20-funcoes-personalizadas (behind / exclusive: 6	3)
+7f8dec9 fix(api): align mobile session and history contracts
+da41a30 fix: validate custom formula syntax
+d5d97ea US20 - Implementar funçoes personalizadas no Backend
+ README.md                                          |  14 ++-
+ __tests__/ControllersResponses.test.js             |  49 +++++++++-
+ __tests__/FormulaValidator.test.js                 |  13 +++
+ .../use_cases/CustomFunctionUseCases.js            |   4 +-
+ src/application/validators/FormulaValidator.js     | 105 +++++++++++++++++++++
+ src/config/auth.js                                 |   2 +-
+ src/dto/index.js                                   |   8 +-
+ src/interfaces/controllers/AuthController.js       |  75 ++++++++++-----
+ src/interfaces/controllers/HistoricoController.js  |   7 +-
+ 9 files changed, 240 insertions(+), 37 deletions(-)
+## MathAPI - base origin/master
+### fix/ceos-contract-integration (behind / exclusive: 7	0)
+### fix/ci-session-contracts (behind / exclusive: 6	0)
+### fix/math-empty-test-suite (behind / exclusive: 2	0)
+### master (behind / exclusive: 0	0)
+### origin/Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis (behind / exclusive: 9	0)
+### origin/devops (behind / exclusive: 15	0)
+### origin/fix/math-empty-test-suite (behind / exclusive: 2	0)
+### origin/master (behind / exclusive: 0	0)
+### origin/master+fisica (behind / exclusive: 56	0)
+### origin/snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee (behind / exclusive: 11	1)
+32fec6a fix: upgrade body-parser from 2.2.0 to 2.2.1
+ package-lock.json | 81 ++++++++++++++++++++++++++++++-------------------------
+ package.json      |  2 +-
+ 2 files changed, 46 insertions(+), 37 deletions(-)
+### origin/snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69 (behind / exclusive: 11	1)
+edf3ff3 fix: upgrade nodemon from 3.1.10 to 3.1.11
+ package-lock.json | 11 ++++-------
+ package.json      |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+### origin/snyk-upgrade-94790ca57e781753a3e5354af5371e1e (behind / exclusive: 11	1)
+91039f8 fix: upgrade express from 5.1.0 to 5.2.1
+ package-lock.json | 90 ++++++++++++++++++++++++++++++-------------------------
+ package.json      |  2 +-
+ 2 files changed, 51 insertions(+), 41 deletions(-)
+### origin/snyk-upgrade-ead55b97469c15f3184f942d35ba663d (behind / exclusive: 11	1)
+a92ad7a fix: upgrade matrix-js from 1.7.1 to 1.8.0
+ package-lock.json | 11 ++++-------
+ package.json      |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+## Ceos - base origin/main
+### fix/ceos-contract-integration (behind / exclusive: 3	0)
+### fix/ci-session-contracts (behind / exclusive: 2	0)
+### main (behind / exclusive: 0	0)
+### origin/backup/main-before-delete-20251124-022738 (behind / exclusive: 41	0)
+### origin/backup/main-before-delete-58fa116 (behind / exclusive: 41	0)
+### origin/copilot/add-ci-config-for-vercel (behind / exclusive: 61	3)
+8b03ac4 Add CI/CD configuration for Vercel deployment
+d8cceab Initial plan for Vercel CI/CD configuration
+ea50b82 Initial plan
+ .github/workflows/vercel-deploy.yml |  54 +++++++++++++++
+ .gitignore                          |   3 +
+ .vercelignore                       |  27 ++++++++
+ README-DEVOPS.md                    | 135 ++++++++++++++++++++++++++++++++++++
+ package-lock.json                   |  22 ------
+ vercel.json                         |  13 ++++
+ 6 files changed, 232 insertions(+), 22 deletions(-)
+### origin/devops (behind / exclusive: 22	0)
+### origin/front (behind / exclusive: 49	0)
+### origin/logoff (behind / exclusive: 63	1)
+1a1ca84 logout
+ src/presentation/context/AuthContext.js | 44 ++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
+### origin/logout (behind / exclusive: 61	1)
+0dc45f1 logout e inicio expo
+ src/infrastructure/api/UserApiRepository.js | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+### origin/main (behind / exclusive: 0	0)
+### origin/snyk-fix-59ba33016261166bf26c5a8eda99da0f (behind / exclusive: 12	1)
+80732e6 fix: package.json & package-lock.json to reduce vulnerabilities
+ package-lock.json | 24 ++++++++++++------------
+ package.json      |  2 +-
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+### origin/snyk-fix-e2c6a701657ba3451312c10e2e5d2230 (behind / exclusive: 13	0)
+### origin/snyk-upgrade-3399b48fd1180f922c825a04f4110ca8 (behind / exclusive: 14	1)
+df41fdb fix: upgrade @testing-library/jest-dom from 6.6.3 to 6.9.1
+ package-lock.json | 46 +++++-----------------------------------------
+ package.json      |  2 +-
+ 2 files changed, 6 insertions(+), 42 deletions(-)
+### origin/snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222 (behind / exclusive: 14	1)
+78bf7f2 fix: upgrade react-dom from 19.1.0 to 19.2.0
+ package-lock.json | 46 ++++++++++++----------------------------------
+ package.json      |  2 +-
+ 2 files changed, 13 insertions(+), 35 deletions(-)
+### origin/snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b (behind / exclusive: 14	1)
+6204714 fix: upgrade react from 19.1.0 to 19.2.0
+ package-lock.json | 30 ++++--------------------------
+ package.json      |  2 +-
+ 2 files changed, 5 insertions(+), 27 deletions(-)
+### origin/snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c (behind / exclusive: 14	1)
+5f3d07d fix: upgrade react-router-dom from 7.6.0 to 7.9.6
+ package-lock.json | 54 ++++++++++++++++++------------------------------------
+ package.json      |  2 +-
+ 2 files changed, 19 insertions(+), 37 deletions(-)
+### origin/snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8 (behind / exclusive: 14	1)
+39f9ac5 fix: upgrade @testing-library/dom from 10.4.0 to 10.4.1
+ package-lock.json | 32 +++++---------------------------
+ package.json      |  2 +-
+ 2 files changed, 6 insertions(+), 28 deletions(-)
+### origin/tts (behind / exclusive: 45	0)
+## CeosApp - base origin/main
+### main (behind / exclusive: 0	0)
+### origin/main (behind / exclusive: 0	0)
