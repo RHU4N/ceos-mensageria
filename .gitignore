@@ -10,12 +10,15 @@ terraform.tfstate*
 node_modules/
 .env
 .env.*
+!.env.example
 local.settings.json
 local.settings.*.json
+!local.settings.example.json
 .azure/
 .aws/
 credentials*
 secrets/
+.secrets/
 *.pem
 *.key
 *.pfx
@@ -28,6 +31,8 @@ secrets/
 .DS_Store
 Thumbs.db
 .npm/
+.runtime-test-*/
+.cache/
 coverage/
 .vscode/
 crash.*.log

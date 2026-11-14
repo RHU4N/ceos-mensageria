@@ -5,12 +5,21 @@
   "description": "Azure Functions Node.js v4 - Wokwi -> Azure Queue Storage",
   "main": "src/functions/*.js",
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "start": "func start",
+    "lint": "node scripts/check-js.cjs",
+    "test:integration": "node test/integration/azure-runtime.cjs",
+    "poison:inspect": "node scripts/poison.cjs inspect"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "@azure/functions": "^4.16.5"
+    "@azure/functions": "^4.16.5",
+    "@azure/storage-queue": "^12.32.0"
+  },
+  "devDependencies": {
+    "azure-functions-core-tools": "^4.16.1",
+    "azurite": "^3.37.0"
   }
 }
