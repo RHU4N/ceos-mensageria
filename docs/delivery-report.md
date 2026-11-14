@@ -83,3 +83,16 @@ A primeira publica??o Functions foi aceita pela CLI, mas o endpoint retornou 404
 A inspe??o identificou entradas ZIP com separadores Windows. Foi acrescentado
 um empacotador com caminhos POSIX; a corre??o est? sendo republicada e s? ser?
 considerada conclu?da ap?s verificar o endpoint e os triggers.
+
+## Corre??o do pacote de produ??o
+
+O build remoto incluiu ferramentas de teste e gerou aproximadamente 649 MB.
+O pacote com apenas depend?ncias de produ??o tem 5.685.020 bytes, foi publicado
+sem build remoto (deploy d96ee401-d654-4c40-972b-ade44cad2ade) e as duas fun??es
+voltaram a aparecer no Azure. O Publisher respondeu 401 sem chave e 400 com
+chave para corpo inv?lido. O pacote remoto anterior foi preservado para rollback.
+
+O usu?rio autorizou criar uma conta t?cnica CEOS IoT, pois o e-mail inicialmente
+informado era do simulador. A conta foi cadastrada via API (201), com senha gerada
+e guardada somente em .secrets/technical-owner.json. O dispositivo est? sendo
+associado a essa conta na configura??o protegida do Backend.

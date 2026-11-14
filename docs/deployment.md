@@ -36,16 +36,24 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-code.ps1 -Ena
 O primeiro comando publica com Consumer desabilitado. O segundo repete as verificações
 e publicação antes de habilitar. A opção PackagePath permite fornecer ZIP previamente
 revisado, contendo host.json, package.json, package-lock.json e src na raiz.
-A CLI usa config-zip com build remoto no destino fixo. Não incluir .env,
+A CLI usa config-zip sem build remoto no destino fixo, incluindo dependências
+de produção JavaScript puro. Não incluir .env,
 local.settings.json, state, tfvars, diretórios de testes ou caches.
 
 No Windows PowerShell, gerar o pacote com
 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-functions.ps1`.
-O script inclui somente código, host e manifests, com separadores `/` nas entradas
+O script inclui código, host, manifests e node_modules de produção, com separadores `/` nas entradas
 ZIP. Não usar Compress-Archive para esse pacote Linux sem verificar os separadores:
 na versão de PowerShell usada nesta execução ele produziu entradas com `\` e o
 host não encontrou as funções. A publicação deve ser confirmada por function list
 e pela resposta do endpoint, mesmo que a CLI informe sucesso.
+
+O build remoto também incluiu ferramentas de desenvolvimento e produziu um pacote
+de aproximadamente 649 MB, impróprio para a Function App de 512 MB. O empacotador
+usa `npm ci --omit=dev --ignore-scripts` em uma pasta temporária ignorada e publica
+o resultado pronto com `--build-remote false`. Não há módulos nativos entre essas
+dependências de produção; não reutilizar este método para módulos nativos Windows
+destinados a Linux sem compilar no ambiente correto.
 
 O deploy deve usar Node.js 22 no Azure. A execução local registrada usa Node.js 24;
 a CI usa Node.js 22 para validar a versão de destino. Um teste local não prova
@@ -59,15 +67,15 @@ no mesmo destino. Não apagar medições, índices, filas ou recursos. Revalidar
 Publisher e a disponibilidade do Backend antes de reativar. Rollback de código
 não desfaz dados gravados e não deve tentar fazê-lo.
 
-O pacote da revisão anterior do repositório foi guardado localmente em
-`.secrets/rollback-436fb9a.zip` (ignorado pelo Git). O comando de recuperação é:
+Uma cópia do pacote que estava publicado no Azure foi guardada localmente em
+`.secrets/rollback-live-original.zip` (ignorado pelo Git). O comando de recuperação é:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rollback-code.ps1 -PackagePath .secrets/rollback-436fb9a.zip
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rollback-code.ps1 -PackagePath .secrets/rollback-live-original.zip
 ```
 
-Esse pacote corresponde ao código versionado anterior, não a uma cópia extraída
-do conteúdo remoto. O rollback foi preparado e validado estaticamente, sem ser
+Esse pacote foi obtido do container de deploy existente e inclui as dependências
+da versão anterior. O rollback foi preparado e validado estaticamente, sem ser
 executado contra Azure durante a entrega.
 
 Credenciais MongoDB apareceram no histórico antigo da LoginAPICeos. Rotacioná-las

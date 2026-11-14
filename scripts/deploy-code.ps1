@@ -27,13 +27,11 @@ try {
 if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel desabilitar o Consumer.' }
 if ($PackagePath) {
     $package = (Resolve-Path -LiteralPath $PackagePath).Path
-    & az functionapp deployment source config-zip -g $resourceGroup -n $functionApp --src $package --build-remote true --output none
 } else {
-    $functionRoot = Join-Path (Split-Path -Parent $PSScriptRoot) 'functions'
-    Push-Location -LiteralPath $functionRoot
-    try { & .\node_modules\.bin\func.cmd azure functionapp publish $functionApp --javascript }
-    finally { Pop-Location }
+    & (Join-Path $PSScriptRoot 'package-functions.ps1') | Out-Host
+    $package = Join-Path (Split-Path -Parent $PSScriptRoot) '.secrets\ceos-functions-code.zip'
 }
+& az functionapp deployment source config-zip -g $resourceGroup -n $functionApp --src $package --build-remote false --timeout 300 --output none
 if ($LASTEXITCODE -ne 0) { throw 'Publicacao falhou; Consumer permanece desabilitado.' }
 if ($EnableConsumer) {
     $health = Invoke-RestMethod -Uri ([Uri]::new($backendUrl, '/iot/internal/health')) -Headers @{ 'x-ceos-service-key' = $settings['CEOS_SERVICE_KEY'] }
