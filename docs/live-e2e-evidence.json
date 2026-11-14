@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-14T11:08:34.203Z",
+  "ambiente": "Azure e Backend publicados",
+  "testes": [
+    {
+      "nome": "readiness, indice e login REST da conta tecnica",
+      "resultado": "aprovado"
+    },
+    {
+      "nome": "HTTP Function 202 e evento encontrado na Queue Storage",
+      "resultado": "aprovado",
+      "eventId": "8233ba6a-eaab-497f-b0e7-db001ed2d10d",
+      "medicoes": 4
+    },
+    {
+      "nome": "Queue Trigger Azure -> Backend -> consulta REST autenticada",
+      "resultado": "aprovado",
+      "eventId": "8233ba6a-eaab-497f-b0e7-db001ed2d10d",
+      "registros": 4,
+      "measurementIds": [
+        "6af84191ae59004d7b0aa8fa",
+        "6af84192ae59004d7b0aa8fd",
+        "6af84192ae59004d7b0aa900",
+        "6af84192ae59004d7b0aa903"
+      ],
+      "filaPrincipalVazia": true
+    },
+    {
+      "nome": "reenvio do mesmo evento pela Queue preserva os quatro IDs",
+      "resultado": "aprovado",
+      "eventId": "8233ba6a-eaab-497f-b0e7-db001ed2d10d",
+      "registros": 4
+    },
+    {
+      "nome": "endpoint interno confirma duplicata com os mesmos recibos",
+      "resultado": "aprovado"
+    },
+    {
+      "nome": "mensagem de teste com versao invalida enviada para verificar poison",
+      "resultado": "aprovado",
+      "eventId": "067e290b-3038-4390-9991-83cc982353e9",
+      "messageId": "fe4b047d-3d64-4e29-8705-ddd39d20e620"
+    },
+    {
+      "nome": "host Azure encaminhou versao invalida para poison",
+      "resultado": "aprovado",
+      "eventId": "067e290b-3038-4390-9991-83cc982353e9",
+      "poisonMessageId": "fbdee2e3-070d-4e37-bcff-50035773e065"
+    },
+    {
+      "nome": "somente a mensagem sintetica identificada foi removida apos verificacao",
+      "resultado": "aprovado"
+    },
+    {
+      "nome": "replay revisado de evento valido semeado na poison Azure",
+      "resultado": "aprovado",
+      "eventId": "7640b273-2510-4c96-8fd9-bca7191b007f",
+      "semeaduraControlada": true
+    }
+  ],
+  "mensagensIniciais": 2,
+  "finalCheckedAt": "2026-11-14T11:10:18.103Z"
+}

@@ -1,5 +1,5 @@
 const { app, output } = require('@azure/functions');
-const { normalizeWeatherReading } = require('../normalizeWeatherReading');
+const { createPublisher } = require('../publisher');
 
 const queueOutput = output.storageQueue({
   queueName: 'ceos-iot-medicoes',
@@ -12,32 +12,7 @@ app.http('registrar_leitura_ceos', {
   methods: ['POST'],
   authLevel: 'function',
   extraOutputs: [queueOutput],
-  handler: async (request, context) => {
-    let reading;
-    try {
-      reading = await request.json();
-    } catch {
-      return { status: 400, jsonBody: { success: false, error: 'JSON inválido.' } };
-    }
-
-    let event;
-    try {
-      event = normalizeWeatherReading(reading);
-    } catch (error) {
-      return { status: 400, jsonBody: { success: false, error: error.message } };
-    }
-
-    // The queue message is not an indicator that MongoDB has already persisted the reading.
-    context.extraOutputs.set(queueOutput, JSON.stringify(event));
-    context.log('Medição enfileirada:', event.eventId);
-    return {
-      status: 202,
-      jsonBody: {
-        success: true,
-        status: 'queued',
-        eventId: event.eventId,
-        quantity: event.measurements.length,
-      },
-    };
-  },
+  // A escrita do binding é concluída pelo host após o handler. Uma falha nesse
+  // estágio falha a invocação HTTP; o handler só captura falhas locais de binding.
+  handler: createPublisher((event, context) => context.extraOutputs.set(queueOutput, JSON.stringify(event))),
 });

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-14T11:14:52.428Z",
+  "status": 200,
+  "authenticated": true,
+  "total": 16,
+  "events": [
+    {
+      "eventId": "8233ba6a-eaab-497f-b0e7-db001ed2d10d",
+      "count": 4,
+      "measurementIds": [
+        "6af84191ae59004d7b0aa8fa",
+        "6af84192ae59004d7b0aa8fd",
+        "6af84192ae59004d7b0aa900",
+        "6af84192ae59004d7b0aa903"
+      ]
+    },
+    {
+      "eventId": "7640b273-2510-4c96-8fd9-bca7191b007f",
+      "count": 4,
+      "measurementIds": [
+        "6af8425fae59004d7b0aa959",
+        "6af8425fae59004d7b0aa95a",
+        "6af8425fae59004d7b0aa95c",
+        "6af84260ae59004d7b0aa95d"
+      ]
+    }
+  ]
+}

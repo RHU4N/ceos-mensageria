@@ -1,0 +1,61 @@
+name: CI - Mensageria CEOS
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - name: Validar pacote Linux com dependências de produção
+        working-directory: .
+        shell: pwsh
+        run: ./scripts/package-functions.ps1
+      - name: Auditoria de segredos
+        working-directory: .
+        run: node scripts/secret-scan.cjs
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CEOS_BACKEND_ROOT: ${{ github.workspace }}/backend
+      CEOS_EVIDENCE_PATH: ${{ github.workspace }}/local-e2e-evidence.json
+      MONGOMS_DOWNLOAD_DIR: ${{ github.workspace }}/.cache/mongodb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: RHU4N/LoginAPICeos
+          ref: c4642faf7b3e2532564455ef8b07addf502b12d8
+          path: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+        working-directory: backend
+      - run: npm ci --no-audit --no-fund
+        working-directory: functions
+      - run: npm test
+        working-directory: functions
+      - run: npm run test:integration
+        working-directory: functions
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: evidencia-integracao-local
+          path: local-e2e-evidence.json

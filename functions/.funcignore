@@ -1,0 +1,9 @@
+.git*
+.npm/
+.runtime-test-*/
+.cache/
+test/
+scripts/
+local.settings*.json
+.env*
+coverage/

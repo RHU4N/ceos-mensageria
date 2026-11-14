@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-11-14T10:53:48.099Z",
+  "backendCommit": "c4642faf7b3e2532564455ef8b07addf502b12d8",
+  "checks": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "authenticated": false,
+      "status": 200
+    },
+    {
+      "path": "/iot/internal/health",
+      "method": "GET",
+      "authenticated": false,
+      "status": 401,
+      "errorCode": "SERVICE_UNAUTHORIZED"
+    },
+    {
+      "path": "/iot/internal/health",
+      "method": "GET",
+      "authenticated": true,
+      "status": 503,
+      "errorCode": "IOT_OWNER_UNAVAILABLE"
+    },
+    {
+      "path": "/iot/internal/measurements",
+      "method": "POST",
+      "authenticated": true,
+      "status": 400,
+      "errorCode": "VALIDATION_ERROR"
+    }
+  ],
+  "finalCheckedAt": "2026-11-14T11:12:48.515Z",
+  "resolvedOwnerWithTechnicalAccount": true,
+  "finalReadiness": {
+    "status": 200,
+    "ready": true,
+    "idempotencyIndex": true
+  }
+}
