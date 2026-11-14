@@ -1,0 +1,1972 @@
+{
+  "checkedAt": "2026-11-14T12:51:58.794Z",
+  "initialCheckedAt": "2026-11-14T12:20:33.519Z",
+  "repositories": [
+    {
+      "repository": "ceos-mensageria",
+      "base": "main",
+      "before": 2,
+      "after": 1,
+      "deletedInitial": 1,
+      "deletedOperations": 1,
+      "remaining": [
+        {
+          "name": "main",
+          "sha": "b81f9ff42052b4fc1b5f66bf8e073aaa78661f37",
+          "protected": false
+        }
+      ],
+      "initialBaseSha": "b81f9ff42052b4fc1b5f66bf8e073aaa78661f37",
+      "finalBaseSha": "b81f9ff42052b4fc1b5f66bf8e073aaa78661f37",
+      "openPullRequests": [],
+      "defaultUnchanged": true,
+      "localStatus": "",
+      "localBranches": [
+        "main"
+      ],
+      "rulesets": [],
+      "analyzedBranches": [
+        {
+          "name": "feat/SCRUM-63-68-75-mensageria",
+          "sha": "282cdae697b4928fc9840c361744056996972c8e",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "feat/SCRUM-63-68-75-mensageria",
+              "mergeCommit": {
+                "oid": "b81f9ff42052b4fc1b5f66bf8e073aaa78661f37"
+              },
+              "number": 1,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/ceos-mensageria/pull/1"
+            }
+          ],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "b81f9ff42052b4fc1b5f66bf8e073aaa78661f37",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D — PRINCIPAL",
+          "decision": "preservar",
+          "reason": "Branch padrão mantida; nunca é alvo de exclusão.",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "repository": "LoginAPICeos",
+      "base": "master",
+      "before": 17,
+      "after": 1,
+      "deletedInitial": 16,
+      "deletedOperations": 17,
+      "remaining": [
+        {
+          "name": "master",
+          "sha": "0e564c88d33efd444694fac1c4616d2ae6de99f5",
+          "protected": false
+        }
+      ],
+      "initialBaseSha": "c4642faf7b3e2532564455ef8b07addf502b12d8",
+      "finalBaseSha": "0e564c88d33efd444694fac1c4616d2ae6de99f5",
+      "openPullRequests": [],
+      "defaultUnchanged": true,
+      "localStatus": "",
+      "localBranches": [
+        "master"
+      ],
+      "rulesets": [],
+      "analyzedBranches": [
+        {
+          "name": "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+          "sha": "73bfbe3af9f2797251d0893a2f0c1c7d132863f7",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+              "mergeCommit": {
+                "oid": "e11856a68e1ba7392e3d11d905178e00c1f17f8b"
+              },
+              "number": 7,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/7"
+            }
+          ],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "deleteHistorico",
+          "sha": "62daf802cb1012b8b730094ea930979f534fe71b",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "62daf802cb1012b8b730094ea930979f534fe71b\tRHU4N\t2025-11-01T13:34:23-03:00\tdeletehistorico"
+          ],
+          "cherry": [
+            "+ 62daf802cb1012b8b730094ea930979f534fe71b"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tsrc/application/use_cases/UserUseCases.js",
+            "M\tsrc/domain/repositories/UserRepository.js",
+            "M\tsrc/infrastructure/db/db.js",
+            "M\tsrc/infrastructure/repositories/UserRepositoryImpl.js",
+            "M\tsrc/interfaces/controllers/UserController.js"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "src/application/use_cases/UserUseCases.js",
+              "src/domain/repositories/UserRepository.js",
+              "src/infrastructure/db/db.js",
+              "src/infrastructure/repositories/UserRepositoryImpl.js",
+              "src/interfaces/controllers/UserController.js"
+            ]
+          },
+          "pullRequests": [],
+          "classification": "B - OBSOLETA",
+          "decision": "excluída",
+          "reason": "Implementacao antiga usa historico embutido em users e arquivo db legado. A principal tem clearHistorico/deleteHistoricoItem na colecao historicos, rotas autenticadas e isolamento por dono; nao reintroduzir a arquitetura antiga.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/deleteHistorico",
+          "protected": false
+        },
+        {
+          "name": "devops",
+          "sha": "3d135ad58aa036d6ce1ca842dffc96ee1b764c1e",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "feat/SCRUM-75-iot-ingestion",
+          "sha": "6e32ee6c875701d5779cf7148cc29ccfcbbdfcc2",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "feat/SCRUM-75-iot-ingestion",
+              "mergeCommit": {
+                "oid": "c4642faf7b3e2532564455ef8b07addf502b12d8"
+              },
+              "number": 9,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/9"
+            }
+          ],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "logoff",
+          "sha": "c276e8199f81e8e04926dd5b7e8c5555675aea2b",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "c276e8199f81e8e04926dd5b7e8c5555675aea2b\tRHU4N\t2025-10-18T09:16:32-03:00\tlogout"
+          ],
+          "cherry": [
+            "+ c276e8199f81e8e04926dd5b7e8c5555675aea2b"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tsrc/application/use_cases/LoginUseCase.js",
+            "A\tsrc/application/use_cases/LogoutUseCase.js",
+            "M\tsrc/infrastructure/middleware/AuthMiddleware.js",
+            "M\tsrc/infrastructure/providers/JwtTokenProvider.js",
+            "A\tsrc/infrastructure/repositories/TokenBlacklistRepository.js",
+            "A\tsrc/infrastructure/repositories/TokenStoreRepository.js",
+            "A\tsrc/interfaces/controllers/LogoutController.js",
+            "M\tsrc/interfaces/routes/AuthRoutes.js"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "src/application/use_cases/LoginUseCase.js",
+              "src/infrastructure/middleware/AuthMiddleware.js",
+              "src/infrastructure/providers/JwtTokenProvider.js",
+              "src/interfaces/routes/AuthRoutes.js"
+            ]
+          },
+          "pullRequests": [],
+          "classification": "B - OBSOLETA",
+          "decision": "excluída",
+          "reason": "Armazenamento de JWTs/blacklist em novas colecoes foi substituido por tokenVersion, cookies seguros, refresh e logout autenticados. AuthSecurity/ControllersResponses/CI validam a implementacao atual.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/logoff",
+          "protected": false
+        },
+        {
+          "name": "logout",
+          "sha": "88a41fea4c061e59fb081662abd592df13c4a34a",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "88a41fea4c061e59fb081662abd592df13c4a34a\tRHU4N\t2025-11-01T10:15:08-03:00\tlogout + expo"
+          ],
+          "cherry": [
+            "+ 88a41fea4c061e59fb081662abd592df13c4a34a"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage.json",
+            "A\tsmoke_tests/smoke_auth_logout.js",
+            "M\tsrc/infrastructure/middleware/AuthMiddleware.js",
+            "A\tsrc/infrastructure/models/TokenBlacklist.js",
+            "A\tsrc/infrastructure/repositories/TokenRepository.js",
+            "M\tsrc/interfaces/controllers/UserController.js",
+            "M\tsrc/interfaces/routes/AuthRoutes.js",
+            "M\tsrc/interfaces/routes/UserRoutes.js"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "package.json",
+              "src/infrastructure/middleware/AuthMiddleware.js",
+              "src/interfaces/controllers/UserController.js",
+              "src/interfaces/routes/AuthRoutes.js",
+              "src/interfaces/routes/UserRoutes.js"
+            ]
+          },
+          "pullRequests": [],
+          "classification": "B - OBSOLETA",
+          "decision": "excluída",
+          "reason": "Blacklist baseada em jwt.decode e exportacao da colecao embutida usam contratos removidos. A principal usa tokenVersion e historicos por usuario; o Web exporta JSON/CSV localmente. O formato TXT e a versao antiga ficam integralmente recuperaveis na tag, sem reaplicar endpoints legados ou tratamento de erros que ignora falhas.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/logout",
+          "protected": false
+        },
+        {
+          "name": "master",
+          "sha": "c4642faf7b3e2532564455ef8b07addf502b12d8",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D — PRINCIPAL",
+          "decision": "preservar",
+          "reason": "Branch padrão mantida; nunca é alvo de exclusão.",
+          "protected": false
+        },
+        {
+          "name": "newArch",
+          "sha": "b0ea0dfb403c9465ef1986f08ef6224435a3581f",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "snyk-fix-3ecafa86673ae530e578d30305432a23",
+          "sha": "74256f3e409c4fc659368b74754f4bbe75fb6b2e",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "74256f3e409c4fc659368b74754f4bbe75fb6b2e\tsnyk-bot\t2026-02-15T05:14:43Z\tfix: package.json & package-lock.json to reduce vulnerabilities"
+          ],
+          "cherry": [
+            "+ 74256f3e409c4fc659368b74754f4bbe75fb6b2e"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-fix-3ecafa86673ae530e578d30305432a23",
+              "mergeCommit": null,
+              "number": 6,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/6"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-fix-3ecafa86673ae530e578d30305432a23",
+          "protected": false
+        },
+        {
+          "name": "snyk-fix-8ce37f352e29ecd47744413ef48da5ec",
+          "sha": "8f11a79cb708ef6430af80526c3e26054b404a47",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "8f11a79cb708ef6430af80526c3e26054b404a47\tsnyk-bot\t2025-11-29T11:46:02Z\tfix: package.json & package-lock.json to reduce vulnerabilities"
+          ],
+          "cherry": [
+            "+ 8f11a79cb708ef6430af80526c3e26054b404a47"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-fix-8ce37f352e29ecd47744413ef48da5ec",
+              "mergeCommit": null,
+              "number": 1,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/1"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-fix-8ce37f352e29ecd47744413ef48da5ec",
+          "protected": false
+        },
+        {
+          "name": "snyk-fix-1648231b4d687d32e5e06430068e4729",
+          "sha": "ce6cdb606d11580ce2364d4ddb90c0fdd8e713b7",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "ce6cdb606d11580ce2364d4ddb90c0fdd8e713b7\tsnyk-bot\t2026-11-14T10:56:12Z\tfix: package.json & package-lock.json to reduce vulnerabilities"
+          ],
+          "cherry": [
+            "+ ce6cdb606d11580ce2364d4ddb90c0fdd8e713b7"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-fix-1648231b4d687d32e5e06430068e4729",
+              "mergeCommit": {
+                "oid": "8d0d1c76e5fd0c29a0f9e0c1eb9b8dc18889b752"
+              },
+              "number": 10,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/10"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27",
+          "sha": "df7225beaf551781caa395d5240511a7d1525402",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "df7225beaf551781caa395d5240511a7d1525402\tsnyk-bot\t2025-12-20T22:11:11Z\tfix: upgrade body-parser from 2.2.0 to 2.2.1"
+          ],
+          "cherry": [
+            "+ df7225beaf551781caa395d5240511a7d1525402"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27",
+              "mergeCommit": null,
+              "number": 5,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/5"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29",
+          "sha": "ac8847546f7edac02f05b7db1558759f63d8cbe4",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "ac8847546f7edac02f05b7db1558759f63d8cbe4\tsnyk-bot\t2025-12-13T14:35:40Z\tfix: upgrade nodemon from 3.1.10 to 3.1.11"
+          ],
+          "cherry": [
+            "+ ac8847546f7edac02f05b7db1558759f63d8cbe4"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29",
+              "mergeCommit": null,
+              "number": 4,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/4"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-abaac84096abf4a8735f93cdc410accd",
+          "sha": "7678ccf2e225a26e8bc94916f0b9fe877991a1ed",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "7678ccf2e225a26e8bc94916f0b9fe877991a1ed\tsnyk-bot\t2025-11-30T01:03:08Z\tfix: upgrade mongoose from 8.15.0 to 8.19.3"
+          ],
+          "cherry": [
+            "+ 7678ccf2e225a26e8bc94916f0b9fe877991a1ed"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-abaac84096abf4a8735f93cdc410accd",
+              "mergeCommit": null,
+              "number": 2,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/2"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-abaac84096abf4a8735f93cdc410accd",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29",
+          "sha": "b1d0f45047ebfd901b5baa74f3965ed52f753ead",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "b1d0f45047ebfd901b5baa74f3965ed52f753ead\tsnyk-bot\t2025-12-13T14:35:36Z\tfix: upgrade mongodb from 6.20.0 to 6.21.0"
+          ],
+          "cherry": [
+            "+ b1d0f45047ebfd901b5baa74f3965ed52f753ead"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29",
+              "mergeCommit": null,
+              "number": 3,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/3"
+            }
+          ],
+          "classification": "A/B/E - INTEGRADA OU SUPERADA",
+          "decision": "excluída",
+          "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29",
+          "protected": false
+        },
+        {
+          "name": "swagger",
+          "sha": "be776b92335edcfd3a83ecacf475d013aa72c405",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "us20-funcoes-personalizadas",
+          "sha": "7f8dec9ee8881f487a402258e57303c23dcee4c6",
+          "exclusiveInitial": 3,
+          "exclusiveCommits": [
+            "7f8dec9ee8881f487a402258e57303c23dcee4c6\tRHU4N\t2026-10-23T21:57:33-03:00\tfix(api): align mobile session and history contracts",
+            "da41a30f579b47fcd62d5def4075c6769547faab\tRHU4N\t2026-10-17T14:08:56-03:00\tfix: validate custom formula syntax",
+            "d5d97ea6eb6c2c374b400772fe798ff2a5199ed0\tVitor\t2026-10-03T14:59:14-03:00\tUS20 - Implementar funçoes personalizadas no Backend"
+          ],
+          "cherry": [
+            "+ d5d97ea6eb6c2c374b400772fe798ff2a5199ed0",
+            "+ da41a30f579b47fcd62d5def4075c6769547faab",
+            "+ 7f8dec9ee8881f487a402258e57303c23dcee4c6"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tREADME.md",
+            "M\t__tests__/ControllersResponses.test.js",
+            "A\t__tests__/FormulaValidator.test.js",
+            "M\tsrc/application/use_cases/CustomFunctionUseCases.js",
+            "A\tsrc/application/validators/FormulaValidator.js",
+            "M\tsrc/config/auth.js",
+            "M\tsrc/dto/index.js",
+            "M\tsrc/interfaces/controllers/AuthController.js",
+            "M\tsrc/interfaces/controllers/HistoricoController.js"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "__tests__/ControllersResponses.test.js"
+            ]
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "us20-funcoes-personalizadas",
+              "mergeCommit": {
+                "oid": "54a571282bf8475522c847dd0ee48660e15ce837"
+              },
+              "number": 8,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/LoginAPICeos/pull/8"
+            }
+          ],
+          "classification": "A - INTEGRADA POR SQUASH",
+          "decision": "excluída",
+          "reason": "PR #8 integrada; FormulaValidator.js, CustomFunctionUseCases.js, DTOs, HistoricoController.js e FormulaValidator.test.js identicos entre a branch e a principal. Os contratos mobile/historico estao na principal e cobertos por testes. Preservar os 3 commits originais, inclusive a contribuicao de Vitor, por tag.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/us20-funcoes-personalizadas",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "repository": "MathAPI",
+      "base": "master",
+      "before": 9,
+      "after": 1,
+      "deletedInitial": 8,
+      "deletedOperations": 9,
+      "remaining": [
+        {
+          "name": "master",
+          "sha": "40d8723b98588d2fd85f90a01d1a71715912c715",
+          "protected": false
+        }
+      ],
+      "initialBaseSha": "8aa1963618e67013c64cd3d10c43e43dd55b2b3e",
+      "finalBaseSha": "40d8723b98588d2fd85f90a01d1a71715912c715",
+      "openPullRequests": [],
+      "defaultUnchanged": true,
+      "localStatus": "",
+      "localBranches": [
+        "master"
+      ],
+      "rulesets": [],
+      "analyzedBranches": [
+        {
+          "name": "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+          "sha": "79ae6b6eb853c011fe91e5a98a2ab27eaef30bc2",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+              "mergeCommit": {
+                "oid": "0352cb88b90cbe5335647ea6977b9d77592526b2"
+              },
+              "number": 12,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/MathAPI/pull/12"
+            }
+          ],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "devops",
+          "sha": "52ed598d7d1b226d16b39bf64bfa82105aa1f119",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "fix/math-empty-test-suite",
+          "sha": "641e8fccbe59a8f49115c8c1a86b0e4ee5438e59",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "fix/math-empty-test-suite",
+              "mergeCommit": {
+                "oid": "641e8fccbe59a8f49115c8c1a86b0e4ee5438e59"
+              },
+              "number": 13,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/MathAPI/pull/13"
+            }
+          ],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "master+fisica",
+          "sha": "718fc48e94da665b05632cd885f4ffd7f7b2a608",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "master",
+          "sha": "8aa1963618e67013c64cd3d10c43e43dd55b2b3e",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D — PRINCIPAL",
+          "decision": "preservar",
+          "reason": "Branch padrão mantida; nunca é alvo de exclusão.",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee",
+          "sha": "32fec6a5d079bcdc9ff0a406e47d8e3e3415927c",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "32fec6a5d079bcdc9ff0a406e47d8e3e3415927c\tsnyk-bot\t2025-12-21T01:02:27Z\tfix: upgrade body-parser from 2.2.0 to 2.2.1"
+          ],
+          "cherry": [
+            "+ 32fec6a5d079bcdc9ff0a406e47d8e3e3415927c"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee",
+              "mergeCommit": {
+                "oid": "8659d204789b370192b0bd1d23f4f6b41b017143"
+              },
+              "number": 10,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/MathAPI/pull/10"
+            }
+          ],
+          "classification": "A/E - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69",
+          "sha": "edf3ff3549c6da07ae7f2e144ef056f6535ac3c3",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "edf3ff3549c6da07ae7f2e144ef056f6535ac3c3\tsnyk-bot\t2025-12-07T01:54:11Z\tfix: upgrade nodemon from 3.1.10 to 3.1.11"
+          ],
+          "cherry": [
+            "+ edf3ff3549c6da07ae7f2e144ef056f6535ac3c3"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69",
+              "mergeCommit": null,
+              "number": 8,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/MathAPI/pull/8"
+            }
+          ],
+          "classification": "A/E - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-94790ca57e781753a3e5354af5371e1e",
+          "sha": "91039f80cd21e2f26d96f960c6d97d2c485e6de1",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "91039f80cd21e2f26d96f960c6d97d2c485e6de1\tsnyk-bot\t2025-12-28T02:41:20Z\tfix: upgrade express from 5.1.0 to 5.2.1"
+          ],
+          "cherry": [
+            "+ 91039f80cd21e2f26d96f960c6d97d2c485e6de1"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-94790ca57e781753a3e5354af5371e1e",
+              "mergeCommit": {
+                "oid": "1e707144e24885519df53006acf65422820f5397"
+              },
+              "number": 11,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/MathAPI/pull/11"
+            }
+          ],
+          "classification": "A/E - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-94790ca57e781753a3e5354af5371e1e",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-ead55b97469c15f3184f942d35ba663d",
+          "sha": "a92ad7ac741694f21d4a9e82cdbe51906222f5d7",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "a92ad7ac741694f21d4a9e82cdbe51906222f5d7\tsnyk-bot\t2025-12-13T19:37:48Z\tfix: upgrade matrix-js from 1.7.1 to 1.8.0"
+          ],
+          "cherry": [
+            "+ a92ad7ac741694f21d4a9e82cdbe51906222f5d7"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "package-lock.json",
+              "package.json"
+            ]
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "master",
+              "headRefName": "snyk-upgrade-ead55b97469c15f3184f942d35ba663d",
+              "mergeCommit": null,
+              "number": 9,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/MathAPI/pull/9"
+            }
+          ],
+          "classification": "A/E - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-ead55b97469c15f3184f942d35ba663d",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "repository": "Ceos",
+      "base": "main",
+      "before": 16,
+      "after": 6,
+      "deletedInitial": 10,
+      "deletedOperations": 10,
+      "remaining": [
+        {
+          "name": "devops",
+          "sha": "5b011efac7551b57f815f0c93a80ed32d618c7a0",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "04e50e65c4f3a709ff42384d644f6d5693e598a5",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b",
+          "sha": "6204714e16d6cb3748d763ad816107aef321f3ef",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222",
+          "sha": "78bf7f231af9eba863a19383688e08c1ca694062",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-3399b48fd1180f922c825a04f4110ca8",
+          "sha": "df41fdbfe532c1f68c84e129aa5264478612a8ed",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8",
+          "sha": "39f9ac5a8482c25b9647552bfcf88c5b869881b8",
+          "protected": false
+        }
+      ],
+      "initialBaseSha": "04e50e65c4f3a709ff42384d644f6d5693e598a5",
+      "finalBaseSha": "04e50e65c4f3a709ff42384d644f6d5693e598a5",
+      "openPullRequests": [],
+      "defaultUnchanged": true,
+      "localStatus": "",
+      "localBranches": [
+        "main"
+      ],
+      "rulesets": [],
+      "analyzedBranches": [
+        {
+          "name": "backup/main-before-delete-58fa116",
+          "sha": "58fa116a1666a39328527110ed4519c9d3063361",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "backup/main-before-delete-20251124-022738",
+          "sha": "58fa116a1666a39328527110ed4519c9d3063361",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "copilot/add-ci-config-for-vercel",
+          "sha": "8b03ac4aa9999c557e91a18a49cc449ab35944f6",
+          "exclusiveInitial": 3,
+          "exclusiveCommits": [
+            "8b03ac4aa9999c557e91a18a49cc449ab35944f6\tcopilot-swe-agent[bot]\t2025-10-30T22:40:00Z\tAdd CI/CD configuration for Vercel deployment",
+            "d8cceabe8fb84cdeec2852d2b082ee0c4bb56490\tcopilot-swe-agent[bot]\t2025-10-30T22:36:34Z\tInitial plan for Vercel CI/CD configuration",
+            "ea50b825a17f3ddfbb0b918598c4a13b43f3bcd8\tcopilot-swe-agent[bot]\t2025-10-30T22:33:26Z\tInitial plan"
+          ],
+          "cherry": [
+            "+ ea50b825a17f3ddfbb0b918598c4a13b43f3bcd8",
+            "+ d8cceabe8fb84cdeec2852d2b082ee0c4bb56490",
+            "+ 8b03ac4aa9999c557e91a18a49cc449ab35944f6"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "A\t.github/workflows/vercel-deploy.yml",
+            "M\t.gitignore",
+            "A\t.vercelignore",
+            "A\tREADME-DEVOPS.md",
+            "M\tpackage-lock.json",
+            "A\tvercel.json"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              ".gitignore",
+              "vercel.json"
+            ]
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "copilot/add-ci-config-for-vercel",
+              "mergeCommit": null,
+              "number": 1,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/Ceos/pull/1"
+            }
+          ],
+          "classification": "B/E - OBSOLETA",
+          "decision": "excluída",
+          "reason": "PR #1 encerrada; a principal ja tem CI de testes/build e vercel.json. O workflow antigo duplicaria deploys e usa configuracao antiga de Node/Vercel. Conflitos em .gitignore e vercel.json nao devem reverter o proxy atual.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/copilot/add-ci-config-for-vercel",
+          "protected": false
+        },
+        {
+          "name": "devops",
+          "sha": "5b011efac7551b57f815f0c93a80ed32d618c7a0",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D - ATIVA",
+          "decision": "preservada",
+          "reason": "Preview Vercel READY dpl_GTPiyFpHw4xBTDsY5MjNN66JCX5q e alias ceos-git-devops-rhu4ns-projects.vercel.app; preservada por instrucao expressa.",
+          "protected": false
+        },
+        {
+          "name": "front",
+          "sha": "8d2b1a1eb2ff411285b120c2b17ae01cf6f1359d",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "logoff",
+          "sha": "1a1ca84724264003e04f3c2e0d6ef6315a4ef187",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "1a1ca84724264003e04f3c2e0d6ef6315a4ef187\tRHU4N\t2025-10-18T09:17:40-03:00\tlogout"
+          ],
+          "cherry": [
+            "+ 1a1ca84724264003e04f3c2e0d6ef6315a4ef187"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tsrc/presentation/context/AuthContext.js"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "src/presentation/context/AuthContext.js"
+            ]
+          },
+          "pullRequests": [],
+          "classification": "B - OBSOLETA",
+          "decision": "excluída",
+          "reason": "Logout antigo usa token em localStorage e URL localhost fixa. AuthContext atual usa cookie/session, apiClient configurado, logout server-side e limpeza local; 23 testes de contratos aprovados.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/logoff",
+          "protected": false
+        },
+        {
+          "name": "logout",
+          "sha": "0dc45f1c446071b68df37510e82cf006ecfb4dea",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "0dc45f1c446071b68df37510e82cf006ecfb4dea\tRHU4N\t2025-11-01T10:09:13-03:00\tlogout e inicio expo"
+          ],
+          "cherry": [
+            "+ 0dc45f1c446071b68df37510e82cf006ecfb4dea"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tsrc/infrastructure/api/UserApiRepository.js"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [],
+          "classification": "B - OBSOLETA",
+          "decision": "excluída",
+          "reason": "A principal ja tem logout no AuthContext e exportacao JSON/CSV em Historico.js. O helper antigo depende de /historico/export, incompat?vel com /historicos atual. Recuperavel por tag.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/logout",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "04e50e65c4f3a709ff42384d644f6d5693e598a5",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D — PRINCIPAL",
+          "decision": "preservar",
+          "reason": "Branch padrão mantida; nunca é alvo de exclusão.",
+          "protected": false
+        },
+        {
+          "name": "snyk-fix-59ba33016261166bf26c5a8eda99da0f",
+          "sha": "80732e60ec0e91e7c2fae643aa750463c23e4866",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "80732e60ec0e91e7c2fae643aa750463c23e4866\tsnyk-bot\t2026-02-13T15:43:00Z\tfix: package.json & package-lock.json to reduce vulnerabilities"
+          ],
+          "cherry": [
+            "- 80732e60ec0e91e7c2fae643aa750463c23e4866"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-fix-59ba33016261166bf26c5a8eda99da0f",
+              "mergeCommit": {
+                "oid": "04e50e65c4f3a709ff42384d644f6d5693e598a5"
+              },
+              "number": 8,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/Ceos/pull/8"
+            }
+          ],
+          "classification": "A/E - INTEGRADA",
+          "decision": "excluída",
+          "reason": "PR #8 integrada por squash; git cherry marca patch equivalente (-) e axios ^1.13.5 ja esta na principal. Tag preserva o SHA original do bot.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-fix-59ba33016261166bf26c5a8eda99da0f",
+          "protected": false
+        },
+        {
+          "name": "snyk-fix-e2c6a701657ba3451312c10e2e5d2230",
+          "sha": "c21510ef168fb7a2b80c1f36b46b11f3cfd243de",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-fix-e2c6a701657ba3451312c10e2e5d2230",
+              "mergeCommit": {
+                "oid": "69994623486d218fa08e407928efef0da5ba1d9d"
+              },
+              "number": 7,
+              "state": "MERGED",
+              "url": "https://github.com/RHU4N/Ceos/pull/7"
+            }
+          ],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b",
+          "sha": "6204714e16d6cb3748d763ad816107aef321f3ef",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "6204714e16d6cb3748d763ad816107aef321f3ef\tsnyk-bot\t2025-12-05T12:41:15Z\tfix: upgrade react from 19.1.0 to 19.2.0"
+          ],
+          "cherry": [
+            "+ 6204714e16d6cb3748d763ad816107aef321f3ef"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b",
+              "mergeCommit": null,
+              "number": 2,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/Ceos/pull/2"
+            }
+          ],
+          "classification": "C/E - PENDENTE DE MERGE",
+          "decision": "preservada",
+          "reason": "Atualizacao opcional de React/ReactDOM/testing-library ainda ausente, PR antiga encerrada. Preservada: merges/push no Ceos disparam deploy Vercel (inclusive workflow por hook), proibido nesta tarefa; o build CI atual tambem tem avisos ESLint preexistentes. Nao apagar proposta nao integrada.",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222",
+          "sha": "78bf7f231af9eba863a19383688e08c1ca694062",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "78bf7f231af9eba863a19383688e08c1ca694062\tsnyk-bot\t2025-12-05T12:41:20Z\tfix: upgrade react-dom from 19.1.0 to 19.2.0"
+          ],
+          "cherry": [
+            "+ 78bf7f231af9eba863a19383688e08c1ca694062"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222",
+              "mergeCommit": null,
+              "number": 3,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/Ceos/pull/3"
+            }
+          ],
+          "classification": "C/E - PENDENTE DE MERGE",
+          "decision": "preservada",
+          "reason": "Atualizacao opcional de React/ReactDOM/testing-library ainda ausente, PR antiga encerrada. Preservada: merges/push no Ceos disparam deploy Vercel (inclusive workflow por hook), proibido nesta tarefa; o build CI atual tambem tem avisos ESLint preexistentes. Nao apagar proposta nao integrada.",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-3399b48fd1180f922c825a04f4110ca8",
+          "sha": "df41fdbfe532c1f68c84e129aa5264478612a8ed",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "df41fdbfe532c1f68c84e129aa5264478612a8ed\tsnyk-bot\t2025-12-05T12:41:27Z\tfix: upgrade @testing-library/jest-dom from 6.6.3 to 6.9.1"
+          ],
+          "cherry": [
+            "+ df41fdbfe532c1f68c84e129aa5264478612a8ed"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-upgrade-3399b48fd1180f922c825a04f4110ca8",
+              "mergeCommit": null,
+              "number": 5,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/Ceos/pull/5"
+            }
+          ],
+          "classification": "C/E - PENDENTE DE MERGE",
+          "decision": "preservada",
+          "reason": "Atualizacao opcional de React/ReactDOM/testing-library ainda ausente, PR antiga encerrada. Preservada: merges/push no Ceos disparam deploy Vercel (inclusive workflow por hook), proibido nesta tarefa; o build CI atual tambem tem avisos ESLint preexistentes. Nao apagar proposta nao integrada.",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c",
+          "sha": "5f3d07d933f7fea075d0c71aff399f7c7d7baa85",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "5f3d07d933f7fea075d0c71aff399f7c7d7baa85\tsnyk-bot\t2025-12-05T12:41:24Z\tfix: upgrade react-router-dom from 7.6.0 to 7.9.6"
+          ],
+          "cherry": [
+            "+ 5f3d07d933f7fea075d0c71aff399f7c7d7baa85"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": false,
+            "status": 1,
+            "conflictPaths": [
+              "package-lock.json",
+              "package.json"
+            ]
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c",
+              "mergeCommit": null,
+              "number": 4,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/Ceos/pull/4"
+            }
+          ],
+          "classification": "B/E - OBSOLETA",
+          "decision": "excluída",
+          "reason": "Proposta react-router-dom 7.9.6 foi superada por 7.12.0 na principal via PR #7. Nao aplicar downgrade nem lock antigo.",
+          "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c",
+          "protected": false
+        },
+        {
+          "name": "snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8",
+          "sha": "39f9ac5a8482c25b9647552bfcf88c5b869881b8",
+          "exclusiveInitial": 1,
+          "exclusiveCommits": [
+            "39f9ac5a8482c25b9647552bfcf88c5b869881b8\tsnyk-bot\t2025-12-05T12:41:31Z\tfix: upgrade @testing-library/dom from 10.4.0 to 10.4.1"
+          ],
+          "cherry": [
+            "+ 39f9ac5a8482c25b9647552bfcf88c5b869881b8"
+          ],
+          "initiallyIntegrated": false,
+          "contributionFiles": [
+            "M\tpackage-lock.json",
+            "M\tpackage.json"
+          ],
+          "mergeSimulation": {
+            "clean": true,
+            "status": 0,
+            "conflictPaths": []
+          },
+          "pullRequests": [
+            {
+              "baseRefName": "main",
+              "headRefName": "snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8",
+              "mergeCommit": null,
+              "number": 6,
+              "state": "CLOSED",
+              "url": "https://github.com/RHU4N/Ceos/pull/6"
+            }
+          ],
+          "classification": "C/E - PENDENTE DE MERGE",
+          "decision": "preservada",
+          "reason": "Atualizacao opcional de React/ReactDOM/testing-library ainda ausente, PR antiga encerrada. Preservada: merges/push no Ceos disparam deploy Vercel (inclusive workflow por hook), proibido nesta tarefa; o build CI atual tambem tem avisos ESLint preexistentes. Nao apagar proposta nao integrada.",
+          "protected": false
+        },
+        {
+          "name": "tts",
+          "sha": "af400227ec131ea1051e47b9d9fbdb57405a950c",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "A - INTEGRADA",
+          "decision": "excluída",
+          "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "repository": "CeosApp",
+      "base": "main",
+      "before": 1,
+      "after": 1,
+      "deletedInitial": 0,
+      "deletedOperations": 0,
+      "remaining": [
+        {
+          "name": "main",
+          "sha": "11b6457f2536c8d817da64e6cd7a2c30f6bfca09",
+          "protected": false
+        }
+      ],
+      "initialBaseSha": "11b6457f2536c8d817da64e6cd7a2c30f6bfca09",
+      "finalBaseSha": "11b6457f2536c8d817da64e6cd7a2c30f6bfca09",
+      "openPullRequests": [],
+      "defaultUnchanged": true,
+      "localStatus": "",
+      "localBranches": [
+        "main"
+      ],
+      "rulesets": [],
+      "analyzedBranches": [
+        {
+          "name": "main",
+          "sha": "11b6457f2536c8d817da64e6cd7a2c30f6bfca09",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D — PRINCIPAL",
+          "decision": "preservar",
+          "reason": "Branch padrão mantida; nunca é alvo de exclusão.",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "repository": "CeosB",
+      "base": "front",
+      "before": 1,
+      "after": 1,
+      "deletedInitial": 0,
+      "deletedOperations": 0,
+      "remaining": [
+        {
+          "name": "front",
+          "sha": "6d88893a015e12e40b73d8d72bba49457420781e",
+          "protected": false
+        }
+      ],
+      "initialBaseSha": "6d88893a015e12e40b73d8d72bba49457420781e",
+      "finalBaseSha": "6d88893a015e12e40b73d8d72bba49457420781e",
+      "openPullRequests": [],
+      "defaultUnchanged": true,
+      "localStatus": "",
+      "localBranches": [
+        "front"
+      ],
+      "rulesets": [],
+      "analyzedBranches": [
+        {
+          "name": "front",
+          "sha": "6d88893a015e12e40b73d8d72bba49457420781e",
+          "exclusiveInitial": 0,
+          "exclusiveCommits": [],
+          "cherry": [],
+          "initiallyIntegrated": true,
+          "contributionFiles": [],
+          "mergeSimulation": {
+            "clean": true
+          },
+          "pullRequests": [],
+          "classification": "D — PRINCIPAL",
+          "decision": "preservar",
+          "reason": "Branch padrão mantida; nunca é alvo de exclusão.",
+          "protected": false
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "repository": "ceos-mensageria",
+      "branch": "feat/SCRUM-63-68-75-mensageria",
+      "sha": "282cdae697b4928fc9840c361744056996972c8e",
+      "base": "main",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:29:50.526Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+      "sha": "73bfbe3af9f2797251d0893a2f0c1c7d132863f7",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:29:56.951Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "devops",
+      "sha": "3d135ad58aa036d6ce1ca842dffc96ee1b764c1e",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:30:03.529Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "feat/SCRUM-75-iot-ingestion",
+      "sha": "6e32ee6c875701d5779cf7148cc29ccfcbbdfcc2",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:30:09.637Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "newArch",
+      "sha": "b0ea0dfb403c9465ef1986f08ef6224435a3581f",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:30:15.955Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "swagger",
+      "sha": "be776b92335edcfd3a83ecacf475d013aa72c405",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:30:22.266Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+      "sha": "79ae6b6eb853c011fe91e5a98a2ab27eaef30bc2",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:30:28.446Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "devops",
+      "sha": "52ed598d7d1b226d16b39bf64bfa82105aa1f119",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:30:34.596Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "fix/math-empty-test-suite",
+      "sha": "641e8fccbe59a8f49115c8c1a86b0e4ee5438e59",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "observation": "Exclusao do lote interrompido confirmada por novo inventario remoto; commit permanece ancestral da principal.",
+      "checkedAt": "2026-11-14T12:38:26.336Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "master+fisica",
+      "sha": "718fc48e94da665b05632cd885f4ffd7f7b2a608",
+      "base": "master",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:38:33.016Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "backup/main-before-delete-58fa116",
+      "sha": "58fa116a1666a39328527110ed4519c9d3063361",
+      "base": "main",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:38:39.835Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "backup/main-before-delete-20251124-022738",
+      "sha": "58fa116a1666a39328527110ed4519c9d3063361",
+      "base": "main",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:38:46.235Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "front",
+      "sha": "8d2b1a1eb2ff411285b120c2b17ae01cf6f1359d",
+      "base": "main",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:38:52.756Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "snyk-fix-e2c6a701657ba3451312c10e2e5d2230",
+      "sha": "c21510ef168fb7a2b80c1f36b46b11f3cfd243de",
+      "base": "main",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:38:59.236Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "tts",
+      "sha": "af400227ec131ea1051e47b9d9fbdb57405a950c",
+      "base": "main",
+      "category": "A - INTEGRADA",
+      "reason": "Todos os commits sao ancestrais da principal; sem PR aberta, protecao ou deploy associado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:39:05.605Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee",
+      "sha": "32fec6a5d079bcdc9ff0a406e47d8e3e3415927c",
+      "base": "master",
+      "category": "A/E - INTEGRADA",
+      "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:41:37.389Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69",
+      "sha": "edf3ff3549c6da07ae7f2e144ef056f6535ac3c3",
+      "base": "master",
+      "category": "A/E - INTEGRADA",
+      "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:41:47.631Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "snyk-upgrade-94790ca57e781753a3e5354af5371e1e",
+      "sha": "91039f80cd21e2f26d96f960c6d97d2c485e6de1",
+      "base": "master",
+      "category": "A/E - INTEGRADA",
+      "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-94790ca57e781753a3e5354af5371e1e",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:41:57.500Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "snyk-upgrade-ead55b97469c15f3184f942d35ba663d",
+      "sha": "a92ad7ac741694f21d4a9e82cdbe51906222f5d7",
+      "base": "master",
+      "category": "A/E - INTEGRADA",
+      "reason": "Propostas de body-parser/Express ja integradas pelas PRs #10/#11; matrix-js/nodemon integrados na PR #14, merge 40d8723. Foram preservadas as versoes atuais e passaram 88 testes, Newman e smoke. O SHA original e arquivado para preservar squash/adaptacao.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-ead55b97469c15f3184f942d35ba663d",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:42:07.689Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "us20-funcoes-personalizadas",
+      "sha": "7f8dec9ee8881f487a402258e57303c23dcee4c6",
+      "base": "master",
+      "category": "A - INTEGRADA POR SQUASH",
+      "reason": "PR #8 integrada; FormulaValidator.js, CustomFunctionUseCases.js, DTOs, HistoricoController.js e FormulaValidator.test.js identicos entre a branch e a principal. Os contratos mobile/historico estao na principal e cobertos por testes. Preservar os 3 commits originais, inclusive a contribuicao de Vitor, por tag.",
+      "exclusiveBefore": 3,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/us20-funcoes-personalizadas",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:42:17.671Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "deleteHistorico",
+      "sha": "62daf802cb1012b8b730094ea930979f534fe71b",
+      "base": "master",
+      "category": "B - OBSOLETA",
+      "reason": "Implementacao antiga usa historico embutido em users e arquivo db legado. A principal tem clearHistorico/deleteHistoricoItem na colecao historicos, rotas autenticadas e isolamento por dono; nao reintroduzir a arquitetura antiga.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/deleteHistorico",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:42:27.532Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "logoff",
+      "sha": "c276e8199f81e8e04926dd5b7e8c5555675aea2b",
+      "base": "master",
+      "category": "B - OBSOLETA",
+      "reason": "Armazenamento de JWTs/blacklist em novas colecoes foi substituido por tokenVersion, cookies seguros, refresh e logout autenticados. AuthSecurity/ControllersResponses/CI validam a implementacao atual.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/logoff",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:42:37.695Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "logout",
+      "sha": "88a41fea4c061e59fb081662abd592df13c4a34a",
+      "base": "master",
+      "category": "B - OBSOLETA",
+      "reason": "Blacklist baseada em jwt.decode e exportacao da colecao embutida usam contratos removidos. A principal usa tokenVersion e historicos por usuario; o Web exporta JSON/CSV localmente. O formato TXT e a versao antiga ficam integralmente recuperaveis na tag, sem reaplicar endpoints legados ou tratamento de erros que ignora falhas.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/logout",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:42:47.531Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "logoff",
+      "sha": "1a1ca84724264003e04f3c2e0d6ef6315a4ef187",
+      "base": "main",
+      "category": "B - OBSOLETA",
+      "reason": "Logout antigo usa token em localStorage e URL localhost fixa. AuthContext atual usa cookie/session, apiClient configurado, logout server-side e limpeza local; 23 testes de contratos aprovados.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/logoff",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:42:57.351Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "logout",
+      "sha": "0dc45f1c446071b68df37510e82cf006ecfb4dea",
+      "base": "main",
+      "category": "B - OBSOLETA",
+      "reason": "A principal ja tem logout no AuthContext e exportacao JSON/CSV em Historico.js. O helper antigo depende de /historico/export, incompat?vel com /historicos atual. Recuperavel por tag.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/logout",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:43:07.281Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "copilot/add-ci-config-for-vercel",
+      "sha": "8b03ac4aa9999c557e91a18a49cc449ab35944f6",
+      "base": "main",
+      "category": "B/E - OBSOLETA",
+      "reason": "PR #1 encerrada; a principal ja tem CI de testes/build e vercel.json. O workflow antigo duplicaria deploys e usa configuracao antiga de Node/Vercel. Conflitos em .gitignore e vercel.json nao devem reverter o proxy atual.",
+      "exclusiveBefore": 3,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/copilot/add-ci-config-for-vercel",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:43:16.975Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "snyk-fix-59ba33016261166bf26c5a8eda99da0f",
+      "sha": "80732e60ec0e91e7c2fae643aa750463c23e4866",
+      "base": "main",
+      "category": "A/E - INTEGRADA",
+      "reason": "PR #8 integrada por squash; git cherry marca patch equivalente (-) e axios ^1.13.5 ja esta na principal. Tag preserva o SHA original do bot.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-fix-59ba33016261166bf26c5a8eda99da0f",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:43:26.881Z"
+    },
+    {
+      "repository": "Ceos",
+      "branch": "snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c",
+      "sha": "5f3d07d933f7fea075d0c71aff399f7c7d7baa85",
+      "base": "main",
+      "category": "B/E - OBSOLETA",
+      "reason": "Proposta react-router-dom 7.9.6 foi superada por 7.12.0 na principal via PR #7. Nao aplicar downgrade nem lock antigo.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:43:36.981Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-fix-3ecafa86673ae530e578d30305432a23",
+      "sha": "74256f3e409c4fc659368b74754f4bbe75fb6b2e",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-fix-3ecafa86673ae530e578d30305432a23",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:46:57.639Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-fix-8ce37f352e29ecd47744413ef48da5ec",
+      "sha": "8f11a79cb708ef6430af80526c3e26054b404a47",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-fix-8ce37f352e29ecd47744413ef48da5ec",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:47:07.837Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-fix-1648231b4d687d32e5e06430068e4729",
+      "sha": "ce6cdb606d11580ce2364d4ddb90c0fdd8e713b7",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:47:14.548Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27",
+      "sha": "df7225beaf551781caa395d5240511a7d1525402",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:47:24.436Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29",
+      "sha": "ac8847546f7edac02f05b7db1558759f63d8cbe4",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:47:34.532Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-upgrade-abaac84096abf4a8735f93cdc410accd",
+      "sha": "7678ccf2e225a26e8bc94916f0b9fe877991a1ed",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-abaac84096abf4a8735f93cdc410accd",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:47:44.448Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29",
+      "sha": "b1d0f45047ebfd901b5baa74f3965ed52f753ead",
+      "base": "master",
+      "category": "A/B/E - INTEGRADA OU SUPERADA",
+      "reason": "Proposta revisada e consolidada pela PR #11. Mongoose 8.24.7 preservado pelo commit original da PR #10; axios/body-parser substituidos por patches atuais sem reduzir versoes; mongodb/nodemon incorporados. CI, Newman, Snyk, 61 testes e 7 integracoes MongoDB aprovados. Arquivar SHA original quando nao for ancestral.",
+      "exclusiveBefore": 1,
+      "archiveTag": "archive/branch-cleanup-2026-11-14/snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29",
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:47:54.499Z"
+    },
+    {
+      "repository": "LoginAPICeos",
+      "branch": "chore/branch-cleanup-dependencies",
+      "sha": "4c540cf58b79d5a22b626f440903f6781b391619",
+      "base": "master",
+      "category": "A - CONSOLIDACAO INTEGRADA",
+      "reason": "Branch temporaria desta execucao; PR de consolidacao integrada com todos os commits preservados na principal e skip render verificado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:48:01.033Z"
+    },
+    {
+      "repository": "MathAPI",
+      "branch": "chore/branch-cleanup-dependencies",
+      "sha": "d97ac5b186aaa196416bdecd7d82d9334745752f",
+      "base": "master",
+      "category": "A - CONSOLIDACAO INTEGRADA",
+      "reason": "Branch temporaria desta execucao; PR de consolidacao integrada com todos os commits preservados na principal e skip render verificado.",
+      "exclusiveBefore": 0,
+      "deleted": true,
+      "checkedAt": "2026-11-14T12:48:07.618Z"
+    }
+  ],
+  "merges": [
+    {
+      "repository": "MathAPI",
+      "pr": 14,
+      "sha": "40d8723b98588d2fd85f90a01d1a71715912c715",
+      "deploySkipped": true
+    },
+    {
+      "repository": "LoginAPICeos",
+      "pr": 11,
+      "sha": "0e564c88d33efd444694fac1c4616d2ae6de99f5",
+      "deploySkipped": true
+    }
+  ],
+  "tests": {
+    "ceos-mensageria": "40 testes unitários/contrato e análise sintática aprovados; 7 cenários com Functions host, Azurite, Express e MongoDB isolados contra o Backend consolidado aprovados. Nenhuma chamada ou mudança Azure.",
+    "LoginAPICeos": "61 testes Jest, 7 integrações MongoDB reais isoladas, análise sintática, Newman e Snyk externo aprovados na PR #11. Auditoria npm: zero moderadas/altas/críticas e seis baixas na cadeia de desenvolvimento do Jest; não foi feito downgrade/force para removê-las.",
+    "MathAPI": "88 testes em 10 suítes aprovados; CI, Newman, smoke e Snyk da PR #14 aprovados. Todas as calculadoras e contratos preservados.",
+    "Ceos": "23 testes em 7 suítes aprovados, sem mudança de código. Build em CI=true falha por avisos ESLint preexistentes: variáveis repo não usadas em Cinetica/Dinamica/Energia e atribuição a const em Estequiometria. Não foram corrigidos nesta limpeza nem encobertos.",
+    "CeosApp": "7 testes aprovados. Lint preexistente falha em tests/ttsAccessibility.test.cjs:7, __dirname não definido. Projeto sem arquivos TypeScript/tsconfig: typecheck TypeScript não aplicável. Sem alterações de aplicação ou dependências.",
+    "CeosB": "Somente leitura/auditoria; sem merge ou alteração de código. Front preservada no SHA original. Nenhuma instalação/build/deploy desnecessário foi executado."
+  },
+  "productionDeploymentsUnchanged": true,
+  "totals": {
+    "before": 46,
+    "after": 11,
+    "deletedInitial": 35,
+    "deletedOperations": 37
+  }
+}
