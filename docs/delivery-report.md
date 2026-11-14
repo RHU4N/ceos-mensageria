@@ -70,3 +70,11 @@ poison no Azure sem descartar evidências. Rotacionar os segredos MongoDB histó
 
 Nenhuma das três histórias deve ser marcada concluída enquanto essa validação
 publicada estiver pendente. A matriz contém o status individual das 36 subtarefas.
+
+## Publica??o GitHub da mensageria
+
+[PR #1](https://github.com/RHU4N/ceos-mensageria/pull/1), com commits a2da353
+(Queue Trigger), c611cec (poison), 6ce34d0 (testes) e afaeb4c (documenta??o).
+A CI Node.js 22 passou em testes unit?rios, contrato, segredos e fluxo completo
+com runtime real: [execu??o](https://github.com/RHU4N/ceos-mensageria/actions/runs/43587306642).
+As verifica??es HTTPS do Backend est?o em live-backend-evidence.json.

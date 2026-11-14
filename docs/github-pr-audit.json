@@ -1,0 +1,277 @@
+﻿[
+    {
+        "pullRequests":  {
+                             "value":  [
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "feat/SCRUM-63-68-75-mensageria",
+                                               "mergedAt":  null,
+                                               "number":  1,
+                                               "state":  "OPEN",
+                                               "title":  "feat(SCRUM-63): completar mensageria, recuperação e integração IoT",
+                                               "url":  "https://github.com/RHU4N/ceos-mensageria/pull/1"
+                                           }
+                                       ],
+                             "Count":  1
+                         },
+        "repository":  "RHU4N/ceos-mensageria"
+    },
+    {
+        "pullRequests":  {
+                             "value":  [
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "feat/SCRUM-75-iot-ingestion",
+                                               "mergedAt":  "2026-11-14T10:45:02Z",
+                                               "number":  9,
+                                               "state":  "MERGED",
+                                               "title":  "feat(SCRUM-75): integrar mensageria IoT com persistência segura",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/9"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "us20-funcoes-personalizadas",
+                                               "mergedAt":  "2026-10-17T17:10:30Z",
+                                               "number":  8,
+                                               "state":  "MERGED",
+                                               "title":  "US20 - Implementar funçoes personalizadas no Backend",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/8"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+                                               "mergedAt":  "2026-09-29T01:22:58Z",
+                                               "number":  7,
+                                               "state":  "MERGED",
+                                               "title":  "ST11.02 — Definir padrão de resposta de sucesso",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/7"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-fix-3ecafa86673ae530e578d30305432a23",
+                                               "mergedAt":  null,
+                                               "number":  6,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Security upgrade axios from 1.4.0 to 1.13.5",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/6"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27",
+                                               "mergedAt":  null,
+                                               "number":  5,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade body-parser from 2.2.0 to 2.2.1",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/5"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29",
+                                               "mergedAt":  null,
+                                               "number":  4,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade nodemon from 3.1.10 to 3.1.11",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/4"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29",
+                                               "mergedAt":  null,
+                                               "number":  3,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade mongodb from 6.20.0 to 6.21.0",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/3"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-abaac84096abf4a8735f93cdc410accd",
+                                               "mergedAt":  null,
+                                               "number":  2,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade mongoose from 8.15.0 to 8.19.3",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/2"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-fix-8ce37f352e29ecd47744413ef48da5ec",
+                                               "mergedAt":  null,
+                                               "number":  1,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Security upgrade axios from 1.4.0 to 1.12.0",
+                                               "url":  "https://github.com/RHU4N/LoginAPICeos/pull/1"
+                                           }
+                                       ],
+                             "Count":  9
+                         },
+        "repository":  "RHU4N/LoginAPICeos"
+    },
+    {
+        "pullRequests":  {
+                             "value":  [
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "fix/math-empty-test-suite",
+                                               "mergedAt":  "2026-10-24T10:05:06Z",
+                                               "number":  13,
+                                               "state":  "MERGED",
+                                               "title":  "test: remover suíte vazia que quebra o Jest",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/13"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "Scrum-50-padronizar-respostas-e-tratamento-de-erros-das-apis",
+                                               "mergedAt":  "2026-09-24T00:50:09Z",
+                                               "number":  12,
+                                               "state":  "MERGED",
+                                               "title":  "ST11.02 — Definir padrão de resposta de sucesso",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/12"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-94790ca57e781753a3e5354af5371e1e",
+                                               "mergedAt":  "2026-10-17T17:10:56Z",
+                                               "number":  11,
+                                               "state":  "MERGED",
+                                               "title":  "[Snyk] Upgrade express from 5.1.0 to 5.2.1",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/11"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee",
+                                               "mergedAt":  "2026-10-17T17:11:01Z",
+                                               "number":  10,
+                                               "state":  "MERGED",
+                                               "title":  "[Snyk] Upgrade body-parser from 2.2.0 to 2.2.1",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/10"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-ead55b97469c15f3184f942d35ba663d",
+                                               "mergedAt":  null,
+                                               "number":  9,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade matrix-js from 1.7.1 to 1.8.0",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/9"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69",
+                                               "mergedAt":  null,
+                                               "number":  8,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade nodemon from 3.1.10 to 3.1.11",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/8"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "cleanArch",
+                                               "mergedAt":  "2025-10-11T13:17:14Z",
+                                               "number":  2,
+                                               "state":  "MERGED",
+                                               "title":  "Clean arch",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/2"
+                                           },
+                                           {
+                                               "baseRefName":  "master",
+                                               "headRefName":  "fisica",
+                                               "mergedAt":  null,
+                                               "number":  1,
+                                               "state":  "CLOSED",
+                                               "title":  "API de fisica feita :D",
+                                               "url":  "https://github.com/RHU4N/MathAPI/pull/1"
+                                           }
+                                       ],
+                             "Count":  8
+                         },
+        "repository":  "RHU4N/MathAPI"
+    },
+    {
+        "pullRequests":  {
+                             "value":  [
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-fix-59ba33016261166bf26c5a8eda99da0f",
+                                               "mergedAt":  "2026-10-17T17:10:44Z",
+                                               "number":  8,
+                                               "state":  "MERGED",
+                                               "title":  "[Snyk] Security upgrade axios from 1.13.2 to 1.13.5",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/8"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-fix-e2c6a701657ba3451312c10e2e5d2230",
+                                               "mergedAt":  "2026-01-30T12:00:26Z",
+                                               "number":  7,
+                                               "state":  "MERGED",
+                                               "title":  "[Snyk] Security upgrade react-router-dom from 7.6.0 to 7.12.0",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/7"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8",
+                                               "mergedAt":  null,
+                                               "number":  6,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade @testing-library/dom from 10.4.0 to 10.4.1",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/6"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-upgrade-3399b48fd1180f922c825a04f4110ca8",
+                                               "mergedAt":  null,
+                                               "number":  5,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade @testing-library/jest-dom from 6.6.3 to 6.9.1",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/5"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c",
+                                               "mergedAt":  null,
+                                               "number":  4,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade react-router-dom from 7.6.0 to 7.9.6",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/4"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222",
+                                               "mergedAt":  null,
+                                               "number":  3,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade react-dom from 19.1.0 to 19.2.0",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/3"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b",
+                                               "mergedAt":  null,
+                                               "number":  2,
+                                               "state":  "CLOSED",
+                                               "title":  "[Snyk] Upgrade react from 19.1.0 to 19.2.0",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/2"
+                                           },
+                                           {
+                                               "baseRefName":  "main",
+                                               "headRefName":  "copilot/add-ci-config-for-vercel",
+                                               "mergedAt":  null,
+                                               "number":  1,
+                                               "state":  "CLOSED",
+                                               "title":  "Add CI/CD pipeline for automated Vercel deployments",
+                                               "url":  "https://github.com/RHU4N/Ceos/pull/1"
+                                           }
+                                       ],
+                             "Count":  8
+                         },
+        "repository":  "RHU4N/Ceos"
+    },
+    {
+        "pullRequests":  {
+                             "value":  [
+
+                                       ],
+                             "Count":  0
+                         },
+        "repository":  "RHU4N/CeosApp"
+    }
+]

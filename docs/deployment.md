@@ -51,5 +51,16 @@ no mesmo destino. Não apagar medições, índices, filas ou recursos. Revalidar
 Publisher e a disponibilidade do Backend antes de reativar. Rollback de código
 não desfaz dados gravados e não deve tentar fazê-lo.
 
+O pacote da revisão anterior do repositório foi guardado localmente em
+`.secrets/rollback-436fb9a.zip` (ignorado pelo Git). O comando de recuperação é:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rollback-code.ps1 -PackagePath .secrets/rollback-436fb9a.zip
+```
+
+Esse pacote corresponde ao código versionado anterior, não a uma cópia extraída
+do conteúdo remoto. O rollback foi preparado e validado estaticamente, sem ser
+executado contra Azure durante a entrega.
+
 Credenciais MongoDB apareceram no histórico antigo da LoginAPICeos. Rotacioná-las
 e atualizar o segredo de ambiente; a remoção do arquivo atual não elimina a exposição.
