@@ -10359,5 +10359,789 @@
         ]
       }
     }
-  ]
+  ],
+  "branchMissionRecheck20261116": {
+    "at": "2026-11-16T16:53:19.896Z",
+    "scope": "Revalidação da missão de branches; não inclui conclusão da implementação IoT/pt-BR",
+    "totals": [
+      {
+        "repo": "Ceos",
+        "remoteBefore": 10,
+        "remoteAfter": 10,
+        "localBefore": 10,
+        "localAfter": 10
+      },
+      {
+        "repo": "LoginAPICeos",
+        "remoteBefore": 1,
+        "remoteAfter": 1,
+        "localBefore": 2,
+        "localAfter": 2
+      },
+      {
+        "repo": "MathAPI",
+        "remoteBefore": 1,
+        "remoteAfter": 1,
+        "localBefore": 1,
+        "localAfter": 1
+      },
+      {
+        "repo": "ceos-mensageria",
+        "remoteBefore": 1,
+        "remoteAfter": 1,
+        "localBefore": 2,
+        "localAfter": 2
+      },
+      {
+        "repo": "CeosApp",
+        "remoteBefore": 1,
+        "remoteAfter": 1,
+        "localBefore": 2,
+        "localAfter": 2
+      }
+    ],
+    "matrix": [
+      {
+        "repo": "Ceos",
+        "branch": "chore/azure-api-migration",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "82dce4faf7efb12a4e7a092f6f97a88062c58ced",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 12,
+            "state": "closed",
+            "mergedAt": "2026-11-15T18:48:56Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_2YSMJALGu9GB4QsK8UNHL9zqA6bj",
+          "state": "READY",
+          "url": "ceos-85cvgzgdn-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "chore/consolidate-reviewed-dependencies",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "c8cfeb365e02d8cdf308a0fc92df6d90f34412a9",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 16,
+            "state": "closed",
+            "mergedAt": "2026-11-16T09:20:18Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_HvyU1TGe4Lnzc6VaG8APtiNtGb8L",
+          "state": "READY",
+          "url": "ceos-bp07zjx2o-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "feat/SCRUM-81-iot-multiusuario",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "7afcdede5045b93b780e0e15eaa69fb2d9424e76",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 9,
+            "state": "closed",
+            "mergedAt": "2026-11-14T16:46:30Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_2nvKyA79pSuh9vhFmqk3hipaRojW",
+          "state": "READY",
+          "url": "ceos-j94pmwvf8-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "feat/a02-private-blob",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "16e633aa612c5de29aa00befb5d56ddf97b1f11e",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 15,
+            "state": "closed",
+            "mergedAt": "2026-11-16T04:44:47Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_5MqCgMQzAyehsYQQKJYpMTcWDicc",
+          "state": "READY",
+          "url": "ceos-8yk86mq64-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "feat/iot-wokwi-ptbr",
+        "kind": "local",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": null,
+        "protected": false,
+        "uncommittedFiles": 7,
+        "action": "Preservar",
+        "reason": "Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "fix/SCRUM-81-refresh-outage",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "feeab71b5825b3513404757bd07dc31a5abd9ed5",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 11,
+            "state": "closed",
+            "mergedAt": "2026-11-15T18:48:57Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_JDNhrymQzcAFCmHG5yJ1Cnn5v3NM",
+          "state": "READY",
+          "url": "ceos-vgmj99xcl-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "fix/SCRUM-81-unlinked-history",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "204fc570a70c97ff6b74a211c02b3f0e9d5dee7a",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 10,
+            "state": "closed",
+            "mergedAt": "2026-11-14T17:45:35Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_E4gkQvzs3SYxX22V8bCiDGpAuv6V",
+          "state": "READY",
+          "url": "ceos-d2h87tnuy-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "fix/a02-nginx-runtime",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "ab28de7b9464a373e0bd8936083dfc1974d678f4",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 14,
+            "state": "closed",
+            "mergedAt": "2026-11-16T10:09:38Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_6L29HDCiRUZmu3EZZ9APpRqybuf5",
+          "state": "READY",
+          "url": "ceos-qghsodgpt-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "fix/ceos-env-audit",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "5910e48fd1600e735fe75300f3b276f9218df3ce",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [
+          {
+            "number": 13,
+            "state": "closed",
+            "mergedAt": "2026-11-16T02:44:47Z"
+          }
+        ],
+        "deploy": {
+          "id": "dpl_A4K3rmtXA4hpKRMqcuTbgphVVxKi",
+          "state": "READY",
+          "url": "ceos-nqwpuhf66-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "main",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": {
+          "branch": "main"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Branch principal real; publicação e código atual preservados"
+      },
+      {
+        "repo": "Ceos",
+        "branch": "devops",
+        "kind": "remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "5b011efac7551b57f815f0c93a80ed32d618c7a0",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": {
+          "id": "dpl_2SrYfs3zyb7V5TcPJmMK4bPyTkRb",
+          "state": "READY",
+          "url": "ceos-e9yc5uar1-rhu4ns-projects.vercel.app"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Conteúdo integrado, porém Preview existente; não há comprovação de desuso"
+      },
+      {
+        "repo": "LoginAPICeos",
+        "branch": "feat/iot-wokwi-ptbr",
+        "kind": "local",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": null,
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas"
+      },
+      {
+        "repo": "LoginAPICeos",
+        "branch": "master",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": {
+          "branch": "master"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Branch principal real; publicação e código atual preservados"
+      },
+      {
+        "repo": "MathAPI",
+        "branch": "master",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": {
+          "branch": "master"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Branch principal real; publicação e código atual preservados"
+      },
+      {
+        "repo": "ceos-mensageria",
+        "branch": "feat/iot-wokwi-ptbr",
+        "kind": "local",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "37507d3304b1fa2dda1a419afab4998cc7747546",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": null,
+        "protected": false,
+        "uncommittedFiles": 13,
+        "action": "Preservar",
+        "reason": "Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas"
+      },
+      {
+        "repo": "ceos-mensageria",
+        "branch": "main",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "37507d3304b1fa2dda1a419afab4998cc7747546",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": {
+          "branch": "main"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Branch principal real; publicação e código atual preservados"
+      },
+      {
+        "repo": "CeosApp",
+        "branch": "feat/iot-wokwi-ptbr",
+        "kind": "local",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "1b5a624dc48280183215cdb3697a1a1bd2663e2c",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": null,
+        "protected": false,
+        "uncommittedFiles": 5,
+        "action": "Preservar",
+        "reason": "Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas"
+      },
+      {
+        "repo": "CeosApp",
+        "branch": "main",
+        "kind": "local/remote",
+        "class": "D",
+        "exclusive": 0,
+        "sha": "1b5a624dc48280183215cdb3697a1a1bd2663e2c",
+        "integratedContent": true,
+        "cherry": [],
+        "files": [],
+        "pr": [],
+        "deploy": {
+          "branch": "main"
+        },
+        "protected": false,
+        "uncommittedFiles": 0,
+        "action": "Preservar",
+        "reason": "Branch principal real; publicação e código atual preservados"
+      }
+    ],
+    "allCommittedBranchesExclusiveZero": true,
+    "defaultsUnchangedBeforeDocumentation": true,
+    "allArchiveTagsPreserved": true,
+    "openPRsAtInventory": [],
+    "ci": [
+      {
+        "repo": "Ceos",
+        "runs": [
+          {
+            "id": 43846307755,
+            "name": "Security - npm audit (ceosFront)",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+            "url": "https://github.com/RHU4N/Ceos/actions/runs/43846307755"
+          },
+          {
+            "id": 43846307718,
+            "name": "CI - ceosFront",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+            "url": "https://github.com/RHU4N/Ceos/actions/runs/43846307718"
+          },
+          {
+            "id": 43846307712,
+            "name": "Docker smoke",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+            "url": "https://github.com/RHU4N/Ceos/actions/runs/43846307712"
+          },
+          {
+            "id": 43846307680,
+            "name": "Security - Snyk (ceosFront)",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+            "url": "https://github.com/RHU4N/Ceos/actions/runs/43846307680"
+          }
+        ]
+      },
+      {
+        "repo": "LoginAPICeos",
+        "runs": [
+          {
+            "id": 43805009590,
+            "name": "Docker smoke",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+            "url": "https://github.com/RHU4N/LoginAPICeos/actions/runs/43805009590"
+          },
+          {
+            "id": 43805009557,
+            "name": "Security - Snyk (loginAPI)",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+            "url": "https://github.com/RHU4N/LoginAPICeos/actions/runs/43805009557"
+          },
+          {
+            "id": 43805009523,
+            "name": "CI - Persistência IoT",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+            "url": "https://github.com/RHU4N/LoginAPICeos/actions/runs/43805009523"
+          },
+          {
+            "id": 43805009509,
+            "name": "Security - npm audit (loginAPI)",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+            "url": "https://github.com/RHU4N/LoginAPICeos/actions/runs/43805009509"
+          },
+          {
+            "id": 43805009506,
+            "name": "CI - loginAPI",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+            "url": "https://github.com/RHU4N/LoginAPICeos/actions/runs/43805009506"
+          },
+          {
+            "id": 43805009493,
+            "name": "Build and deploy Node.js app to Azure Web App - loginapi-ceos",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+            "url": "https://github.com/RHU4N/LoginAPICeos/actions/runs/43805009493"
+          }
+        ]
+      },
+      {
+        "repo": "MathAPI",
+        "runs": [
+          {
+            "id": 43793147746,
+            "name": "Build and deploy Node.js app to Azure Web App - mathapi-ceos",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+            "url": "https://github.com/RHU4N/MathAPI/actions/runs/43793147746"
+          },
+          {
+            "id": 43793147676,
+            "name": "Security - Snyk (mathApi)",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+            "url": "https://github.com/RHU4N/MathAPI/actions/runs/43793147676"
+          },
+          {
+            "id": 43793147629,
+            "name": "Docker smoke",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+            "url": "https://github.com/RHU4N/MathAPI/actions/runs/43793147629"
+          },
+          {
+            "id": 43793147615,
+            "name": "Security - npm audit (mathApi)",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+            "url": "https://github.com/RHU4N/MathAPI/actions/runs/43793147615"
+          },
+          {
+            "id": 43793147597,
+            "name": "CI - mathAPI",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+            "url": "https://github.com/RHU4N/MathAPI/actions/runs/43793147597"
+          }
+        ]
+      },
+      {
+        "repo": "ceos-mensageria",
+        "runs": [
+          {
+            "id": 43848259472,
+            "name": "CI - Mensageria CEOS",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "37507d3304b1fa2dda1a419afab4998cc7747546",
+            "url": "https://github.com/RHU4N/ceos-mensageria/actions/runs/43848259472"
+          }
+        ]
+      },
+      {
+        "repo": "CeosApp",
+        "runs": [
+          {
+            "id": 43755091110,
+            "name": "IoT mobile",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "sha": "1b5a624dc48280183215cdb3697a1a1bd2663e2c",
+            "url": "https://github.com/RHU4N/CeosApp/actions/runs/43755091110"
+          }
+        ]
+      }
+    ],
+    "productionSmoke": {
+      "at": "2026-11-16T16:55:25.521Z",
+      "base": "https://ceos-puce.vercel.app",
+      "domainWrites": 0,
+      "tests": [
+        {
+          "name": "Web root",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Anonymous session denied through proxy",
+          "pass": true,
+          "status": 401
+        },
+        {
+          "name": "Technical account login through proxy",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "HttpOnly secure host-only session cookies",
+          "pass": true
+        },
+        {
+          "name": "JWT absent from web response body",
+          "pass": true
+        },
+        {
+          "name": "Restored technical owner",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Authenticated GET /historicos?limit=1",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Authenticated GET /favorites",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Authenticated GET /custom-functions",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Authenticated GET /iot/devices",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Authenticated GET /iot/measurements?limit=1",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Untrusted CSRF origin rejected",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "Refresh through proxy",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Logout through proxy",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Session invalid after logout",
+          "pass": true,
+          "status": 401
+        },
+        {
+          "name": "Login Swagger disabled in production",
+          "pass": true,
+          "status": 404
+        },
+        {
+          "name": "Math linear contract without credentials",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Math response has CORS and no credential permission",
+          "pass": true
+        },
+        {
+          "name": "Chemistry contract",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "Invalid Math operation returns CORS error contract",
+          "pass": true,
+          "status": 400
+        }
+      ]
+    },
+    "azure": {
+      "at": "2026-11-16T16:56:09.052Z",
+      "results": [
+        {
+          "name": "loginapi-ceos",
+          "state": "Running",
+          "host": "loginapi-ceos.azurewebsites.net",
+          "source": {
+            "branch": "master",
+            "configured": true
+          }
+        },
+        {
+          "name": "mathapi-ceos",
+          "state": "Running",
+          "host": "mathapi-ceos.azurewebsites.net",
+          "source": {
+            "branch": "master",
+            "configured": true
+          }
+        },
+        {
+          "name": "func-ceos-iot-v0kc1f",
+          "state": "Running",
+          "host": "func-ceos-iot-v0kc1f.azurewebsites.net",
+          "source": {
+            "branch": null,
+            "configured": false
+          }
+        }
+      ]
+    },
+    "production": {
+      "id": "dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy",
+      "url": "ceos-ndkeq22lg-rhu4ns-projects.vercel.app",
+      "state": "READY",
+      "target": "production",
+      "branch": "main",
+      "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3"
+    },
+    "changes": {
+      "runtime": false,
+      "azure": false,
+      "vercel": false,
+      "domainDataWrites": false,
+      "workBranchesDeleted": 0
+    },
+    "pending": [
+      "Confirmar desuso dos nove branches com Previews antes de excluir",
+      "Concluir e validar alterações IoT/pt-BR em tarefa própria; preservadas sem merge nesta auditoria",
+      "Limitação histórica 17/20 do Preview por CSRF continua sem mudança de configuração",
+      "Cinco avisos baixos Docker e divergência histórica Scout/backport mantidos documentados"
+    ]
+  }
 }
