@@ -38,7 +38,7 @@ Pré-requisitos: conta CEOS própria; dispositivo cadastrado em **Meus dispositi
 3. No CEOS (Vercel), **Meus dispositivos → Rotacionar credencial** para gerar um token **novo** (não reutilizar tokens divulgados). Colar no Serial em até 15 min. Esperado: `PAREADO COM SUCESSO!`.
 4. Ajustar os sensores no Wokwi (ex.: 24,16 °C / 60,16 %) e **pressionar o botão verde**. Esperado: 4 leituras no Serial, `AZURE HTTP: 202` e o `EventId`.
 5. **202 não é persistência.** No CEOS, abrir o dashboard IoT do dispositivo e confirmar as 4 medições com o mesmo horário; abrir o histórico.
-6. READ_ONCE: no dashboard, **Solicitar leitura**. Em até ~25 s o Serial mostra `READ_ONCE recebido. RequestId: …`, depois `AZURE HTTP: 202`. No CEOS o pedido deve chegar a **COMPLETED** com notificação.
+6. READ_ONCE: no dashboard, **Solicitar leitura**. O comando passa pelo despacho (timer de 15 s) e pelo polling do dispositivo (10 s); no Wokwi, cada HTTPS leva vários segundos. Em produção (16/11) o dispositivo pegou o comando entre 31 s e 74 s e a solicitação chegou a **COMPLETED** entre 55 s e 90 s. O Serial mostra `READ_ONCE recebido. RequestId: …` e depois `AZURE HTTP: 202`. Desde o LoginAPICeos #19 o lease é de 120 s e o prazo total de 300 s.
 7. Evidências (sem segredos): captura do Serial (mostrando `TLS verificado`, `EventId`, `RequestId`, `202`), captura do dashboard com as medições e do pedido COMPLETED, horário. **Não** capturar o momento em que o token é digitado.
 8. Encerrar a simulação. Para revogar ao final: **Rotacionar credencial** ou **Revogar** no CEOS (o `deviceToken` anterior deixa de valer na hora).
 
