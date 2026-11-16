@@ -396,3 +396,68 @@ Evidências locais incrementais: `branch-cleanup-20261116/incremental/consolidat
 <!-- consolidation-final-2026-11-16:end -->
 
 <!-- audit-2026-11-16:end -->
+
+<!-- branch-mission-recheck-20261116:start -->
+## Revalidação da missão de branches em 16/11/2026
+
+Esta seção complementa as auditorias acima. Não reexecuta integrações já concluídas e não altera as evidências históricas. O inventário foi atualizado com fetch sem prune, refs remotas, todos os PRs disponíveis (menos de 100 por repositório), proteções, rulesets, workflows, CI dos HEADs principais, tags e deployments/aliases Vercel.
+
+### Contagens desta revalidação
+
+| Repositório | Principal | Remotas antes/depois | Locais antes/depois |
+|---|---|---:|---:|
+| Ceos | main | 10/10 | 10/10 |
+| LoginAPICeos | master | 1/1 | 2/2 |
+| MathAPI | master | 1/1 | 1/1 |
+| ceos-mensageria | main | 1/1 | 2/2 |
+| CeosApp | main | 1/1 | 2/2 |
+
+Total: **14/14 remotas e 17/17 locais**. As quatro branches locais `feat/iot-wokwi-ptbr`, criadas após o fechamento anterior de 13 locais, explicam a diferença. O branch documental temporário desta atualização é contabilizado separadamente e pode ser removido somente após merge e CI; nenhum branch de trabalho é excluído.
+
+### Matriz por repositório e branch
+
+| Repositório | Branch (escopo) | Classe | Exclusivos | Alterações úteis / justificativa | PR | Deploy | Ação / resultado |
+|---|---|---|---:|---|---|---|---|
+| Ceos | chore/azure-api-migration (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #12 integrado | dpl_2YSMJALGu9GB4QsK8UNHL9zqA6bj | Preservado |
+| Ceos | chore/consolidate-reviewed-dependencies (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #16 integrado | dpl_HvyU1TGe4Lnzc6VaG8APtiNtGb8L | Preservado |
+| Ceos | feat/SCRUM-81-iot-multiusuario (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #9 integrado | dpl_2nvKyA79pSuh9vhFmqk3hipaRojW | Preservado |
+| Ceos | feat/a02-private-blob (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #15 integrado | dpl_5MqCgMQzAyehsYQQKJYpMTcWDicc | Preservado |
+| Ceos | feat/iot-wokwi-ptbr (local) | D | 0 | Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas; 7 arquivos não commitados | — | — | Preservado |
+| Ceos | fix/SCRUM-81-refresh-outage (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #11 integrado | dpl_JDNhrymQzcAFCmHG5yJ1Cnn5v3NM | Preservado |
+| Ceos | fix/SCRUM-81-unlinked-history (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #10 integrado | dpl_E4gkQvzs3SYxX22V8bCiDGpAuv6V | Preservado |
+| Ceos | fix/a02-nginx-runtime (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #14 integrado | dpl_6L29HDCiRUZmu3EZZ9APpRqybuf5 | Preservado |
+| Ceos | fix/ceos-env-audit (local/remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | #13 integrado | dpl_A4K3rmtXA4hpKRMqcuTbgphVVxKi | Preservado |
+| Ceos | main (local/remote) | D | 0 | Branch principal real; publicação e código atual preservados | — | main | Preservado |
+| Ceos | devops (remote) | D | 0 | Conteúdo integrado, porém Preview existente; não há comprovação de desuso | — | dpl_2SrYfs3zyb7V5TcPJmMK4bPyTkRb | Preservado |
+| LoginAPICeos | feat/iot-wokwi-ptbr (local) | D | 0 | Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas | — | — | Preservado |
+| LoginAPICeos | master (local/remote) | D | 0 | Branch principal real; publicação e código atual preservados | — | master | Preservado |
+| MathAPI | master (local/remote) | D | 0 | Branch principal real; publicação e código atual preservados | — | master | Preservado |
+| ceos-mensageria | feat/iot-wokwi-ptbr (local) | D | 0 | Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas; 13 arquivos não commitados | — | — | Preservado |
+| ceos-mensageria | main (local/remote) | D | 0 | Branch principal real; publicação e código atual preservados | — | main | Preservado |
+| CeosApp | feat/iot-wokwi-ptbr (local) | D | 0 | Trabalho IoT/pt-BR em andamento; commits exclusivos não representam alterações não commitadas; 5 arquivos não commitados | — | — | Preservado |
+| CeosApp | main (local/remote) | D | 0 | Branch principal real; publicação e código atual preservados | — | main | Preservado |
+
+Classe D indica uso operacional/desenvolvimento, não afirma proteção técnica de branch no GitHub. Nenhuma proteção técnica ou ruleset foi retornada pela consulta atual. Nas nove branches antigas do Web o conteúdo está integrado (condição A), mas o vínculo Preview determina preservação operacional D. `devops` também continua mencionado pelo CI. Não há branches B/C comprovadas pendentes nesta fotografia.
+
+### Evidência de preservação e integrações
+
+Todas as refs commitadas apresentam **zero commits exclusivos**, `git cherry` vazio e `git merge-tree --write-tree` igual à árvore principal. Essa combinação confirma integração do conteúdo commitado, inclusive merges/squashes, sem usar apenas ahead/behind. Os cinco HEADs principais permaneciam iguais ao fechamento anterior antes desta publicação documental. Todas as 23 tags de arquivamento existentes mantêm nome e SHA.
+
+Os PRs citados como abertos na missão já estão integrados: [Ceos #14](https://github.com/RHU4N/Ceos/pull/14), merge `4950c8b`, e [Mensageria #4](https://github.com/RHU4N/ceos-mensageria/pull/4), merge `07e7a1a`. A consolidação de dependências Web #16 e os PRs documentais de Mensageria #5/#6 também permanecem integrados. Não há PR aberto no inventário atual e não foi necessário novo merge de runtime nem recuperar commit exclusivo.
+
+Há trabalho não commitado preservado: Web 7 arquivos, firmware/Mensageria 13 e Mobile 5. A branch local de mesmo nome na LoginAPI está limpa. Os caminhos e SHA-256 desses **25 arquivos** constam na evidência local `branch-cleanup-20261116/recheck/inventory.json`; configurações ignoradas, credenciais e backups não foram abertos, movidos ou apagados. Zero commits exclusivos não significa ausência desse trabalho. A implementação em andamento não foi integrada, testada ou declarada concluída por esta missão de branches.
+
+### Validação proporcional e estado publicado
+
+O smoke atual de produção passou em **20/20** verificações: página, proxy/sessão, cookies, renovação, logout, rejeição de origem não confiável, leituras IoT e cálculo MathAPI. Somente operações normais de sessão usaram escrita; não foram criados usuários, histórico, medições ou comandos IoT. A Vercel continua READY no SHA `4950c8b`, deployment `dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy`.
+
+Azure consultado somente para leitura: LoginAPI e MathAPI Running, origem `master`; Function Running sem integração Git direta configurada. Nenhuma alteração Azure, Vercel, Terraform ou nova publicação da Function. Os workflows dos cinco HEADs principais retornaram sucesso. Os testes anteriores de Jest/build, navegação/cálculos/responsividade, Blob, sessão Mobile, contratos e Functions/Azurite continuam referenciados nas seções anteriores, pois os HEADs de aplicação não mudaram; não foram repetidos apenas para atualizar documentação. Isso não equivale a um novo teste nativo Mobile ou uma nova medição física ponta a ponta.
+
+### Riscos e limites mantidos
+
+Preservam-se os nove branches Web com Preview/alias até haver comprovação de desuso. A limitação histórica do Preview em 17/20 por origem CSRF não foi corrigida por alteração de ambiente nesta tarefa. O Docker #14 mantém a triagem já documentada: cinco avisos baixos e um alerta alto bruto do Scout com backport oficial verificado; não foi realizado novo scan nem declarado scanner sem altos.
+
+Nenhuma exclusão de trabalho ou nova tag foi necessária nesta revalidação. Recuperação histórica continua disponível pelos SHAs/tags já registrados. O resultado é limitado às árvores, refs, arquivos preservados e cenários efetivamente verificados; não se declara ausência absoluta de perda ou regressões. Documentação acadêmica e projeto legado CeosB/ceos-b permaneceram intocados.
+
+Evidências desta etapa: `branch-cleanup-20261116/recheck/{inventory,classification,vercel,azure}.json` e `production-smoke/production-smoke.json`. A publicação e CI deste adendo são registrados no fechamento local, para não gerar commits documentais recursivos.
+<!-- branch-mission-recheck-20261116:end -->
