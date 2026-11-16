@@ -69,7 +69,7 @@ async function run() {
   process.env.JWT_SECRET = randomBytes(48).toString("hex");
   process.env.CEOS_SERVICE_KEY = randomBytes(32).toString("hex");
   process.env.CEOS_IOT_COMMANDS_ENABLED = "true";
-  mongo = await MongoMemoryServer.create();
+  mongo = await MongoMemoryServer.create({ instance: { launchTimeout: 90000 } });
   process.env.MONGO_URI = mongo.getUri();
   process.env.MONGODB_DATABASE =
     "ceos_test_queue_" + randomBytes(6).toString("hex");
