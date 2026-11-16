@@ -195,3 +195,130 @@ Falhas preexistentes de lint/build no Web/Mobile e os seis avisos baixos de
 desenvolvimento não foram declarados aprovados. Nenhum merge desta execução
 alterou esses projetos. As principais, configurações de deploy e funcionalidades
 existentes foram preservadas, e as exclusões remotas foram verificadas no GitHub.
+
+<!-- audit-2026-11-16:start -->
+## Consolidação e limpeza segura — 16/11/2026
+
+Esta seção atualiza a auditoria anterior; números, bloqueios e legenda de 14/11 acima são históricos. A classificação desta execução é **A integrada; B pendente útil; C obsoleta comprovada; D ativa/protegida; E incerta**. Nenhum recurso ou configuração Azure foi alterado; CeosB/ceos-b, AGENTS, skills, backups, dados e arquivos locais ignorados foram preservados.
+
+### Contagens dos branches de trabalho
+
+| Repositório | Principal | Remotos antes → depois | Locais antes → depois | Remotos iniciais removidos |
+|---|---|---:|---:|---:|
+| Ceos | main | 13 → 10 | 8 → 9 | 4 |
+| LoginAPICeos | master | 6 → 1 | 6 → 1 | 5 |
+| MathAPI | master | 3 → 1 | 3 → 1 | 2 |
+| ceos-mensageria | main | 4 → 1 | 4 → 1 | 3 |
+| CeosApp | main | 4 → 1 | 4 → 1 | 3 |
+
+**Total: 30 → 14 remotos; 25 → 13 locais.** Foram removidos individualmente 17 branches remotos iniciais e 13 locais. Um novo branch frontend de consolidação foi criado e mantido por possuir Preview ativo. O branch temporário que publica apenas este relatório não entra nesses totais; será removido depois de seu PR documental, mantendo o commit recuperável na main.
+
+### Integrações e contribuições recuperadas
+
+- **ceos-mensageria #4**, merge `07e7a1a0ee6cd84633d3b29607b5af6ba79dd238`: fixture MongoDB com prazo de inicialização de 90 s e registro histórico de auditoria. Simulação limpa; 40 testes unitários e 10 cenários reais isolados com o backend atual; CI pós-merge `43834157074` aprovado. Nenhum arquivo de runtime, dependência, fila ou recurso foi alterado. **Nenhuma republicação da Function.**
+- **Ceos #16**, merge `54144f9beaa0d6982587664efefb01eeda0b4c1d`: quatro propostas Snyk consolidadas seletivamente em um commit `c8cfeb365e02d8cdf308a0fc92df6d90f34412a9`. React/ReactDOM 19.2.9 em conjunto, scheduler 0.27.0, jest-dom 6.9.1 e DOM Testing Library 10.4.2. Diff final limitado a package.json e package-lock.json; overrides de segurança intactos. Todos os upgrades diretos e transitivos dos quatro lockfiles antigos foram comparados: versões iguais ou superiores no resultado. A versão jest-dom 6.10.0 foi rejeitada pelo aviso de incompatibilidade do mantenedor.
+- Os quatro commits Snyk originais foram preservados em tags remotas verificadas; sua intenção foi incorporada seletivamente, sem afirmar equivalência byte a byte de patches. O commit exclusivo da mensageria foi integrado por merge. Os dois commits exclusivos Docker permanecem no branch e no PR #14. Assim, os sete commits exclusivos identificados têm destino explícito: um integrado, quatro arquivados com contribuição consolidada e dois preservados em revisão.
+
+### Matriz final por repositório e branch
+
+As linhas correspondem aos branches remotos iniciais, com variantes locais no inventário JSON. Os heads locais IoT de Ceos, LoginAPICeos e mensageria diferiam dos remotos, mas também eram ancestrais das principais; nenhuma variante local exclusiva foi encontrada. O inventário registra os SHAs completos, commits exclusivos, patches equivalentes, PRs de todos os estados, arquivos de contribuição, proteções, workflows e simulações.
+
+#### Ceos
+
+| Repositório | Branch | Classe | Ação | Evidência | Resultado |
+|---|---|---|---|---|---|
+| Ceos | chore/azure-api-migration | D | Manter | HEAD 82dce4fa; exclusivos iniciais: 0; #12; Preview READY dpl_2YSMJALGu9GB4QsK8UNHL9zqA6bj | Preservado |
+| Ceos | devops | D | Manter | HEAD 5b011efa; exclusivos iniciais: 0; sem PR; Preview READY dpl_2SrYfs3zyb7V5TcPJmMK4bPyTkRb | Preservado |
+| Ceos | feat/SCRUM-81-iot-multiusuario | D | Manter | HEAD e138a8bd; exclusivos iniciais: 0; #9; Preview READY dpl_2nvKyA79pSuh9vhFmqk3hipaRojW | Preservado |
+| Ceos | feat/a02-private-blob | D | Manter | HEAD 16e633aa; exclusivos iniciais: 0; #15; Preview READY dpl_5MqCgMQzAyehsYQQKJYpMTcWDicc | Preservado |
+| Ceos | fix/SCRUM-81-refresh-outage | D | Manter | HEAD feeab71b; exclusivos iniciais: 0; #11; Preview READY dpl_JDNhrymQzcAFCmHG5yJ1Cnn5v3NM | Preservado |
+| Ceos | fix/SCRUM-81-unlinked-history | D | Manter | HEAD 204fc570; exclusivos iniciais: 0; #10; Preview READY dpl_E4gkQvzs3SYxX22V8bCiDGpAuv6V | Preservado |
+| Ceos | fix/a02-nginx-runtime | D | Manter | HEAD 0e334c77; exclusivos iniciais: 2; #14; Preview READY dpl_6Wh6y3JQJKoBnyHRhiPusxEGP9wv; PR aberto, 2 altos/5 moderados/10 baixos; simulação compatível com a main consolidada, imagem requer nova validação | Preservado |
+| Ceos | fix/ceos-env-audit | D | Manter | HEAD 5910e48f; exclusivos iniciais: 0; #13; Preview READY dpl_A4K3rmtXA4hpKRMqcuTbgphVVxKi | Preservado |
+| Ceos | main | D | Manter | HEAD 5607875b; exclusivos iniciais: 0; sem PR; principal real e publicação vigente | Preservado |
+| Ceos | snyk-upgrade-3399b48fd1180f922c825a04f4110ca8 | C | Arquivar e excluir | HEAD df41fdbf; exclusivos iniciais: 1; #5; tag archive/branch-cleanup-2026-11-16/snyk-upgrade-3399b48fd1180f922c825a04f4110ca8; B → C após consolidação no #16; sem deployment ativo | Exclusão confirmada; recuperação verificada |
+| Ceos | snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222 | C | Arquivar e excluir | HEAD 78bf7f23; exclusivos iniciais: 1; #3; tag archive/branch-cleanup-2026-11-16/snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222; B → C após consolidação no #16; sem deployment ativo | Exclusão confirmada; recuperação verificada |
+| Ceos | snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b | C | Arquivar e excluir | HEAD 6204714e; exclusivos iniciais: 1; #2; tag archive/branch-cleanup-2026-11-16/snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b; B → C após consolidação no #16; sem deployment ativo | Exclusão confirmada; recuperação verificada |
+| Ceos | snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8 | C | Arquivar e excluir | HEAD 39f9ac5a; exclusivos iniciais: 1; #6; tag archive/branch-cleanup-2026-11-16/snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8; B → C após consolidação no #16; sem deployment ativo | Exclusão confirmada; recuperação verificada |
+| Ceos | chore/consolidate-reviewed-dependencies | D | Manter | PR #16 integrado; HEAD c8cfeb36; Preview READY dpl_HvyU1TGe4Lnzc6VaG8APtiNtGb8L e alias ativo | Novo branch preservado |
+
+#### LoginAPICeos
+
+| Repositório | Branch | Classe | Ação | Evidência | Resultado |
+|---|---|---|---|---|---|
+| LoginAPICeos | feat/SCRUM-81-iot-multiusuario | A | Excluir remoto/local | HEAD caed82ab; exclusivos iniciais: 0; #12; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| LoginAPICeos | feat/a02-private-blob | A | Excluir remoto/local | HEAD 87518a30; exclusivos iniciais: 0; #16; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| LoginAPICeos | fix/SCRUM-81-final-audit | A | Excluir remoto/local | HEAD d0b93c3b; exclusivos iniciais: 0; #14; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| LoginAPICeos | fix/SCRUM-81-unlinked-history | A | Excluir remoto/local | HEAD aa86c460; exclusivos iniciais: 0; #13; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| LoginAPICeos | fix/ceos-env-audit | A | Excluir remoto/local | HEAD d8ba5767; exclusivos iniciais: 0; #15; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| LoginAPICeos | master | D | Manter | HEAD eca822eb; exclusivos iniciais: 0; sem PR; principal real e publicação vigente | Preservado |
+
+#### MathAPI
+
+| Repositório | Branch | Classe | Ação | Evidência | Resultado |
+|---|---|---|---|---|---|
+| MathAPI | fix/azure-deploy-validation | A | Excluir remoto/local | HEAD 273efbb4; exclusivos iniciais: 0; #15; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| MathAPI | fix/ceos-env-audit | A | Excluir remoto/local | HEAD 68b69c0a; exclusivos iniciais: 0; #16; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| MathAPI | master | D | Manter | HEAD ed2bdc2f; exclusivos iniciais: 0; sem PR; principal real e publicação vigente | Preservado |
+
+#### ceos-mensageria
+
+| Repositório | Branch | Classe | Ação | Evidência | Resultado |
+|---|---|---|---|---|---|
+| ceos-mensageria | docs/SCRUM-81-delivery-evidence | A | Excluir remoto/local | HEAD 4e104e1e; exclusivos iniciais: 0; #3; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| ceos-mensageria | feat/SCRUM-81-iot-multiusuario | A | Excluir remoto/local | HEAD 8c409dad; exclusivos iniciais: 0; #2; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| ceos-mensageria | fix/SCRUM-81-integration-startup | A | Excluir remoto/local | HEAD bca4cae5; exclusivos iniciais: 1; #4; ancestral da principal, simulação sem mudança de árvore, sem revert posterior; B → A após #4, 40 + 10 testes e CI | Exclusão confirmada; recuperação verificada |
+| ceos-mensageria | main | D | Manter | HEAD 90b3ecce; exclusivos iniciais: 0; sem PR; principal real e publicação vigente | Preservado |
+
+#### CeosApp
+
+| Repositório | Branch | Classe | Ação | Evidência | Resultado |
+|---|---|---|---|---|---|
+| CeosApp | chore/azure-api-migration | A | Excluir remoto/local | HEAD 1894fa5a; exclusivos iniciais: 0; #3; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| CeosApp | feat/SCRUM-81-iot-multiusuario | A | Excluir remoto/local | HEAD 37f37d46; exclusivos iniciais: 0; #1; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| CeosApp | fix/SCRUM-81-session-isolation | A | Excluir remoto/local | HEAD ca41c7d6; exclusivos iniciais: 0; #2; ancestral da principal, simulação sem mudança de árvore, sem revert posterior | Exclusão confirmada; recuperação verificada |
+| CeosApp | main | D | Manter | HEAD 1b5a624d; exclusivos iniciais: 0; sem PR; principal real e publicação vigente | Preservado |
+
+### Recuperação e gates de exclusão
+
+Antes de cada exclusão foram reconferidos: HEAD imutável, principal real, proteções/rulesets, PR aberto, vínculo de deployment, equivalência ou ancestralidade, simulação de árvore e destino recuperável. As exclusões ocorreram uma por vez. Não houve force push, rebase, reset destrutivo, limpeza de arquivos, exclusão de tags anteriores ou de branches D/E. Os branches A continuam alcançáveis pelos SHAs na principal.
+
+Os quatro branches C têm tags no namespace `archive/branch-cleanup-2026-11-16/`, cada uma apontando exatamente para seu HEAD original:
+
+| Branch | SHA original / tag verificada |
+|---|---|
+| snyk-upgrade-3399b48fd1180f922c825a04f4110ca8 | df41fdbfe532c1f68c84e129aa5264478612a8ed; archive/branch-cleanup-2026-11-16/snyk-upgrade-3399b48fd1180f922c825a04f4110ca8 |
+| snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222 | 78bf7f231af9eba863a19383688e08c1ca694062; archive/branch-cleanup-2026-11-16/snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222 |
+| snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b | 6204714e16d6cb3748d763ad816107aef321f3ef; archive/branch-cleanup-2026-11-16/snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b |
+| snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8 | 39f9ac5a8482c25b9647552bfcf88c5b869881b8; archive/branch-cleanup-2026-11-16/snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8 |
+
+Recuperar localmente: `git fetch origin --tags` e `git switch -c recovered/NOME SHA_REGISTRADO` (ou a tag correspondente). Publicar uma recuperação exige conferir antes o nome e o SHA pretendidos. O journal em `audits[id=2026-11-16].operations` registra os gates anteriores e a confirmação posterior a cada operação.
+
+### Evidências de validação
+
+| Área | Resultado |
+|---|---|
+| Frontend local / Node 22.23.5 | npm ci, 52 testes Jest/13 suites; contratos loaders, proxy/SockJS e dev server; build aprovado |
+| UI com MongoDB e APIs isolados | 99/99 checks, 18 capturas; cadastro, login inválido/válido, sessão, histórico, IoT e logout nos três viewports |
+| Preview do #16 | 48/48 navegação/cálculos/responsividade; 26/26 Blob. HTTP 17/20: novo hostname não permitido no CSRF exato, descrito abaixo |
+| Produção após #16 | 20/20 HTTP; 10/10 sessão UI; 48/48 navegação/cálculos/responsividade; 26/26 Blob, sem gravações de domínio |
+| Mensageria | 40/40 unidades e 10/10 cenários Functions Host + Azurite + MongoDB isolado + backend atual; retry/poison, idempotência, READ_ONCE, notificações e isolamento |
+| Mobile inalterado | lint, 23/23 testes e verificação TypeScript de imports JS do CI aprovados; CI main 43755091110 aprovado, incluindo export Web |
+| CI após merges | Mensageria 43834157074; Ceos 43838833672 / 43838833138 / 43838833173 / 43838833275, todos aprovados |
+| APIs sem mudança de principal | Login e Math com SHA idêntico ao inventário inicial; evidências recentes A02 reutilizadas (Login 72 unidades + 17 integrações, Math 98 unidades), além do smoke publicado atual |
+
+A produção ativa é `dpl_9ef786PYEgEKNbrgh7RHE2FLEkbr`, SHA `54144f9beaa0d6982587664efefb01eeda0b4c1d`. Todos os aliases Preview anteriores foram conservados, inclusive devops, Blob e Docker. Foi acrescentado somente o alias do novo branch de consolidação. As três aliases de produção acompanharam o merge normal da main. Os sete registros de variáveis Vercel foram conferidos por metadados, sem override de branch; não foram alterados. LoginAPI/MathAPI permanecem Running e vinculadas a master; a Function permanece Running e sem source-control por branch.
+
+### Pendências e limites
+
+- **Ceos #14 permanece aberto (classe D).** A base Nginx candidata ainda tinha 2 riscos altos, 5 moderados e 10 baixos. A simulação com a main consolidada não conflita, mas isso não substitui nova construção/scan da imagem. A produção Vercel não usa essa imagem.
+- O novo Preview tem refresh/logout bloqueados com `CSRF_ORIGIN_DENIED` pela lista exata de origens da LoginAPI. HTTP passou 17/20; não foi declarado aprovado. A origem de produção e o ambiente isolado passaram integralmente. Não foi aberto wildcard, removida proteção ou modificada configuração Azure para liberar o Preview.
+- Há aliases antigos Snyk que apontam para deployments inexistentes (404); a listagem por cada branch retornou vazia. Os aliases foram mantidos intactos; a existência de aliases pendentes não foi usada para declarar deployments ativos.
+- CodeQL e workflows de performance já estavam desabilitados por inatividade nos inventários; sua configuração foi preservada. Advisories baixos de toolchain e riscos Docker já documentados na A02 não foram declarados resolvidos por esta limpeza.
+- Os testes não escrevem em MongoDB de produção, histórico, filas ou medições IoT. Operações publicadas limitaram-se a leitura, cálculo sem estado e sessões normais. O teste de hardware e novas mensagens IoT não fazem parte desta execução.
+- Favoritos e funções personalizadas continuam sem página própria no Web; seus contratos e a evidência anterior foram preservados. Não se afirma QA visual de uma superfície inexistente.
+- As árvores de runtime das APIs e do Mobile permaneceram idênticas. No frontend, somente dependências mudaram; na mensageria, somente fixture/documentação. As referências removidas têm recuperação comprovada por ancestralidade ou tag. Essa evidência delimita a preservação verificada; não se faz afirmação absoluta sobre funcionalidades não exercitadas.
+
+Referências das versões consultadas: [React 19.2.9](https://github.com/react/react/releases/tag/v19.2.9), [jest-dom 6.9.1](https://github.com/testing-library/jest-dom/releases/tag/v6.9.1), [DOM Testing Library 10.4.2](https://github.com/testing-library/dom-testing-library/releases/tag/v10.4.2). Evidência estruturada desta execução em `audits` do [inventário existente](branch-cleanup-inventory.json).
+
+<!-- audit-2026-11-16:end -->
