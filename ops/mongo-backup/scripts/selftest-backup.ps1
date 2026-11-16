@@ -44,7 +44,9 @@ try {
   Stop-Process -Id $pr.Id -Force; $null = $pr.WaitForExit(15000); Start-Sleep 1
   $pr = Start-Process $mongod "--dbpath `"$data`" --port $srcPort --bind_ip 127.0.0.1 --auth --logpath `"$work\src2.log`"" -PassThru -WindowStyle Hidden; $procs += $pr
   if (-not (Wait-Port $srcPort $pr 90)) { throw 'mongod de teste (auth) nao subiu' }
-  $env:MONGO_URI = "mongodb://bkpuser:$pass@127.0.0.1:$srcPort/?authSource=admin"
+  # URI do mongod FICTICIO local, montada em tempo de execucao (senha aleatoria descartavel; nenhum segredo no codigo)
+  $ub = New-Object System.UriBuilder('mongodb', '127.0.0.1', $srcPort); $ub.UserName = 'bkpuser'; $ub.Password = $pass; $ub.Query = 'authSource=admin'
+  $env:MONGO_URI = $ub.Uri.AbsoluteUri
   $env:BACKUP_PASSPHRASE = $phrase
 
   # --- validacoes de parametros
