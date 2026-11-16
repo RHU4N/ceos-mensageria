@@ -321,4 +321,78 @@ A produção ativa é `dpl_9ef786PYEgEKNbrgh7RHE2FLEkbr`, SHA `54144f9beaa0d6982
 
 Referências das versões consultadas: [React 19.2.9](https://github.com/react/react/releases/tag/v19.2.9), [jest-dom 6.9.1](https://github.com/testing-library/jest-dom/releases/tag/v6.9.1), [DOM Testing Library 10.4.2](https://github.com/testing-library/dom-testing-library/releases/tag/v10.4.2). Evidência estruturada desta execução em `audits` do [inventário existente](branch-cleanup-inventory.json).
 
+<!-- consolidation-final-2026-11-16:start -->
+### Consolidação incremental final — 16/11/2026
+
+Este fechamento continua o bloco audit-2026-11-16 e substitui sua situação anterior do PR Docker. Os merges #16, #4 e #5 não foram repetidos. O fetch com prune confirmou as principais reais e os checkouts limpos. As APIs permanecem em master, sem proposta de renomeação.
+
+**Resultado:** todos os branches remotos existentes têm zero commits exclusivos em relação à sua principal. O PR **Ceos #14 foi integrado em `4950c8b0fa2706bd13f8b742b447518f38953ae3`**, após atualizar o branch por merge da main, preservar os dois commits originais, revisar o diff e concluir os gates. As contribuições úteis Docker agora estão na principal. Nenhum branch de trabalho adicional foi removido nesta etapa: os nove branches extras do frontend têm vínculos Preview. Oito Previews históricos continuam READY; seu uso por integrantes não foi confirmado pelo proprietário, portanto foram preservados. O Preview Docker validado também permanece disponível. Isso é uma preservação deliberada de vínculos, não um merge/exclusão forçado.
+
+| Repositório | Principal | HEAD da validação de runtime | Remotos | Locais |
+|---|---|---|---:|---:|
+| Ceos | main | 4950c8b0fa2706bd13f8b742b447518f38953ae3 | 10 | 9 |
+| LoginAPICeos | master | eca822eb5c2e160fdde6d50c25acaa16f6d21efb | 1 | 1 |
+| MathAPI | master | ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe | 1 | 1 |
+| ceos-mensageria | main | a096cc6034da71fb22b675e195e046d7dc33b8a5 | 1 | 1 |
+| CeosApp | main | 1b5a624dc48280183215cdb3697a1a1bd2663e2c | 1 | 1 |
+
+São **14 branches remotos e 13 locais**, iguais ao fechamento anterior. A publicação deste relatório usa somente um branch documental temporário; ele será removido após merge e CI e não compõe as contagens dos branches de trabalho. O HEAD da mensageria na tabela é o da validação anterior ao commit deste próprio documento; o inventário final no workspace registra o SHA posterior à publicação documental.
+
+#### Matriz de preservação e ação
+
+| Repositório | Branch | Exclusivos | Conteúdo preservado | Ação | Evidência |
+|---|---|---|---|---|
+| Ceos | chore/azure-api-migration | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-chore-azure-api-migration-rhu4ns-projects.vercel.app; HEAD 82dce4faf7efb12a4e7a092f6f97a88062c58ced |
+| Ceos | chore/consolidate-reviewed-dependencies | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-chore-consolidate-reviewed-depe-cd1f4e-rhu4ns-projects.vercel.app; HEAD c8cfeb365e02d8cdf308a0fc92df6d90f34412a9 |
+| Ceos | devops | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-devops-rhu4ns-projects.vercel.app; HEAD 5b011efac7551b57f815f0c93a80ed32d618c7a0; CI também menciona devops explicitamente |
+| Ceos | feat/SCRUM-81-iot-multiusuario | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-feat-scrum-81-iot-multiusuario-rhu4ns-projects.vercel.app; HEAD e138a8bd8c251c2b78f55fbf8928bfa2c27f0183 |
+| Ceos | feat/a02-private-blob | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-feat-a02-private-blob-rhu4ns-projects.vercel.app; HEAD 16e633aa612c5de29aa00befb5d56ddf97b1f11e |
+| Ceos | fix/SCRUM-81-refresh-outage | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-fix-scrum-81-refresh-outage-rhu4ns-projects.vercel.app; HEAD feeab71b5825b3513404757bd07dc31a5abd9ed5 |
+| Ceos | fix/SCRUM-81-unlinked-history | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-fix-scrum-81-unlinked-history-rhu4ns-projects.vercel.app; HEAD 204fc570a70c97ff6b74a211c02b3f0e9d5dee7a |
+| Ceos | fix/a02-nginx-runtime | 0 | Dois commits originais e melhorias slim/Blob integrados pelo PR #14 | Preservar por vínculo Preview e ausência de confirmação de desuso | PR #14 integrado; Preview READY dpl_6L29HDCiRUZmu3EZZ9APpRqybuf5; HEAD ab28de7b9464a373e0bd8936083dfc1974d678f4 |
+| Ceos | fix/ceos-env-audit | 0 | Ancestralidade e simulação sem mudança da árvore principal | Preservar por vínculo Preview e ausência de confirmação de desuso | READY; ceos-git-fix-ceos-env-audit-rhu4ns-projects.vercel.app; HEAD 5910e48fd1600e735fe75300f3b276f9218df3ce |
+| Ceos | main | 0 | Código e configuração validados; branch padrão preservada | Manter principal | HEAD 4950c8b0fa2706bd13f8b742b447518f38953ae3; principal real main |
+| LoginAPICeos | master | 0 | Código e configuração validados; branch padrão preservada | Manter principal | HEAD eca822eb5c2e160fdde6d50c25acaa16f6d21efb; principal real master |
+| MathAPI | master | 0 | Código e configuração validados; branch padrão preservada | Manter principal | HEAD ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe; principal real master |
+| ceos-mensageria | main | 0 | Código e configuração validados; branch padrão preservada | Manter principal | HEAD a096cc6034da71fb22b675e195e046d7dc33b8a5; principal real main |
+| CeosApp | main | 0 | Código e configuração validados; branch padrão preservada | Manter principal | HEAD 1b5a624dc48280183215cdb3697a1a1bd2663e2c; principal real main |
+
+#### PR Docker #14: construção, scan e aplicabilidade
+
+- Head validado `ab28de7b9464a373e0bd8936083dfc1974d678f4`; commits originais `f667b66` e `0e334c7` permanecem ancestrais da principal. Não houve rebase, force push ou resolução cega de conflitos.
+- Base oficial estável Nginx 1.30.6 Alpine slim fixada pelo digest `sha256:e2355aa95529a7999dad94ddcb45a8768abf6fb0b204c93b1a3ffce477d7b893`. nginx.conf, código da aplicação, package/lock, Blob, AGENTS e configuração Vercel permaneceram idênticos à main anterior. O argumento público opcional de assets foi acrescentado ao Docker sem mudar seu default local.
+- Docker smoke local e CI: build Node 22, rotas SPA, source maps ausentes e sentinelas sensíveis excluídas. Imagem Docker com Blob: **26/26** checks. Preview: **48/48** navegação/cálculos/responsividade e **26/26** Blob.
+- Imagens finais local, smoke exportado e artefato CI exato concordam: **6 regras brutas (0 críticas, 1 alta, 0 moderadas, 5 baixas)**. Os SARIFs foram mantidos integrais; nenhum scanner foi desativado nem achado suprimido.
+- A alta `CVE-2026-107891` tem correção oficial por backport no **musl 1.2.6-r3** instalado na imagem. O Scout sugere r6; o secdb e a receita Alpine 3.24 registram r3. A receita imutável e o checksum SHA-512 do patch foram conferidos, assim como versão e SHA-256 da libc no artefato CI. Portanto a análise não tratou esse alerta de versão como alta sem mitigação. Não se afirma que o scanner tenha retornado zero altos.
+- XML/XSLT não estão instalados na variante slim, eliminando o conjunto anterior de CVEs desses pacotes sem remover funcionalidade usada pelo servidor estático. Permanecem cinco avisos baixos OpenSSL documentados. Avisos do estágio de build/ferramentas avaliados anteriormente não foram apagados nem declarados corrigidos por este scan de runtime.
+- Run CI **43845033409**, artifact **14213524559**. Tar SHA-256 `5fcd0c926070be161c981f29264dcadbd61993c8a6bb55691321d17185c974a3`; image ID `sha256:59de4f1946742c43a185ef3b0450b8b95fe7b0eadf8ec7a71ac95a49c9a576e6`. O merge só ocorreu depois do scan desse artefato e dos demais checks aprovados.
+
+Fontes primárias da triagem: [receita Alpine imutável com o backport](https://github.com/alpinelinux/aports/blob/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/APKBUILD), [secdb Alpine 3.24](https://secdb.alpinelinux.org/v3.24/main.json), [aviso do mantenedor musl](https://www.openwall.com/lists/musl/2026/10/21/1), [Dockerfile oficial da base slim](https://github.com/nginx/docker-nginx/blob/4b9f658be76820b24e4ef4605413a5c08707a512/stable/alpine-slim/Dockerfile).
+
+#### Produção, CI e limites de validação
+
+Os quatro workflows pós-merge passaram: `43846307680`, `43846307755`, `43846307712`, `43846307718`. O deploy Vercel READY é **dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy**, SHA **4950c8b0fa2706bd13f8b742b447518f38953ae3**. O smoke posterior passou em **20/20 HTTP e sessão** e **26/26 Blob/layout**. A produção continua em Vercel; integrar o Dockerfile não implantou a imagem Nginx. Não houve republicação de APIs Azure ou Function.
+
+Login/cadastro, histórico, calculadoras, Meu IoT, dashboard, notificações, sessão Mobile, contratos de favoritos/funções personalizadas e pipeline Functions/filas mantêm as evidências funcionais anteriores; os hashes de aplicação/dependências não mudaram nesta consolidação. Não se repetiu toda a auditoria nem se gravaram medições, histórico, favoritos, funções ou comandos IoT reais. Os testes novos cobrem os arquivos e o impacto efetivamente alterados. Não há nova alegação de QA visual de telas que não existem no Web.
+
+#### Previews e CSRF: decisão pendente do proprietário
+
+O Preview do #16 mantém a evidência **17/20 HTTP**, sem ser classificado como sucesso integral. A consulta às configurações públicas confirmou a origem de produção permitida e a origem Preview ausente; não houve alteração em Azure, CORS, CSRF, cookies ou proteção Vercel.
+
+Foi preparada, mas **não aplicada**, a inclusão de uma única origem estável exata em CORS_ORIGINS: `https://ceos-git-chore-consolidate-reviewed-depe-cd1f4e-rhu4ns-projects.vercel.app`. Não há wildcard, remoção de proteção ou mudança da origem de produção. A proposta preserva o valor anterior para rollback e registra que alterar App Settings pode reiniciar o App Service. Sua aplicação depende de confirmar que o Preview é necessário e autorizar essa alteração; depois devem passar login, refresh e logout na origem exata e o smoke de produção, mantendo a origem não confiável em 403.
+
+Se os oito Previews não forem mais necessários, o plano é: obter confirmação do proprietário sobre o desuso por integrantes; preservar metadados e evidências dos deployments; revisar cada alias, regra Git/CI, env específica, proteção, PR e SHA; retirar somente o alias de branch correspondente após confirmar que não atende produção; manter os deployments imutáveis protegidos como evidência; reconferir recuperação pela principal e excluir somente aquele branch, uma operação por vez. devops requer atenção adicional ao trigger nominal do CI. Não excluir aliases antigos em lote nem tratar ausência de commits exclusivos como prova de desuso.
+
+As variáveis Vercel continuam com os sete registros conhecidos e sem overrides de branch. A produção está vinculada a main. Nesta execução somente os aliases normais de produção e o alias do próprio PR Docker acompanharam seus novos deployments; os oito aliases históricos permaneceram intactos. O campo Git consultado não substitui confirmação humana de uso dos Previews.
+
+#### Recuperação e pendências finais
+
+Todas as tags de recuperação existentes foram comparadas por nome e SHA com o fechamento anterior e permanecem intactas, incluindo as quatro Snyk. Nenhuma nova tag de trabalho foi necessária: os dois commits Docker antes exclusivos agora estão alcançáveis pela main. Para recuperar contribuição arquivada, continuam válidos `git fetch origin --tags` e `git switch -c recovered/NOME SHA_OU_TAG_REGISTRADO`.
+
+Pendências reais: confirmar o uso dos Previews antes de qualquer desativação; decidir se autoriza a origem Preview exata; acompanhar os cinco avisos baixos e a divergência do Scout sem ocultá-los. Não existe mais PR Docker aberto nesta fase. A matriz e o inventário estruturado delimitam a preservação comprovada por SHA, ancestralidade, tags e testes; não se faz uma afirmação absoluta de ausência de regressões fora desses cenários.
+
+Evidências locais incrementais: `branch-cleanup-20261116/incremental/consolidation-evidence.json`, `current-inventory.json`, `docker-review.json`, SARIFs completos e `csrf-plan.json`. A atualização foi acrescentada à análise anterior e aos mesmos arquivos de relatório/inventário.
+
+<!-- consolidation-final-2026-11-16:end -->
+
 <!-- audit-2026-11-16:end -->

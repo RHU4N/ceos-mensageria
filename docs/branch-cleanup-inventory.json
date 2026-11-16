@@ -9332,6 +9332,1031 @@
         "temporaryBranch": "docs/branch-cleanup-20261116",
         "excludedFromFinalWorkBranchCounts": true,
         "finalAuditAfterDocumentationStoredInWorkspace": "branch-cleanup-20261116/final-inventory.json"
+      },
+      "consolidationFinal": {
+        "at": "2026-11-16T10:18:10.690Z",
+        "baseline": "Previous audit-2026-11-16 closing, not a restarted audit",
+        "frontendMerge": {
+          "pr": 14,
+          "head": "ab28de7b9464a373e0bd8936083dfc1974d678f4",
+          "merge": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+          "postMergeCi": [
+            43846307680,
+            43846307755,
+            43846307712,
+            43846307718
+          ]
+        },
+        "current": {
+          "at": "2026-11-16T10:11:07.697Z",
+          "baseline": "branch-cleanup-20261116/final-inventory.json",
+          "repositories": [
+            {
+              "repo": "Ceos",
+              "dir": "Ceos",
+              "defaultBranch": "main",
+              "base": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+              "previousBase": "54144f9beaa0d6982587664efefb01eeda0b4c1d",
+              "branches": [
+                {
+                  "name": "chore/azure-api-migration",
+                  "sha": "82dce4faf7efb12a4e7a092f6f97a88062c58ced",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "chore/consolidate-reviewed-dependencies",
+                  "sha": "c8cfeb365e02d8cdf308a0fc92df6d90f34412a9",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "devops",
+                  "sha": "5b011efac7551b57f815f0c93a80ed32d618c7a0",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "feat/SCRUM-81-iot-multiusuario",
+                  "sha": "e138a8bd8c251c2b78f55fbf8928bfa2c27f0183",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "feat/a02-private-blob",
+                  "sha": "16e633aa612c5de29aa00befb5d56ddf97b1f11e",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "fix/SCRUM-81-refresh-outage",
+                  "sha": "feeab71b5825b3513404757bd07dc31a5abd9ed5",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "fix/SCRUM-81-unlinked-history",
+                  "sha": "204fc570a70c97ff6b74a211c02b3f0e9d5dee7a",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "fix/a02-nginx-runtime",
+                  "sha": "ab28de7b9464a373e0bd8936083dfc1974d678f4",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "fix/ceos-env-audit",
+                  "sha": "5910e48fd1600e735fe75300f3b276f9218df3ce",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                },
+                {
+                  "name": "main",
+                  "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                }
+              ],
+              "local": [
+                {
+                  "name": "chore/azure-api-migration",
+                  "sha": "82dce4faf7efb12a4e7a092f6f97a88062c58ced"
+                },
+                {
+                  "name": "chore/consolidate-reviewed-dependencies",
+                  "sha": "c8cfeb365e02d8cdf308a0fc92df6d90f34412a9"
+                },
+                {
+                  "name": "feat/SCRUM-81-iot-multiusuario",
+                  "sha": "7afcdede5045b93b780e0e15eaa69fb2d9424e76"
+                },
+                {
+                  "name": "feat/a02-private-blob",
+                  "sha": "16e633aa612c5de29aa00befb5d56ddf97b1f11e"
+                },
+                {
+                  "name": "fix/SCRUM-81-refresh-outage",
+                  "sha": "feeab71b5825b3513404757bd07dc31a5abd9ed5"
+                },
+                {
+                  "name": "fix/SCRUM-81-unlinked-history",
+                  "sha": "204fc570a70c97ff6b74a211c02b3f0e9d5dee7a"
+                },
+                {
+                  "name": "fix/a02-nginx-runtime",
+                  "sha": "ab28de7b9464a373e0bd8936083dfc1974d678f4"
+                },
+                {
+                  "name": "fix/ceos-env-audit",
+                  "sha": "5910e48fd1600e735fe75300f3b276f9218df3ce"
+                },
+                {
+                  "name": "main",
+                  "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3"
+                }
+              ],
+              "openPRs": [],
+              "archiveTags": [
+                {
+                  "sha": "36a0bb1809b452b6fd3270452f0f69cbd8b75156",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/copilot/add-ci-config-for-vercel"
+                },
+                {
+                  "sha": "2bada602e0d5d17b64b95c81c0d006e447e8de26",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/logoff"
+                },
+                {
+                  "sha": "f7c934152cbcb9db43da2f3db7225ccda2b52b0e",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/logout"
+                },
+                {
+                  "sha": "f5581b3bfd95e87e5e1f27f9dfe9158e71e7aad8",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-fix-59ba33016261166bf26c5a8eda99da0f"
+                },
+                {
+                  "sha": "ea8a89328650f1f4f95a4f96220735f2f8ec4dd8",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-aa6d794d5e7a470da6ce309c2daf007c"
+                },
+                {
+                  "sha": "df41fdbfe532c1f68c84e129aa5264478612a8ed",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-16/snyk-upgrade-3399b48fd1180f922c825a04f4110ca8"
+                },
+                {
+                  "sha": "78bf7f231af9eba863a19383688e08c1ca694062",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-16/snyk-upgrade-46e41c4e70618f3c7651d25e84e1e222"
+                },
+                {
+                  "sha": "6204714e16d6cb3748d763ad816107aef321f3ef",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-16/snyk-upgrade-5faf3c5493f42202e7fe6f5b78e9f47b"
+                },
+                {
+                  "sha": "39f9ac5a8482c25b9647552bfcf88c5b869881b8",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-16/snyk-upgrade-eebb5bd5f59df1078b872759d318d2a8"
+                }
+              ],
+              "priorTagsPreserved": true,
+              "worktreeStatus": [
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\Ceos",
+                  "status": ""
+                },
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\ceos-a02-docker",
+                  "status": ""
+                },
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\ceos-branch-consolidation",
+                  "status": ""
+                }
+              ],
+              "unchangedApplication": [
+                {
+                  "path": "src",
+                  "equal": true
+                },
+                {
+                  "path": "public",
+                  "equal": true
+                },
+                {
+                  "path": "package.json",
+                  "equal": true
+                },
+                {
+                  "path": "package-lock.json",
+                  "equal": true
+                },
+                {
+                  "path": "nginx.conf",
+                  "equal": true
+                },
+                {
+                  "path": "vercel.json",
+                  "equal": true
+                },
+                {
+                  "path": "AGENTS.md",
+                  "equal": true
+                }
+              ]
+            },
+            {
+              "repo": "LoginAPICeos",
+              "dir": "LoginAPICeos",
+              "defaultBranch": "master",
+              "base": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+              "previousBase": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+              "branches": [
+                {
+                  "name": "master",
+                  "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                }
+              ],
+              "local": [
+                {
+                  "name": "master",
+                  "sha": "eca822eb5c2e160fdde6d50c25acaa16f6d21efb"
+                }
+              ],
+              "openPRs": [],
+              "archiveTags": [
+                {
+                  "sha": "738c596441a85bd3d0e204e643e19951bea997ce",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/deleteHistorico"
+                },
+                {
+                  "sha": "9b7e91d6998b3373c860df3c7460f26255374e34",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/logoff"
+                },
+                {
+                  "sha": "a6928cc04876a2beb614605548213921c8bea071",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/logout"
+                },
+                {
+                  "sha": "387ac0aaf938d7a06c85ee8a1d8a8189967220a3",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-fix-3ecafa86673ae530e578d30305432a23"
+                },
+                {
+                  "sha": "5ebc29dee3003e9bebb6245e0d6570e25fa5176b",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-fix-8ce37f352e29ecd47744413ef48da5ec"
+                },
+                {
+                  "sha": "3f856030a077a80db34236617f3af786bfa05ec6",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-4a9a5a382ef8ba29064bd367d48cfa27"
+                },
+                {
+                  "sha": "f8c5f9f0610ce764c2b67bd34aadfd89a6c6602d",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-69416a55ec78d9db53038c6ce1fd9c29"
+                },
+                {
+                  "sha": "681eabee85a362066e140c4233587ca230ccf87b",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-abaac84096abf4a8735f93cdc410accd"
+                },
+                {
+                  "sha": "f6c3384cb93f5b263f0d23be5b328884251f4744",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-c5c6a4d6a3cbb2cc0fd0de61b8307e29"
+                },
+                {
+                  "sha": "ac4ea3c723467b8115d2bbcda4e11830bf4e0464",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/us20-funcoes-personalizadas"
+                }
+              ],
+              "priorTagsPreserved": true,
+              "worktreeStatus": [
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\LoginAPICeos",
+                  "status": ""
+                }
+              ],
+              "unchangedApplication": []
+            },
+            {
+              "repo": "MathAPI",
+              "dir": "MathAPI",
+              "defaultBranch": "master",
+              "base": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+              "previousBase": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+              "branches": [
+                {
+                  "name": "master",
+                  "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                }
+              ],
+              "local": [
+                {
+                  "name": "master",
+                  "sha": "ed2bdc2f97d396c8fee81b76d6ca8a4c292a20fe"
+                }
+              ],
+              "openPRs": [],
+              "archiveTags": [
+                {
+                  "sha": "72c6628c67fe661e2bc32f21543b539bcc6cdd95",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-72e25e1e80a57a9a591f24edcfb7caee"
+                },
+                {
+                  "sha": "069b4af560cc3c7d8d759ce274ef7185a4466a58",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-833aba9f42ad480ffea65c61b5a32e69"
+                },
+                {
+                  "sha": "f9b262b1157e8de2b59c29220c53ab8d68beec50",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-94790ca57e781753a3e5354af5371e1e"
+                },
+                {
+                  "sha": "bc09acef20c7f6af26512d83a916f11f6db66ee1",
+                  "ref": "refs/tags/archive/branch-cleanup-2026-11-14/snyk-upgrade-ead55b97469c15f3184f942d35ba663d"
+                }
+              ],
+              "priorTagsPreserved": true,
+              "worktreeStatus": [
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\MathAPI",
+                  "status": ""
+                }
+              ],
+              "unchangedApplication": []
+            },
+            {
+              "repo": "ceos-mensageria",
+              "dir": "ceos_mensageria",
+              "defaultBranch": "main",
+              "base": "a096cc6034da71fb22b675e195e046d7dc33b8a5",
+              "previousBase": "a096cc6034da71fb22b675e195e046d7dc33b8a5",
+              "branches": [
+                {
+                  "name": "main",
+                  "sha": "a096cc6034da71fb22b675e195e046d7dc33b8a5",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                }
+              ],
+              "local": [
+                {
+                  "name": "main",
+                  "sha": "a096cc6034da71fb22b675e195e046d7dc33b8a5"
+                }
+              ],
+              "openPRs": [],
+              "archiveTags": [],
+              "priorTagsPreserved": true,
+              "worktreeStatus": [
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\ceos_mensageria",
+                  "status": ""
+                }
+              ],
+              "unchangedApplication": [
+                {
+                  "path": "functions/src",
+                  "equal": true
+                },
+                {
+                  "path": "functions/host.json",
+                  "equal": true
+                },
+                {
+                  "path": "functions/package.json",
+                  "equal": true
+                },
+                {
+                  "path": "functions/package-lock.json",
+                  "equal": true
+                },
+                {
+                  "path": ".github",
+                  "equal": true
+                }
+              ]
+            },
+            {
+              "repo": "CeosApp",
+              "dir": "CeosApp",
+              "defaultBranch": "main",
+              "base": "1b5a624dc48280183215cdb3697a1a1bd2663e2c",
+              "previousBase": "1b5a624dc48280183215cdb3697a1a1bd2663e2c",
+              "branches": [
+                {
+                  "name": "main",
+                  "sha": "1b5a624dc48280183215cdb3697a1a1bd2663e2c",
+                  "exclusive": 0,
+                  "cherry": [],
+                  "files": [],
+                  "treeSimulationUnchanged": true
+                }
+              ],
+              "local": [
+                {
+                  "name": "main",
+                  "sha": "1b5a624dc48280183215cdb3697a1a1bd2663e2c"
+                }
+              ],
+              "openPRs": [],
+              "archiveTags": [],
+              "priorTagsPreserved": true,
+              "worktreeStatus": [
+                {
+                  "path": "F:\\6°Semestre\\lab dev mult\\CeosApp",
+                  "status": ""
+                }
+              ],
+              "unchangedApplication": []
+            }
+          ]
+        },
+        "docker": {
+          "at": "2026-11-16T10:09:06.878Z",
+          "head": "ab28de7b9464a373e0bd8936083dfc1974d678f4",
+          "originalCommitsPreserved": [
+            "f667b6649d9bca4277f33d32367d6d67a2a34f2a",
+            "0e334c77d58523f90e8724b5ae907d3eaa7838d5"
+          ],
+          "mainMerged": "54144f9beaa0d6982587664efefb01eeda0b4c1d",
+          "baseImage": "nginx:1.30.6-alpine-slim@sha256:e2355aa95529a7999dad94ddcb45a8768abf6fb0b204c93b1a3ffce477d7b893",
+          "ci": {
+            "run": 43845033409,
+            "artifact": 14213524559,
+            "imageId": "sha256:59de4f1946742c43a185ef3b0450b8b95fe7b0eadf8ec7a71ac95a49c9a576e6",
+            "archiveSha256": "5fcd0c926070be161c981f29264dcadbd61993c8a6bb55691321d17185c974a3"
+          },
+          "scans": [
+            {
+              "name": "runtime-slim-azure",
+              "counts": {
+                "critical": 0,
+                "high": 1,
+                "moderate": 0,
+                "low": 5
+              },
+              "rules": [
+                {
+                  "cve": "CVE-2026-107496",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-107496?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-88822",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-88822?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-88823",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-88823?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-95691",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-95691?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-95692",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-95692?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-107891",
+                  "cvss": "8.1",
+                  "packages": [
+                    "pkg:apk/alpine/musl@1.2.6-r3?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "1.2.6-r6",
+                  "source": "https://scout.docker.com/v/CVE-2026-107891?s=alpine&n=musl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C1.2.6-r6"
+                }
+              ]
+            },
+            {
+              "name": "runtime-smoke",
+              "counts": {
+                "critical": 0,
+                "high": 1,
+                "moderate": 0,
+                "low": 5
+              },
+              "rules": [
+                {
+                  "cve": "CVE-2026-107496",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-107496?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-88822",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-88822?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-88823",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-88823?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-95691",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-95691?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-95692",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-95692?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-107891",
+                  "cvss": "8.1",
+                  "packages": [
+                    "pkg:apk/alpine/musl@1.2.6-r3?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "1.2.6-r6",
+                  "source": "https://scout.docker.com/v/CVE-2026-107891?s=alpine&n=musl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C1.2.6-r6"
+                }
+              ]
+            },
+            {
+              "name": "ci-runtime",
+              "counts": {
+                "critical": 0,
+                "high": 1,
+                "moderate": 0,
+                "low": 5
+              },
+              "rules": [
+                {
+                  "cve": "CVE-2026-107496",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-107496?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-88822",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-88822?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-88823",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-88823?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-95691",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-95691?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-95692",
+                  "cvss": "3.1",
+                  "packages": [
+                    "pkg:apk/alpine/openssl@3.5.9-r0?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "3.5.9-r1",
+                  "source": "https://scout.docker.com/v/CVE-2026-95692?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C3.5.9-r1"
+                },
+                {
+                  "cve": "CVE-2026-107891",
+                  "cvss": "8.1",
+                  "packages": [
+                    "pkg:apk/alpine/musl@1.2.6-r3?os_name=alpine&os_version=3.24"
+                  ],
+                  "fixed": "1.2.6-r6",
+                  "source": "https://scout.docker.com/v/CVE-2026-107891?s=alpine&n=musl&ns=alpine&t=apk&osn=alpine&osv=3.24&vr=%3C1.2.6-r6"
+                }
+              ]
+            }
+          ],
+          "triage": {
+            "highCve": "CVE-2026-107891",
+            "rawHighAlertsRetained": 1,
+            "status": "Fixed by Alpine backport in the installed musl 1.2.6-r3; Scout fixed_version differs",
+            "source": "https://github.com/alpinelinux/aports/blob/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/APKBUILD",
+            "secdb": "https://secdb.alpinelinux.org/v3.24/main.json",
+            "patchSha512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+            "checksumMatchesOfficialRecipe": true,
+            "installedMuslBinarySha256": "095b047c631447e4fa50401fa7ffce01f678587040d65ba18c574981dc630de5",
+            "xmlPackagesAbsent": true,
+            "unmitigatedCriticalHighModerate": 0,
+            "remainingLow": 5,
+            "scannerSuppression": false
+          },
+          "tests": {
+            "dockerSmoke": "passed locally and CI",
+            "dockerBlob": 26,
+            "previewNavigation": 48,
+            "previewBlob": 26
+          },
+          "deploymentImpact": "Normal merge triggers Ceos CI and Vercel production; no Azure API or Function deployment",
+          "decision": "Eligible for merge after final live SHA/CI gates; raw finding remains disclosed"
+        },
+        "aliases": {
+          "before": [
+            {
+              "alias": "ceos-git-chore-consolidate-reviewed-depe-cd1f4e-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_HvyU1TGe4Lnzc6VaG8APtiNtGb8L",
+              "url": "ceos-bp07zjx2o-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-feat-a02-private-blob-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_5MqCgMQzAyehsYQQKJYpMTcWDicc",
+              "url": "ceos-8yk86mq64-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-a02-nginx-runtime-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_6Wh6y3JQJKoBnyHRhiPusxEGP9wv",
+              "url": "ceos-8a60de0wi-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-ceos-env-audit-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_A4K3rmtXA4hpKRMqcuTbgphVVxKi",
+              "url": "ceos-nqwpuhf66-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-chore-azure-api-migration-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2YSMJALGu9GB4QsK8UNHL9zqA6bj",
+              "url": "ceos-85cvgzgdn-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-scrum-81-refresh-outage-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_JDNhrymQzcAFCmHG5yJ1Cnn5v3NM",
+              "url": "ceos-vgmj99xcl-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-scrum-81-unlinked-history-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_E4gkQvzs3SYxX22V8bCiDGpAuv6V",
+              "url": "ceos-d2h87tnuy-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-feat-scrum-81-iot-multiusuario-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2nvKyA79pSuh9vhFmqk3hipaRojW",
+              "url": "ceos-j94pmwvf8-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-snyk-fix-59ba33016261166bf26c5a-6509c8-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_F898hwjyci92H7Rqtka14sqdphR6"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-eebb5bd5f59df1078b-68bcc9-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_Bm4BPkRGuk5jdLSF8ESny7ewr1ia"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-3399b48fd1180f922c-ad660f-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_FmxA16x183K1QFbvBjM7XxHRiQbC"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-aa6d794d5e7a470da6-d0549d-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_HuZUyTkX3q62qSNo7j6o1iQxsA1N"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-46e41c4e70618f3c76-e28cc0-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_DQWXEwXHruFo93okaDmkYVCY65MU"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-5faf3c5493f42202e7-049fec-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2a9AmJwT3ZVKommEXz41GRbZQ5dq"
+            },
+            {
+              "alias": "ceos-git-devops-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2SrYfs3zyb7V5TcPJmMK4bPyTkRb",
+              "url": "ceos-e9yc5uar1-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-puce.vercel.app",
+              "deploymentId": "dpl_9ef786PYEgEKNbrgh7RHE2FLEkbr",
+              "url": "ceos-f0dzykkvn-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_9ef786PYEgEKNbrgh7RHE2FLEkbr",
+              "url": "ceos-f0dzykkvn-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-main-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_9ef786PYEgEKNbrgh7RHE2FLEkbr",
+              "url": "ceos-f0dzykkvn-rhu4ns-projects.vercel.app"
+            }
+          ],
+          "after": [
+            {
+              "alias": "ceos-git-chore-consolidate-reviewed-depe-cd1f4e-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_HvyU1TGe4Lnzc6VaG8APtiNtGb8L",
+              "url": "ceos-bp07zjx2o-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-feat-a02-private-blob-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_5MqCgMQzAyehsYQQKJYpMTcWDicc",
+              "url": "ceos-8yk86mq64-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-a02-nginx-runtime-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_6L29HDCiRUZmu3EZZ9APpRqybuf5",
+              "url": "ceos-qghsodgpt-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-ceos-env-audit-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_A4K3rmtXA4hpKRMqcuTbgphVVxKi",
+              "url": "ceos-nqwpuhf66-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-chore-azure-api-migration-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2YSMJALGu9GB4QsK8UNHL9zqA6bj",
+              "url": "ceos-85cvgzgdn-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-scrum-81-refresh-outage-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_JDNhrymQzcAFCmHG5yJ1Cnn5v3NM",
+              "url": "ceos-vgmj99xcl-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-fix-scrum-81-unlinked-history-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_E4gkQvzs3SYxX22V8bCiDGpAuv6V",
+              "url": "ceos-d2h87tnuy-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-feat-scrum-81-iot-multiusuario-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2nvKyA79pSuh9vhFmqk3hipaRojW",
+              "url": "ceos-j94pmwvf8-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-snyk-fix-59ba33016261166bf26c5a-6509c8-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_F898hwjyci92H7Rqtka14sqdphR6"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-eebb5bd5f59df1078b-68bcc9-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_Bm4BPkRGuk5jdLSF8ESny7ewr1ia"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-3399b48fd1180f922c-ad660f-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_FmxA16x183K1QFbvBjM7XxHRiQbC"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-aa6d794d5e7a470da6-d0549d-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_HuZUyTkX3q62qSNo7j6o1iQxsA1N"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-46e41c4e70618f3c76-e28cc0-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_DQWXEwXHruFo93okaDmkYVCY65MU"
+            },
+            {
+              "alias": "ceos-git-snyk-upgrade-5faf3c5493f42202e7-049fec-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2a9AmJwT3ZVKommEXz41GRbZQ5dq"
+            },
+            {
+              "alias": "ceos-git-devops-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_2SrYfs3zyb7V5TcPJmMK4bPyTkRb",
+              "url": "ceos-e9yc5uar1-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-puce.vercel.app",
+              "deploymentId": "dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy",
+              "url": "ceos-ndkeq22lg-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy",
+              "url": "ceos-ndkeq22lg-rhu4ns-projects.vercel.app"
+            },
+            {
+              "alias": "ceos-git-main-rhu4ns-projects.vercel.app",
+              "deploymentId": "dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy",
+              "url": "ceos-ndkeq22lg-rhu4ns-projects.vercel.app"
+            }
+          ],
+          "envMetadata": [
+            {
+              "id": "lOgrX4i1ROVUPWiA",
+              "key": "REACT_APP_SITE_ASSETS_MODE",
+              "target": [
+                "preview",
+                "production"
+              ],
+              "gitBranch": null
+            },
+            {
+              "id": "ZVR4DAVOi7k2jwDc",
+              "key": "REACT_APP_API_LOGIN_URL",
+              "target": [
+                "preview"
+              ],
+              "gitBranch": null
+            },
+            {
+              "id": "e1V3P0MD9g1GORTd",
+              "key": "REACT_APP_API_MATH_URL",
+              "target": [
+                "preview"
+              ],
+              "gitBranch": null
+            },
+            {
+              "id": "cmRtX2JX6GYwyD3B",
+              "key": "REACT_APP_API_LOGIN_URL",
+              "target": [
+                "production"
+              ],
+              "gitBranch": null
+            },
+            {
+              "id": "EZ9HualIJRpPDzvJ",
+              "key": "REACT_APP_API_MATH_URL",
+              "target": [
+                "production"
+              ],
+              "gitBranch": null
+            },
+            {
+              "id": "nsFCx9V1jeHudC6y",
+              "key": "REACT_APP_API_LOGIN_URL",
+              "target": [
+                "development"
+              ],
+              "gitBranch": null
+            },
+            {
+              "id": "W7PtxqawDsypKr2U",
+              "key": "REACT_APP_API_MATH_URL",
+              "target": [
+                "development"
+              ],
+              "gitBranch": null
+            }
+          ]
+        },
+        "previews": [
+          {
+            "alias": "ceos-git-chore-consolidate-reviewed-depe-cd1f4e-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_HvyU1TGe4Lnzc6VaG8APtiNtGb8L",
+            "url": "ceos-bp07zjx2o-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "chore/consolidate-reviewed-dependencies",
+            "sha": "c8cfeb365e02d8cdf308a0fc92df6d90f34412a9",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-feat-a02-private-blob-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_5MqCgMQzAyehsYQQKJYpMTcWDicc",
+            "url": "ceos-8yk86mq64-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "feat/a02-private-blob",
+            "sha": "16e633aa612c5de29aa00befb5d56ddf97b1f11e",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-fix-ceos-env-audit-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_A4K3rmtXA4hpKRMqcuTbgphVVxKi",
+            "url": "ceos-nqwpuhf66-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "fix/ceos-env-audit",
+            "sha": "5910e48fd1600e735fe75300f3b276f9218df3ce",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-chore-azure-api-migration-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_2YSMJALGu9GB4QsK8UNHL9zqA6bj",
+            "url": "ceos-85cvgzgdn-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "chore/azure-api-migration",
+            "sha": "82dce4faf7efb12a4e7a092f6f97a88062c58ced",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-fix-scrum-81-refresh-outage-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_JDNhrymQzcAFCmHG5yJ1Cnn5v3NM",
+            "url": "ceos-vgmj99xcl-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "fix/SCRUM-81-refresh-outage",
+            "sha": "feeab71b5825b3513404757bd07dc31a5abd9ed5",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-fix-scrum-81-unlinked-history-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_E4gkQvzs3SYxX22V8bCiDGpAuv6V",
+            "url": "ceos-d2h87tnuy-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "fix/SCRUM-81-unlinked-history",
+            "sha": "204fc570a70c97ff6b74a211c02b3f0e9d5dee7a",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-feat-scrum-81-iot-multiusuario-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_2nvKyA79pSuh9vhFmqk3hipaRojW",
+            "url": "ceos-j94pmwvf8-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "feat/SCRUM-81-iot-multiusuario",
+            "sha": "e138a8bd8c251c2b78f55fbf8928bfa2c27f0183",
+            "error": false
+          },
+          {
+            "alias": "ceos-git-devops-rhu4ns-projects.vercel.app",
+            "deploymentId": "dpl_2SrYfs3zyb7V5TcPJmMK4bPyTkRb",
+            "url": "ceos-e9yc5uar1-rhu4ns-projects.vercel.app",
+            "state": "READY",
+            "branch": "devops",
+            "sha": "5b011efac7551b57f815f0c93a80ed32d618c7a0",
+            "error": false
+          }
+        ],
+        "vercelRules": {
+          "id": "prj_33SQgVTLuDLxVHUMZbn9DYFS93KZ",
+          "name": "ceos",
+          "productionBranch": "main",
+          "gitRepo": {
+            "type": "github",
+            "repo": "Ceos",
+            "org": "RHU4N"
+          },
+          "protectionConfigured": true,
+          "nodeVersion": "22.x"
+        },
+        "csrf": {
+          "status": "proposal only; no Azure change",
+          "requiresOwnerToConfirmPreviewIsNeeded": true,
+          "setting": "CORS_ORIGINS",
+          "exactPreviewOrigin": "https://ceos-git-chore-consolidate-reviewed-depe-cd1f4e-rhu4ns-projects.vercel.app",
+          "previewAlreadyAllowed": false,
+          "productionOriginAlreadyAllowed": true,
+          "wildcard": false,
+          "applied": false
+        },
+        "production": {
+          "deployment": "dpl_FLLeXrP9KVBRPZmYjkuq5S2YUSuy",
+          "sha": "4950c8b0fa2706bd13f8b742b447518f38953ae3",
+          "ready": true,
+          "http": 20,
+          "blobBrowser": 26,
+          "domainWrites": 0
+        },
+        "workBranchDeletions": [],
+        "temporaryDocumentationBranch": "docs/final-consolidation-20261116",
+        "ownerUsageConfirmation": "Requested; no answer available. Preserve Previews and branches; no Azure change.",
+        "notes": [
+          "No default branch rename; APIs remain master",
+          "All remote branches have zero exclusive commits after Docker merge",
+          "All prior archive tags verified unchanged",
+          "Only temporary documentation branch will be deleted after merge and CI; recoverable from main",
+          "The source-head snapshot precedes publication of this report; post-documentation heads are saved in incremental/current-inventory.json"
+        ]
       }
     }
   ]
