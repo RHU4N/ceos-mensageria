@@ -45,3 +45,5 @@ terraform.rc
 
 # Firmware Wokwi: configuracao local (somente DEVICE_ID; nunca tokens)
 firmware/wokwi-micropython/config_ceos.py
+__pycache__/
+*.pyc
