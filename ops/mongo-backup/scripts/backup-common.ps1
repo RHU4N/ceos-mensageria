@@ -42,6 +42,18 @@ function Remove-SecureTemp([string]$Dir) {
   # Sobrescreve com zeros (melhor esforco; SSD pode manter copias) e remove. Nunca lanca excecao.
   if (-not $Dir -or -not (Test-Path -LiteralPath $Dir)) { return }
   try {
+    # Limpeza restrita a uma pasta temporaria criada por este helper; nunca apagar a raiz, um repositorio ou links.
+    $authorizedBase = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'ceos-backup-tmp')).TrimEnd('\')
+    $resolvedTemp = [IO.Path]::GetFullPath($Dir).TrimEnd('\')
+    $authorizedName = (Split-Path -Leaf $resolvedTemp) -match '^[A-Za-z0-9_-]+-[0-9a-f]{32}$'
+    if ((Split-Path -Parent $resolvedTemp) -ne $authorizedBase -or -not $authorizedName) {
+      [Console]::Error.WriteLine('AVISO: limpeza recusada fora do diretorio temporario autorizado.'); return
+    }
+    $item = Get-Item -LiteralPath $resolvedTemp -Force
+    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { return }
+    $reparsePoints = @(Get-ChildItem -LiteralPath $resolvedTemp -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
+    if ($reparsePoints.Count -ne 0) { return }
+    $Dir = $resolvedTemp
     Get-ChildItem -LiteralPath $Dir -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
       try {
         $len = $_.Length

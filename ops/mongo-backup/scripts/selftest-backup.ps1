@@ -34,6 +34,14 @@ $rstPort = 0; foreach ($p in 28141..28180) { if (Test-PortFree $p) { $rstPort = 
 $outDir = Join-Path $work 'protected'; New-Item -ItemType Directory -Path $outDir | Out-Null
 $tlog = Join-Path $work 'logs'; New-Item -ItemType Directory -Path $tlog | Out-Null   # logs do teste isolados do logs\ real
 try {
+  # A limpeza deve preservar um alvo fora do escopo, mesmo dentro da pasta de trabalho do proprio teste.
+  $guardDir = Join-Path $work 'guard-keep'; [void][IO.Directory]::CreateDirectory($guardDir)
+  $guardFile = Join-Path $guardDir 'sentinel.txt'; [IO.File]::WriteAllText($guardFile, 'fictional cleanup guard')
+  Remove-SecureTemp $guardDir
+  T 'limpeza recusa pasta fora do escopo autorizado' (Test-Path -LiteralPath $guardFile)
+  Remove-SecureTemp (Split-Path -Parent $work)
+  T 'limpeza recusa apagar a raiz temporaria' (Test-Path -LiteralPath $work)
+
   # --- origem ficticia: sobe sem auth, semeia, reinicia com auth
   $data = Join-Path $work 'src'; New-Item -ItemType Directory -Path $data | Out-Null
   $pr = Start-Process $mongod "--dbpath `"$data`" --port $srcPort --bind_ip 127.0.0.1 --logpath `"$work\src1.log`"" -PassThru -WindowStyle Hidden
