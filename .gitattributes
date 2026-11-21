@@ -2,3 +2,6 @@
 *.sh text eol=lf
 *.tf text eol=lf
 *.hcl text eol=lf
+firmware/**/diagram.json text eol=lf
+# O driver importado do projeto original conserva os bytes e SHA-256 de origem.
+firmware/wokwi-public-demo/bmp180.py -text whitespace=trailing-space,space-before-tab,cr-at-eol

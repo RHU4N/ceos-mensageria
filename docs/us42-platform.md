@@ -158,6 +158,14 @@ Provider global por sessão consulta notificações a cada 15 s, suspende em seg
 
 ## Implantação e rollback
 
+**Contexto histórico:** os passos de habilitação inicial a seguir são da entrega
+original. O Backend foi migrado posteriormente para
+`https://loginapi-ceos.azurewebsites.net`, App Service Node 24, branch master.
+O destino Render não deve ser restaurado. A revisão Wokwi/pt-BR reutiliza o
+runtime existente e não executa esses passos, não muda flags e não publica a
+Function. O procedimento atual e os limites estão em [deployment.md](deployment.md)
+e no [guia Wokwi](wokwi-477515597045938177.md).
+
 Não executar Terraform apply/destroy. Recursos existentes: `func-ceos-iot-v0kc1f`, `stceosiotv0kc1f`, RG `rg-ceos-iot-v0kc1f`, fila `ceos-iot-medicoes`, Render LoginAPICeos e projeto Web Vercel. Não criar filas, contas ou serviços duplicados.
 
 1. Executar testes Backend (unidade e Mongo isolado), mensageria (unidade e runtime real isolado), Web (testes/build CI), Mobile (lint, verificação JS/TS, testes/export e QA nativo disponível). Revisar scanner de segredos.
