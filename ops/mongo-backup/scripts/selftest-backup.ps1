@@ -67,6 +67,10 @@ try {
   # --- backup real (ficticio)
   $r = Run 'backup-protect.ps1' @('-Database', 'ceos_selftest', '-Keep', '2', '-Root', $Root, '-LogDir', $tlog, '-OutputDir', $outDir)
   $encs = @(Get-ChildItem $outDir -Filter '*.gpg'); T 'backup cifrado gerado (exit 0)' ($r.Code -eq 0 -and $encs.Count -eq 1) $r.Out.Trim().Split("`n")[-1]
+  if ($r.Code -ne 0 -or $encs.Count -ne 1) {
+    $diagnostic = Get-ChildItem -LiteralPath $tlog -Filter 'protect-dump-*.log' -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | Get-Content -Raw
+    throw ('Backup ficticio nao gerado: ' + (Protect-Text $diagnostic @($pass, $phrase)))
+  }
   $f1 = $encs[0].FullName
   $meta = Get-Content "$f1.meta.json" -Raw | ConvertFrom-Json
   T 'meta registra 12 documentos (3+5+4)' ($meta.totalDocuments -eq 12)
