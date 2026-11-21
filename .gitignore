@@ -51,3 +51,7 @@ terraform.rc
 **/mongo-backup/protected/
 **/mongo-backup/restore-data/
 **/mongo-backup/tools/
+# Firmware Wokwi: configuracao local (somente DEVICE_ID; nunca tokens)
+firmware/wokwi-micropython/config_ceos.py
+__pycache__/
+*.pyc

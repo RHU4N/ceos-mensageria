@@ -1,0 +1,288 @@
+"""Testes do firmware Wokwi v2.1 em CPython (dubles de hardware e de rede).
+
+Executar: python -m unittest discover -s firmware/wokwi-micropython/tests -v
+Os testes de logica usam um servidor falso (sem rede). Os testes TLS_REAL (opcionais) fazem apenas
+GET /health em producao e handshakes de verificacao; definir CEOS_TLS_REAL=1 para executa-los.
+Nao enviam medicoes nem credenciais.
+"""
+import binascii
+import importlib
+import io
+import json
+import os
+import sys
+import time
+import types
+import unittest
+from contextlib import redirect_stdout
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FIRMWARE = os.path.dirname(AQUI)
+DEVICE = "dev-ficticio-0123456789"
+
+
+def instalar_dubles():
+    # time do MicroPython
+    t0 = time.monotonic()
+    time.ticks_ms = lambda: int((time.monotonic() - t0) * 1000)
+    time.ticks_diff = lambda a, b: a - b
+    time.ticks_add = lambda a, b: a + b
+    time.sleep_ms = lambda ms: None
+    sys.modules["ubinascii"] = binascii
+    sys.modules["ujson"] = json
+    network = types.ModuleType("network")
+    class WLAN:
+        def __init__(self, *_): self.ok = True
+        def active(self, *_): return True
+        def isconnected(self): return self.ok
+        def connect(self, *_): self.ok = True
+        def ifconfig(self): return ("10.10.0.2",)
+    network.WLAN = WLAN; network.STA_IF = 0
+    sys.modules["network"] = network
+    machine = types.ModuleType("machine")
+    class Pin:
+        IN = 0; PULL_UP = 1
+        def __init__(self, *_a, **_k): self.v = 1
+        def value(self): return self.v
+    machine.Pin = Pin; machine.SoftI2C = lambda **_k: object()
+    sys.modules["machine"] = machine
+    dht = types.ModuleType("dht")
+    class DHT22:
+        leituras = 0
+        def __init__(self, *_): pass
+        def measure(self): DHT22.leituras += 1
+        def temperature(self): return 24.16
+        def humidity(self): return 60.16
+    dht.DHT22 = DHT22
+    sys.modules["dht"] = dht
+    bmp = types.ModuleType("bmp180")
+    class BMP180:
+        def __init__(self, *_): self.temperature = 25.16; self.pressure = 101316.0
+    bmp.BMP180 = BMP180
+    sys.modules["bmp180"] = bmp
+    cfg = types.ModuleType("config_ceos"); cfg.DEVICE_ID = DEVICE
+    sys.modules["config_ceos"] = cfg
+    sys.modules["ntptime"] = types.SimpleNamespace(settime=lambda: None)
+    return DHT22
+
+
+DHT22 = instalar_dubles()
+sys.path.insert(0, FIRMWARE)
+with redirect_stdout(io.StringIO()):
+    fw = importlib.import_module("main")
+
+
+class ServidorFalso:
+    """Simula LoginAPI + Function conforme os contratos reais (pair, commands, ack, measurements)."""
+    def __init__(self):
+        self.chamadas = []
+        self.respostas_iot = []      # fila de status para POST measurements
+        self.comandos = []           # fila de respostas para GET commands
+        self.ack_status = 200
+        self.pair_token = "D" * 43
+
+    def https(self, metodo, url, corpo=None, autenticado=False):
+        if autenticado and (not fw.tls_confiavel or fw.token is None):
+            raise OSError("credencial bloqueada")
+        self.chamadas.append((metodo, url, json.loads(json.dumps(corpo)) if corpo is not None else None, autenticado))
+        if url.endswith("/iot/device/pair"):
+            if corpo.get("provisioningToken") == "P" * 43:
+                return 200, {"success": True, "data": {"deviceId": DEVICE, "deviceToken": self.pair_token}}
+            return 401, {}
+        if url.endswith("/iot/device/commands"):
+            return self.comandos.pop(0) if self.comandos else (200, {"data": []})
+        if "/ack" in url:
+            return self.ack_status, {"data": {"acknowledged": True}}
+        if url.endswith("/api/iot/measurements"):
+            return (self.respostas_iot.pop(0) if self.respostas_iot else 202), {}
+        if url.endswith("/health"):
+            return 200, {}
+        return 404, {}
+
+
+class TesteLogica(unittest.TestCase):
+    def setUp(self):
+        self.srv = ServidorFalso()
+        fw.https = self.srv.https
+        fw.iniciar_hardware()
+        fw.token = None; fw.tls_confiavel = True; fw.pendente = None; fw.tentativas = 0
+        fw.pausado = False; fw.pedido_cache = None; fw.ultimo_sensor = None
+        DHT22.leituras = 0
+
+    def parear(self, valor="P" * 43):
+        saida = io.StringIO()
+        with redirect_stdout(saida):
+            import builtins
+            original = builtins.input
+            builtins.input = lambda *_: valor
+            try:
+                ok = fw.parear()
+            finally:
+                builtins.input = original
+        return ok, saida.getvalue()
+
+    def test_pareamento_guarda_token_so_em_ram_e_nao_imprime(self):
+        ok, saida = self.parear()
+        self.assertTrue(ok)
+        self.assertEqual(fw.token, "D" * 43)
+        self.assertNotIn("D" * 43, saida)
+        self.assertNotIn("P" * 43, saida)
+        metodo, url, corpo, aut = self.srv.chamadas[0]
+        self.assertEqual(corpo, {"deviceId": DEVICE, "provisioningToken": "P" * 43})
+        self.assertFalse(aut)
+
+    def test_pareamento_bloqueado_sem_tls_verificado(self):
+        fw.tls_confiavel = False
+        ok, saida = self.parear()
+        self.assertFalse(ok)
+        self.assertEqual(self.srv.chamadas, [])
+        self.assertIn("bloqueado", saida)
+
+    def test_token_com_tamanho_errado_nem_e_enviado(self):
+        ok, _ = self.parear("curto")
+        self.assertFalse(ok)
+        self.assertEqual(self.srv.chamadas, [])
+
+    def test_uuid_v4_valido(self):
+        for _ in range(50):
+            u = fw.gerar_uuid()
+            self.assertTrue(fw.uuid_valido(u))
+            self.assertEqual(u[14], "4")
+            self.assertIn(u[19], "89ab")
+
+    def test_evento_espontaneo_payload_v2_com_quatro_sensores(self):
+        self.parear()
+        with redirect_stdout(io.StringIO()):
+            fw.medicao_espontanea()
+        metodo, url, corpo, aut = self.srv.chamadas[-1]
+        self.assertEqual(url, fw.API_IOT)
+        self.assertTrue(aut)
+        self.assertEqual(set(corpo), {"eventId", "deviceId", "measurements"})
+        self.assertEqual([m["sensorId"] for m in corpo["measurements"]],
+                         ["dht22-temperatura", "dht22-umidade", "bmp180-temperatura", "bmp180-pressao"])
+        self.assertAlmostEqual(corpo["measurements"][3]["valor"], 1013.16)
+        self.assertIsNone(fw.pendente)
+
+    def test_retry_reutiliza_o_mesmo_event_id_e_pausa_apos_seis(self):
+        self.parear()
+        self.srv.respostas_iot = [503] * 10
+        with redirect_stdout(io.StringIO()):
+            fw.medicao_espontanea()
+            for _ in range(10):
+                if fw.pausado:
+                    break
+                fw.enviar_medicao()
+        envios = [c for c in self.srv.chamadas if c[1] == fw.API_IOT]
+        self.assertEqual(len(envios), 6)
+        self.assertEqual(len({c[2]["eventId"] for c in envios}), 1)
+        self.assertEqual(DHT22.leituras, 1)
+        self.assertTrue(fw.pausado)
+
+    def test_rejeicao_permanente_descarta_evento(self):
+        self.parear()
+        self.srv.respostas_iot = [401]
+        with redirect_stdout(io.StringIO()):
+            fw.medicao_espontanea()
+        self.assertIsNone(fw.pendente)
+
+    def test_read_once_ack_e_envio_com_request_e_lease(self):
+        self.parear()
+        rid = "11111111-2222-4333-8444-555555555555"
+        self.srv.comandos = [(200, {"data": [{"type": "READ_ONCE", "requestId": rid, "leaseToken": "L1", "leaseSeconds": 30}]})]
+        with redirect_stdout(io.StringIO()):
+            cmd = fw.verificar_comandos()
+            r = fw.executar_read_once(cmd)
+        self.assertEqual(r, "ACEITO")
+        urls = [c[1] for c in self.srv.chamadas]
+        self.assertTrue(urls[-2].endswith("/iot/device/commands/" + rid + "/ack"))
+        self.assertEqual(self.srv.chamadas[-2][2], {"leaseToken": "L1"})
+        corpo = self.srv.chamadas[-1][2]
+        self.assertEqual(corpo["requestId"], rid)
+        self.assertEqual(corpo["leaseToken"], "L1")
+        self.assertEqual(len(corpo["measurements"]), 4)
+
+    def test_reentrega_do_mesmo_pedido_reutiliza_valores_e_event_id(self):
+        self.parear()
+        rid = "11111111-2222-4333-8444-555555555555"
+        self.srv.respostas_iot = [409]  # lease vencido na primeira tentativa
+        with redirect_stdout(io.StringIO()):
+            fw.executar_read_once({"type": "READ_ONCE", "requestId": rid, "leaseToken": "L1"})
+            fw.executar_read_once({"type": "READ_ONCE", "requestId": rid, "leaseToken": "L2"})
+        envios = [c[2] for c in self.srv.chamadas if c[1] == fw.API_IOT]
+        self.assertEqual(len(envios), 2)
+        self.assertEqual(envios[0]["eventId"], envios[1]["eventId"])
+        self.assertEqual(envios[0]["measurements"], envios[1]["measurements"])
+        self.assertEqual([envios[0]["leaseToken"], envios[1]["leaseToken"]], ["L1", "L2"])
+        self.assertEqual(DHT22.leituras, 1)
+
+    def test_ack_recusado_nao_le_nem_envia(self):
+        self.parear()
+        self.srv.ack_status = 409
+        with redirect_stdout(io.StringIO()):
+            r = fw.executar_read_once({"type": "READ_ONCE", "requestId": "11111111-2222-4333-8444-555555555555", "leaseToken": "L1"})
+        self.assertEqual(r, "ACK_RECUSADO")
+        self.assertEqual(DHT22.leituras, 0)
+        self.assertFalse(any(c[1] == fw.API_IOT for c in self.srv.chamadas))
+
+    def test_comando_invalido_e_ignorado(self):
+        self.parear()
+        with redirect_stdout(io.StringIO()):
+            r = fw.executar_read_once({"type": "READ_ONCE", "requestId": "../x", "leaseToken": "L1"})
+        self.assertEqual(r, "COMANDO_INVALIDO")
+
+    def test_credencial_revogada_e_detectada(self):
+        self.parear()
+        self.srv.comandos = [(401, {})]
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(fw.verificar_comandos(), "REVOGADO")
+
+    def test_interpretar_http_chunked_e_content_length(self):
+        bruto = b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n7\r\n{\"a\":1}\r\n0\r\n\r\n"
+        self.assertEqual(fw._interpretar(bruto), (200, {"a": 1}))
+        bruto = b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\n\r\n"
+        self.assertEqual(fw._interpretar(bruto), (202, {}))
+
+    def test_sem_segredos_no_arquivo(self):
+        with open(os.path.join(FIRMWARE, "main.py"), encoding="utf-8") as f:
+            texto = f.read()
+        self.assertNotIn("code=", texto)
+        self.assertNotIn("api-pi-ceos-iot", texto)
+        self.assertIn('DEVICE_ID', texto)
+
+
+@unittest.skipUnless(os.environ.get("CEOS_TLS_REAL") == "1", "defina CEOS_TLS_REAL=1 para testar TLS real")
+class TesteTlsReal(unittest.TestCase):
+    """Usa as funcoes TLS do proprio firmware contra os hosts reais (somente GET /health e handshakes)."""
+    def setUp(self):
+        importlib.reload(fw)  # restaura https real
+        fw.token = None; fw.tls_confiavel = False
+
+    def test_autoteste_aprova_verificacao_real(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(fw.autoteste_tls())
+        self.assertTrue(fw.tls_confiavel)
+
+    def test_raiz_errada_e_rejeitada(self):
+        with self.assertRaises(Exception):
+            fw._conectar("loginapi-ceos.azurewebsites.net", binascii.a2b_base64(fw.CA_ERRADA_B64))
+
+    def test_hostname_errado_e_rejeitado(self):
+        import socket, ssl
+        ai = socket.getaddrinfo("loginapi-ceos.azurewebsites.net", 443, 0, socket.SOCK_STREAM)[0]
+        s = socket.socket(ai[0], ai[1], ai[2]); s.settimeout(15); s.connect(ai[-1])
+        with self.assertRaises(ssl.SSLError):
+            fw._abrir_tls(s, "ceos-hostname-errado.example.com", fw.RAIZ_CA)
+        s.close()
+
+    def test_function_v2_tambem_valida_com_a_mesma_raiz(self):
+        s = fw._conectar("func-ceos-iot-v0kc1f.azurewebsites.net", fw.RAIZ_CA)
+        s.close()
+
+    def test_health_real_por_https_verificado(self):
+        status, dados = fw.https("GET", fw.API_CEOS + "/health")
+        self.assertEqual(status, 200)
+        self.assertTrue(dados.get("success"))
+
+
+if __name__ == "__main__":
+    unittest.main()
