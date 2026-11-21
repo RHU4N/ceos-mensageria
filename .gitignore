@@ -42,3 +42,16 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+
+# Backups MongoDB: nunca versionar dados reais, backups cifrados ou binarios
+*.archive
+*.archive.gz
+*.archive.gz.gpg*
+**/mongo-backup/dumps/
+**/mongo-backup/protected/
+**/mongo-backup/restore-data/
+**/mongo-backup/tools/
+# Firmware Wokwi: configuracao local (somente DEVICE_ID; nunca tokens)
+firmware/wokwi-micropython/config_ceos.py
+__pycache__/
+*.pyc
