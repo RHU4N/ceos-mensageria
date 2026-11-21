@@ -6,8 +6,12 @@ A US42 (SCRUM-81) acrescenta dispositivos por conta, pareamento seguro, contrato
 
 `ESP32/Wokwi → HTTP Function → Queue Storage → Queue Trigger → LoginAPICeos → MongoDB Atlas → REST`
 
-O fluxo publicado foi validado: ingestão, consumo, persistência, consulta, duplicatas, poison e replay.
-O Consumer está habilitado; as filas principal e poison terminaram vazias.
+As evidências anteriores registram ingestão, consumo, persistência, consulta,
+duplicatas, poison e replay. O estado das filas naquela coleta não representa
+uma consulta atual. A revisão Wokwi/pt-BR não altera Consumer, filas ou infraestrutura.
+
+O circuito e os limites da demonstração pública estão no
+[guia Wokwi 477515597045938177](docs/wokwi-477515597045938177.md).
 
 ## Recursos existentes
 
@@ -17,14 +21,15 @@ O Consumer está habilitado; as filas principal e poison terminaram vazias.
 - Poison: `ceos-iot-medicoes-poison`, criada automaticamente pelo host.
 - Ingestão: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura`.
 - Ingestão v2: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements`, com credencial própria do dispositivo.
-- Backend: `https://loginapiceos.onrender.com`; consultas JWT em `/iot/measurements`.
+- Backend atual: `https://loginapi-ceos.azurewebsites.net`; consultas autenticadas em `/iot/measurements`.
+- Web: `https://ceos-puce.vercel.app`; Mobile preserva Expo Router e a sessão existente.
 
 A infraestrutura já existe. Não executar Terraform apply/destroy/import, criar recursos
 duplicados, reconstruir state ou publicar arquivos sensíveis.
 
 ## Implementação e testes
 
-O Publisher preserva o corpo Wokwi e exige Function Key. O evento contém quatro medições
+O Publisher legado preserva o corpo Wokwi e exige Function Key. O evento contém quatro medições
 de dois sensores físicos, UUID e horário de recebimento. O Consumer só conclui após
 quatro recibos de gravação. O Backend resolve o proprietário por configuração e usa
 índice único/upsert. O host aplica retry e poison; replay exige evento, hash e revisão.

@@ -1,5 +1,29 @@
 # Publicação e rollback
 
+## Destinos atuais e revisão Wokwi/pt-BR
+
+O Backend atual é o App Service `loginapi-ceos` (branch master, Node 24), em
+`https://loginapi-ceos.azurewebsites.net`; MathAPI também está no Azure.
+O Web usa Vercel e o Mobile usa o fluxo Expo existente. O procedimento Render
+abaixo é histórico, preservado como evidência da implantação inicial.
+
+Nesta revisão somente firmware, apresentação Web/Mobile, testes e documentação
+mudam. Não republicar a Function, mudar flags, desabilitar Consumer, limpar filas
+ou executar Terraform para entregar essas alterações. Backend e contratos v1/v2
+existentes são reutilizados. Consultar o [guia do projeto exato](wokwi-477515597045938177.md).
+
+Publicar somente após revisão de diff, testes e CI: Preview Web antes de produção,
+com origem HTTPS exata permitida já existente. Uma origem ausente não autoriza
+relaxar CORS/CSRF nem introduzir wildcard. O Mobile deve passar lint, testes,
+verificação de imports e export; QA no emulador usa API e MongoDB descartáveis.
+Firmware privado precisa de validação própria antes de uso autenticado.
+
+Rollback desta revisão: reverter os commits de apresentação e firmware por PR,
+mantendo autenticação, banco, filas, histórico e recursos. Guardar a revisão e os
+artefatos anteriores; nunca restaurar URLs antigas do Render como rollback.
+
+## Procedimento histórico da implantação inicial
+
 Usar somente os serviços existentes. Terraform não participa desta publicação.
 Nunca executar apply, destroy, import ou reconstruir o state do Cloud Shell.
 

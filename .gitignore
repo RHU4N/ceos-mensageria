@@ -36,6 +36,10 @@ Thumbs.db
 coverage/
 .vscode/
 crash.*.log
+firmware/**/config.h
+firmware/**/*.bin
+firmware/**/*.elf
+firmware/**/*.pcap
 override.tf
 override.tf.json
 *_override.tf

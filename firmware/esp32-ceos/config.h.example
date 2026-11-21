@@ -1,14 +1,16 @@
 #pragma once
-// Copy to config.h locally. Never publish the configured file or NVS dump.
+// Copie para config.h local ignorado. Nunca publique configuração privada/binário configurado/NVS.
+#include "certificates.h"
+// O padrão é seguro para o site público: somente sensores, sem pareamento/envio.
+#define CEOS_DEMO_MODE true
+#define CEOS_PRIVATE_TRANSPORT false
+#define CEOS_PERIOD_MS 60000UL
 #define CEOS_LEGACY_MODE false
-#define CEOS_API "https://loginapiceos.onrender.com"
+#define CEOS_API "https://loginapi-ceos.azurewebsites.net"
 #define CEOS_INGRESS "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements"
 #define CEOS_LEGACY_URL "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura"
 #define CEOS_LEGACY_FUNCTION_KEY ""
 #define CEOS_DEVICE_ID "REPLACE_WITH_GENERATED_DEVICE_ID"
-#define CEOS_PROVISIONING_TOKEN "REPLACE_WITH_SINGLE_USE_PROVISIONING_TOKEN"
-// PEM root certificates trusted for BOTH API and Azure hosts; obtain from your TLS administrator.
-// TLS verification is mandatory. Do not substitute setInsecure().
-static const char CEOS_ROOT_CA[] = R"PEM(
-REPLACE_WITH_TRUSTED_ROOT_CA_PEM_BUNDLE
-)PEM";
+#define CEOS_PROVISIONING_TOKEN ""
+// Use token de uso único somente em ambiente privado e remova-o após o pareamento.
+// TLS valida cadeia/hostname usando raízes públicas. Nunca substitua por setInsecure().

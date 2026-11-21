@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = '../../.cache/arduino-build-iot-20261116/esp32-ceos.ino.bin'
+elf = '../../.cache/arduino-build-iot-20261116/esp32-ceos.ino.elf'

@@ -7,6 +7,23 @@ on:
 permissions:
   contents: read
 jobs:
+  firmware-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: bblanchon/ArduinoJson
+          ref: 77771d3c07668e01d8f52acb03910c1110bb373f # v7.4.3
+          path: .cache/ci-arduinojson
+          persist-credentials: false
+      - run: node --test firmware/tests/circuit.test.cjs
+      - name: Verificar sintaxe MicroPython sem executar sensores
+        run: python3 -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('firmware/wokwi-public-demo').glob('*.py')]"
+      - name: Verificar política de transporte, retry e contrato C++
+        run: g++ -std=c++17 -I.cache/ci-arduinojson/src firmware/tests/policy-event.cpp -o /tmp/ceos-firmware-test && /tmp/ceos-firmware-test
   unit:
     runs-on: ubuntu-latest
     defaults:
