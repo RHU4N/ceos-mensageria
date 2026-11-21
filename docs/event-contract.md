@@ -1,6 +1,8 @@
 # Contrato de eventos
 
-O Publisher aceita o contrato existente, sem exigir novos campos do Wokwi:
+## Compatibilidade v1
+
+O Publisher legado aceita o contrato existente, sem exigir novos campos do Wokwi:
 
 ```json
 {"temperatura_dht22":24.5,"umidade":61.2,"temperatura_bmp180":25.3,"pressao_hpa":1013.8}
@@ -39,3 +41,40 @@ ou dados irrecuperáveis silenciosamente.
 O validador é idêntico nos dois repositórios; o teste de contrato compara código e
 fixture. Um novo POST Wokwi é um novo evento. A deduplicação cobre a reentrega do
 mesmo evento na fila, não inferências a partir de valores ambientais iguais.
+
+## Dispositivo autenticado v2
+
+`POST /api/iot/measurements` na Function existente exige Bearer deviceToken.
+O cadastro e o pareamento continuam na LoginAPI Azure. Um envio espontâneo contém:
+
+```json
+{
+  "deviceId": "<ID gerado no cadastro>",
+  "eventId": "<UUID preservado nas tentativas>",
+  "measurements": [
+    {"sensorId":"dht22-temperatura","valor":24.16},
+    {"sensorId":"dht22-umidade","valor":60.16},
+    {"sensorId":"bmp180-temperatura","valor":25.16},
+    {"sensorId":"bmp180-pressao","valor":1013.16}
+  ]
+}
+```
+
+Os números são exemplos de contrato, não amostras coletadas. READ_ONCE acrescenta
+requestId e leaseToken da consulta de comandos; todos os sensores cadastrados
+devem estar no resultado. Sem relógio de coleta confiável, collectedAt é omitido;
+o Backend identifica o horário como receivedAt. O firmware não envia userId.
+
+O Backend acrescenta schemaVersion=2, versão da credencial, tipos/unidades e chaves
+canônicas. A fila não transporta deviceToken nem leaseToken. O mesmo eventId e os
+mesmos valores são reutilizados após timeout ou reentrega; uma nova coleta não
+deve ser disfarçada como repetição da anterior. No v1 um novo POST gera novo UUID;
+a garantia de retry HTTP estável do v2 não deve ser atribuída ao legado.
+
+JSON e enums técnicos mantêm a grafia original: valor numérico com ponto, unidade
+C e estados como PROCESSING. A interface pt-BR apresenta vírgula decimal, °C,
+datas locais e rótulos traduzidos sem modificar o evento persistido.
+
+Detalhes de limites, autenticação, leases, idempotência e revogação continuam no
+[contrato da plataforma](us42-platform.md). Não houve alteração de runtime da
+Function ou do Backend nesta revisão de firmware/apresentação.
