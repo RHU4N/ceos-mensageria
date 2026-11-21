@@ -1,0 +1,22 @@
+# Backup MongoDB do CEOS: somente scripts, testes e documentacao sao versionados.
+# NUNCA versionar dados reais, backups cifrados, binarios, logs ou temporarios.
+dumps/
+protected/
+restore-data/
+restore-tmp-*/
+tools/
+logs/
+*.archive
+*.archive.gz
+*.gpg
+*.gpg.partial
+*.enc
+*.sha256
+*.meta.json
+*.yaml
+*.log
+*.zip
+*.csv
+.env
+.env.*
+*.xml
