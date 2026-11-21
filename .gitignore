@@ -40,6 +40,7 @@ firmware/**/config.h
 firmware/**/*.bin
 firmware/**/*.elf
 firmware/**/*.pcap
+firmware/esp32-ceos/build/
 override.tf
 override.tf.json
 *_override.tf
