@@ -194,6 +194,28 @@ class TesteLogica(unittest.TestCase):
         self.assertEqual(len(pedidos), fw.MAX_CODIGOS)
         self.assertIsNone(fw.token)
 
+    def test_falha_de_rede_ao_pedir_codigo_tenta_de_novo(self):
+        self.srv.poll_respostas = [(200, {"status": "APPROVED", "deviceId": "ceos-novo", "deviceToken": "T" * 43})]
+        original = self.srv.https
+        falhas = [OSError(116)]
+        def https_instavel(metodo, url, corpo=None, autenticado=False):
+            if url.endswith("/iot/device/claim") and falhas:
+                raise falhas.pop(0)
+            return original(metodo, url, corpo, autenticado)
+        fw.https = https_instavel
+        ok, saida = self.associar()
+        self.assertTrue(ok)
+        self.assertIn("Nova tentativa 1 de", saida)
+        self.assertEqual(fw.token, "T" * 43)
+
+    def test_falha_de_rede_persistente_desiste_sem_credencial(self):
+        def https_fora(*_a, **_k):
+            raise OSError(116)
+        fw.https = https_fora
+        ok, _ = self.associar()
+        self.assertFalse(ok)
+        self.assertIsNone(fw.token)
+
     def test_associacao_recusada_nao_guarda_credencial(self):
         self.srv.poll_respostas = [(409, {})]
         ok, _ = self.associar()
@@ -312,6 +334,162 @@ class TesteLogica(unittest.TestCase):
         self.assertNotIn("code=", texto)
         self.assertNotIn("api-pi-ceos-iot", texto)
         self.assertIn('DEVICE_ID', texto)
+
+
+class TesteModoSimulador(unittest.TestCase):
+    """SIMULADOR_TLS_SEM_VERIFICACAO: so com True literal + rede Wokwi-GUEST; nunca por padrao."""
+    def setUp(self):
+        self.srv = ServidorFalso()
+        self.https_original = fw.https
+        fw.https = self.srv.https
+        fw.iniciar_hardware()
+        fw.tls_confiavel = False; fw.tls_sem_verificacao = False
+        self.flag_original = fw.SIMULADOR_TLS_SEM_VERIFICACAO
+        self.rede = "Wokwi-GUEST"
+        fw.wifi.config = lambda chave: self.rede if chave == "essid" else b"\x00" * 6
+
+    def tearDown(self):
+        fw.https = self.https_original
+        fw.SIMULADOR_TLS_SEM_VERIFICACAO = self.flag_original
+        fw.tls_sem_verificacao = False
+        del fw.wifi.config
+
+    def autoteste(self):
+        saida = io.StringIO()
+        with redirect_stdout(saida):
+            ok = fw.autoteste_tls()
+        return ok, saida.getvalue()
+
+    def test_desligado_por_padrao(self):
+        self.assertFalse(self.flag_original)
+        self.assertFalse(fw.modo_simulador_aceito())
+
+    def test_config_so_aceita_true_literal(self):
+        cfg = sys.modules["config_ceos"]
+        for valor, esperado in (("True", False), (1, False), (True, True)):
+            cfg.SIMULADOR_TLS_SEM_VERIFICACAO = valor
+            try:
+                with redirect_stdout(io.StringIO()):
+                    importlib.reload(fw)
+                self.assertEqual(fw.SIMULADOR_TLS_SEM_VERIFICACAO, esperado, repr(valor))
+            finally:
+                del cfg.SIMULADOR_TLS_SEM_VERIFICACAO
+        with redirect_stdout(io.StringIO()):
+            importlib.reload(fw)
+        self.assertFalse(fw.SIMULADOR_TLS_SEM_VERIFICACAO)
+        fw.https = self.srv.https
+        fw.iniciar_hardware()
+        fw.wifi.config = lambda chave: self.rede if chave == "essid" else b"\x00" * 6
+
+    def test_wifi_padrao_wokwi_e_configuravel_para_placa_fisica(self):
+        self.assertEqual((fw.WIFI_SSID, fw.WIFI_SENHA), ("Wokwi-GUEST", ""))
+        cfg = sys.modules["config_ceos"]
+        cfg.WIFI_SSID, cfg.WIFI_SENHA = "RedeDeTeste", "senha-ficticia"
+        try:
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(fw)
+            self.assertEqual((fw.WIFI_SSID, fw.WIFI_SENHA), ("RedeDeTeste", "senha-ficticia"))
+            fw.iniciar_hardware()
+            conectado = []
+            fw.wifi.ok = False
+            fw.wifi.connect = lambda ssid, senha: (conectado.append((ssid, senha)), setattr(fw.wifi, "ok", True))
+            with redirect_stdout(io.StringIO()) as saida:
+                fw.conectar_wifi()
+            self.assertEqual(conectado, [("RedeDeTeste", "senha-ficticia")])
+            self.assertNotIn("senha-ficticia", saida.getvalue())
+        finally:
+            del cfg.WIFI_SSID, cfg.WIFI_SENHA
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(fw)
+            fw.https = self.srv.https
+            fw.iniciar_hardware()
+            fw.wifi.config = lambda chave: self.rede if chave == "essid" else b"\x00" * 6
+
+    def test_modo_simulador_avisa_e_libera_credenciais(self):
+        fw.SIMULADOR_TLS_SEM_VERIFICACAO = True
+        ok, saida = self.autoteste()
+        self.assertTrue(ok)
+        self.assertTrue(fw.tls_confiavel)
+        self.assertTrue(fw.tls_sem_verificacao)
+        self.assertIn("TLS NAO VERIFICADO (somente simulador Wokwi)", saida)
+        self.assertNotIn("TLS verificado (certificado e hostname).", saida)
+        self.assertEqual([c[1] for c in self.srv.chamadas], [fw.API_CEOS + "/health"])
+
+    def test_modo_simulador_ignorado_fora_da_rede_wokwi(self):
+        fw.SIMULADOR_TLS_SEM_VERIFICACAO = True
+        self.rede = "RedeDeCasa"
+        chamados = []
+        original = fw._conectar
+        def conectar_falso(host, cadata):
+            chamados.append(fw.tls_sem_verificacao)
+            raise OSError("handshake recusado")
+        fw._conectar = conectar_falso
+        try:
+            ok, saida = self.autoteste()
+        finally:
+            fw._conectar = original
+        self.assertIn("ignorado", saida)
+        self.assertFalse(fw.tls_sem_verificacao)
+        self.assertEqual(chamados, [False])  # seguiu o autoteste com verificacao (raiz errada recusada)
+        self.assertTrue(ok)                  # e o /health do servidor falso pelo caminho verificado
+        self.assertIn("TLS verificado (certificado e hostname).", saida)
+        self.assertNotIn("TLS NAO VERIFICADO", saida)
+
+    def test_health_tenta_de_novo_apos_falha_transitoria(self):
+        fw.SIMULADOR_TLS_SEM_VERIFICACAO = True
+        respostas = [OSError(16), (200, {})]
+        def https_instavel(*_a, **_k):
+            r = respostas.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        fw.https = https_instavel
+        ok, saida = self.autoteste()
+        self.assertTrue(ok)
+        self.assertIn("tentativa 1 de 3", saida)
+        self.assertEqual(respostas, [])
+
+    def test_falha_persistente_desiste_apos_tres_tentativas(self):
+        fw.SIMULADOR_TLS_SEM_VERIFICACAO = True
+        chamadas = []
+        def https_quebrado(*_a, **_k):
+            chamadas.append(1)
+            raise OSError(16)
+        fw.https = https_quebrado
+        ok, _ = self.autoteste()
+        self.assertFalse(ok)
+        self.assertEqual(len(chamadas), 3)
+        self.assertFalse(fw.tls_confiavel)
+        self.assertFalse(fw.tls_sem_verificacao)
+
+    def test_falha_no_modo_simulador_nao_libera_credenciais(self):
+        fw.SIMULADOR_TLS_SEM_VERIFICACAO = True
+        fw.https = lambda *a, **k: (503, {})
+        ok, _ = self.autoteste()
+        self.assertFalse(ok)
+        self.assertFalse(fw.tls_confiavel)
+        self.assertFalse(fw.tls_sem_verificacao)
+
+    def test_conectar_usa_verificacao_quando_modo_desligado(self):
+        usados = []
+        orig_v, orig_s = fw._abrir_tls, fw._abrir_tls_sem_verificacao
+        fw._abrir_tls = lambda s, h, c: usados.append("verificado") or s
+        fw._abrir_tls_sem_verificacao = lambda s, h: usados.append("sem_verificacao") or s
+        orig_sock = fw.socket
+        class SockFalso:
+            def settimeout(self, *_): pass
+            def connect(self, *_): pass
+            def close(self): pass
+        fw.socket = types.SimpleNamespace(getaddrinfo=lambda *a: [(0, 0, 0, "", ("1.2.3.4", 443))],
+                                          socket=lambda *a: SockFalso(), SOCK_STREAM=1)
+        try:
+            fw.tls_sem_verificacao = False
+            fw._conectar("h", b"")
+            fw.tls_sem_verificacao = True
+            fw._conectar("h", b"")
+        finally:
+            fw._abrir_tls, fw._abrir_tls_sem_verificacao, fw.socket = orig_v, orig_s, orig_sock
+        self.assertEqual(usados, ["verificado", "sem_verificacao"])
 
 
 @unittest.skipUnless(os.environ.get("CEOS_TLS_REAL") == "1", "defina CEOS_TLS_REAL=1 para testar TLS real")

@@ -11,6 +11,9 @@
 #   3) Retry limitado (6 tentativas) com o mesmo eventId; depois pausa ate o botao ser pressionado.
 #   4) v2.2: associacao por CODIGO TEMPORARIO. O ESP32 exibe um codigo (ex.: K7P4-QX9M) no Serial;
 #      o usuario digita o codigo em CEOS > Meu IoT > Adicionar dispositivo. Ninguem copia tokens.
+#   5) Modo simulador (opcional, desligado por padrao): SIMULADOR_TLS_SEM_VERIFICACAO = True em config_ceos.py
+#      + rede Wokwi-GUEST abre HTTPS sem verificar certificado e avisa no Serial. Motivo: o ESP32 emulado do
+#      Wokwi nao conclui a verificacao da cadeia Azure (ver README). Em hardware real fica sempre desligado.
 #
 # Credenciais: o deviceToken e entregue pela API apos a confirmacao do codigo e fica SOMENTE na RAM.
 # Modo legado (desenvolvimento): com DEVICE_ID real em config_ceos.py, o token de pareamento e digitado no Serial.
@@ -36,17 +39,24 @@ except ImportError:
 from machine import Pin, SoftI2C
 from bmp180 import BMP180
 try:
-    from config_ceos import DEVICE_ID as DEVICE_ID_LEGADO   # opcional (modo legado)
+    import config_ceos as _config   # opcional: modo legado e/ou modo de simulador
 except ImportError:
-    DEVICE_ID_LEGADO = None
+    _config = None
+DEVICE_ID_LEGADO = getattr(_config, "DEVICE_ID", None)
 if not isinstance(DEVICE_ID_LEGADO, str) or not DEVICE_ID_LEGADO or DEVICE_ID_LEGADO.startswith("<"):
     DEVICE_ID_LEGADO = None
+# Somente para o simulador Wokwi (o ESP32 emulado nao conclui a verificacao da cadeia Azure, ver README).
+# Exige o valor literal True em config_ceos.py E a rede "Wokwi-GUEST"; em qualquer outra rede e ignorado.
+SIMULADOR_TLS_SEM_VERIFICACAO = getattr(_config, "SIMULADOR_TLS_SEM_VERIFICACAO", False) is True
+REDE_SIMULADOR = "Wokwi-GUEST"
 
 # ==========================================
 # CONFIGURACOES
 # ==========================================
 
-WIFI_SSID = "Wokwi-GUEST"
+# Wokwi: rede aberta "Wokwi-GUEST". ESP32 fisica: WIFI_SSID/WIFI_SENHA em config_ceos.py (somente na placa).
+WIFI_SSID = getattr(_config, "WIFI_SSID", None) or "Wokwi-GUEST"
+WIFI_SENHA = getattr(_config, "WIFI_SENHA", None) or ""
 API_CEOS = "https://loginapi-ceos.azurewebsites.net"
 API_IOT = "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements"
 
@@ -55,6 +65,7 @@ INTERVALO_RETRY_MS = 3500
 MAX_TENTATIVAS = 6
 LIMITE_RESPOSTA = 16384
 MAX_CODIGOS = 3          # codigos gerados por boot antes de desistir
+MAX_FALHAS_REDE_CODIGO = 5   # falhas de rede (sem resposta HTTP) ao pedir o codigo
 
 SENSORES = [
     {"sensorId": "dht22-temperatura", "nome": "Temperatura DHT22", "tipo": "temperatura", "unidade": "C"},
@@ -79,7 +90,8 @@ RAIZ_CA = ubinascii.a2b_base64(RAIZ_CA_B64)
 
 token = None          # deviceToken: nunca impresso, nunca gravado
 device_id = None      # recebido na associacao (nao e segredo)
-tls_confiavel = False
+tls_confiavel = False  # libera o uso de credenciais (TLS verificado, ou modo simulador aceito)
+tls_sem_verificacao = False  # True somente no modo simulador aceito em autoteste_tls()
 pendente = None       # evento aguardando 202 (mesmo eventId em todos os retries)
 tentativas = 0
 pausado = False
@@ -110,7 +122,7 @@ def conectar_wifi():
     if wifi.isconnected():
         return True
     print("Conectando ao Wi-Fi...")
-    wifi.connect(WIFI_SSID, "")
+    wifi.connect(WIFI_SSID, WIFI_SENHA)
     inicio = time.ticks_ms()
     while not wifi.isconnected():
         if time.ticks_diff(time.ticks_ms(), inicio) > 30000:
@@ -149,12 +161,25 @@ def _abrir_tls(sock, host, cadata):
     raise OSError("TLS com verificacao indisponivel neste firmware")
 
 
+def _abrir_tls_sem_verificacao(sock, host):
+    # Usado SOMENTE quando autoteste_tls() aceitou o modo simulador (tls_sem_verificacao = True).
+    if hasattr(ssl, "SSLContext") and hasattr(ssl, "PROTOCOL_TLS_CLIENT"):
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        if hasattr(ctx, "check_hostname"):
+            ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        return ctx.wrap_socket(sock, server_hostname=host)
+    return ssl.wrap_socket(sock, server_hostname=host)
+
+
 def _conectar(host, cadata):
     ai = socket.getaddrinfo(host, 443, 0, socket.SOCK_STREAM)[0]
     s = socket.socket(ai[0], ai[1], ai[2])
     try:
         s.settimeout(15)
         s.connect(ai[-1])
+        if tls_sem_verificacao:
+            return _abrir_tls_sem_verificacao(s, host)
         return _abrir_tls(s, host, cadata)
     except Exception:
         try:
@@ -164,10 +189,62 @@ def _conectar(host, cadata):
         raise
 
 
+def rede_atual():
+    try:
+        nome = wifi.config("essid")
+        return nome if isinstance(nome, str) else ""
+    except Exception:
+        return ""
+
+
+def modo_simulador_aceito():
+    return SIMULADOR_TLS_SEM_VERIFICACAO and rede_atual() == REDE_SIMULADOR
+
+
+TENTATIVAS_HEALTH = 3
+
+
+def _health(rotulo_falha):
+    # GET /health com ate 3 tentativas: a primeira conexao apos o boot pode falhar (ex.: EBUSY no Wokwi).
+    for tentativa in range(1, TENTATIVAS_HEALTH + 1):
+        try:
+            status, _ = https("GET", API_CEOS + "/health")
+            return status
+        except Exception as erro:
+            print(rotulo_falha, repr(erro), "| tentativa", tentativa, "de", TENTATIVAS_HEALTH)
+            if tentativa < TENTATIVAS_HEALTH:
+                time.sleep_ms(2000)
+    return None
+
+
+def autoteste_tls_simulador():
+    global tls_confiavel, tls_sem_verificacao
+    tls_sem_verificacao = True
+    print("")
+    print("!!! ATENCAO: TLS NAO VERIFICADO (somente simulador Wokwi) !!!")
+    print("Certificado e hostname NAO sao conferidos. Nunca use em hardware real.")
+    status = _health("Falha HTTPS no modo simulador:")
+    if status is None:
+        tls_sem_verificacao = False
+        return False
+    if status == 200:
+        tls_confiavel = True
+        print("Conexao HTTPS aberta SEM verificacao (modo simulador).")
+        return True
+    print("Servidor respondeu HTTP", status)
+    tls_sem_verificacao = False
+    return False
+
+
 def autoteste_tls():
     # Precisa FALHAR com a raiz errada; se conectar, a verificacao nao esta ativa -> bloquear credenciais.
-    global tls_confiavel
+    global tls_confiavel, tls_sem_verificacao
     tls_confiavel = False
+    tls_sem_verificacao = False
+    if SIMULADOR_TLS_SEM_VERIFICACAO:
+        if modo_simulador_aceito():
+            return autoteste_tls_simulador()
+        print("SIMULADOR_TLS_SEM_VERIFICACAO ignorado: rede diferente de", REDE_SIMULADOR)
     host = API_CEOS[8:]
     try:
         s = _conectar(host, ubinascii.a2b_base64(CA_ERRADA_B64))
@@ -179,10 +256,8 @@ def autoteste_tls():
         return False
     except Exception:
         pass
-    try:
-        status, _ = https("GET", API_CEOS + "/health")
-    except Exception as erro:
-        print("Falha TLS com a raiz correta:", repr(erro))
+    status = _health("Falha TLS com a raiz correta:")
+    if status is None:
         return False
     if status == 200:
         tls_confiavel = True
@@ -356,10 +431,18 @@ def parear():
         return False
     if DEVICE_ID_LEGADO:
         return parear_com_token()
-    for _ in range(MAX_CODIGOS):
+    codigos = 0
+    falhas_rede = 0
+    while codigos < MAX_CODIGOS and falhas_rede < MAX_FALHAS_REDE_CODIGO:
         resultado = parear_por_codigo()
+        if resultado == "REDE":
+            falhas_rede += 1
+            print("Falha de rede ao pedir o codigo. Nova tentativa", falhas_rede, "de", MAX_FALHAS_REDE_CODIGO)
+            time.sleep_ms(3000)
+            continue
         if resultado != "EXPIRADO":
             return resultado == "PAREADO"
+        codigos += 1
         print("Codigo expirado. Gerando um novo codigo...")
     print("Nenhum codigo foi confirmado. Reinicie a simulacao para tentar de novo.")
     return False
@@ -368,6 +451,8 @@ def parear():
 def parear_por_codigo():
     global token, device_id
     status, dados = chamar("POST", API_CEOS + "/iot/device/claim", descricao_dispositivo())
+    if status is None:
+        return "REDE"
     if status != 201 or not isinstance(dados, dict):
         print("Nao foi possivel solicitar o codigo. HTTP:", status)
         return "FALHA"
