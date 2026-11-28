@@ -1,69 +1,175 @@
-# Mensageria CEOS
+# ceos-mensageria — Ingestão IoT do CEOS
 
-Implementação das US24 (SCRUM-63), US29 (SCRUM-68) e US36 (SCRUM-75) nos serviços existentes.
+Mensageria e IoT do **CEOS — Calculadora Universal** (projeto integrador da Fatec Cotia). Uma estação
+meteorológica ESP32 (simulada no Wokwi) mede temperatura, umidade e pressão. As medições passam por **Azure
+Functions** e **Azure Queue Storage** e são gravadas no **MongoDB Atlas** pela
+[LoginAPICeos](https://github.com/RHU4N/LoginAPICeos). Depois aparecem no painel "Meu IoT" da Web e do app
+Android.
 
-A US42 (SCRUM-81) acrescenta dispositivos por conta, pareamento seguro, contrato v2, leituras assíncronas e notificações Web/Mobile. Consulte o [guia da plataforma](docs/us42-platform.md) e o [relatório com PRs, testes, publicações e pendências](docs/us42-delivery-report.md).
+Este repositório contém:
 
-`ESP32/Wokwi → HTTP Function → Queue Storage → Queue Trigger → LoginAPICeos → MongoDB Atlas → REST`
+- o firmware;
+- as Functions (publicação e consumo da fila);
+- o Terraform da infraestrutura IoT;
+- os testes, incluindo uma pilha local completa com Azurite e um ESP32 simulado.
 
-As evidências anteriores registram ingestão, consumo, persistência, consulta,
-duplicatas, poison e replay. O estado das filas naquela coleta não representa
-uma consulta atual. A revisão Wokwi/pt-BR não altera Consumer, filas ou infraestrutura.
+## Arquitetura
 
-O circuito e os limites da demonstração pública estão no
-[guia Wokwi 477515597045938177](docs/wokwi-477515597045938177.md).
+```mermaid
+flowchart LR
+    ESP["ESP32 + DHT22 + BMP180<br/>(Wokwi / MicroPython)"]
+    subgraph Azure Functions
+      HTTP["HTTP Trigger<br/>POST /api/iot/measurements"]
+      TIMER["Timer Trigger<br/>despacho de comandos (15 s)"]
+      CONS["Queue Trigger<br/>processar_medicao_ceos"]
+    end
+    Q[("Queue Storage<br/>ceos-iot-medicoes")]
+    P[("ceos-iot-medicoes-poison")]
+    API["LoginAPICeos<br/>/iot/internal/*"]
+    DB[("MongoDB Atlas")]
+    UI["Web e Android<br/>Meu IoT"]
 
-## Recursos existentes
-
-- Resource Group: `rg-ceos-iot-v0kc1f`.
-- Function App: `func-ceos-iot-v0kc1f`, Node.js 22/v4/Flex FC1, East US 2.
-- Storage: `stceosiotv0kc1f`; fila principal: `ceos-iot-medicoes`.
-- Poison: `ceos-iot-medicoes-poison`, criada automaticamente pelo host.
-- Ingestão: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura`.
-- Ingestão v2: `POST https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements`, com credencial própria do dispositivo.
-- Backend atual: `https://loginapi-ceos.azurewebsites.net`; consultas autenticadas em `/iot/measurements`.
-- Web: `https://ceos-puce.vercel.app`; Mobile preserva Expo Router e a sessão existente.
-
-A infraestrutura já existe. Não executar Terraform apply/destroy/import, criar recursos
-duplicados, reconstruir state ou publicar arquivos sensíveis.
-
-## Implementação e testes
-
-O Publisher legado preserva o corpo Wokwi e exige Function Key. O evento contém quatro medições
-de dois sensores físicos, UUID e horário de recebimento. O Consumer só conclui após
-quatro recibos de gravação. O Backend resolve o proprietário por configuração e usa
-índice único/upsert. O host aplica retry e poison; replay exige evento, hash e revisão.
-
-```powershell
-cd functions
-npm ci
-npm run lint
-npm test
-# Backend em ../LoginAPICeos com npm ci:
-npm run test:integration
+    ESP -- "medições (HTTPS + credencial do dispositivo)" --> HTTP
+    HTTP -- "evento JSON" --> Q
+    Q --> CONS
+    CONS -- "chave de serviço" --> API
+    API --> DB
+    CONS -. "5 falhas" .-> P
+    TIMER -- "pedidos de leitura" --> API
+    ESP -- "associação por código / comandos" --> API
+    UI -- "REST autenticado" --> API
 ```
 
-São 40 testes da mensageria, 61 Jest e 7 integrações MongoDB no Backend. O fluxo local
-usa Functions host, Azurite, Express e MongoDB reais descartáveis. A CI usa Node.js 22.
-A validação publicada foi executada separadamente no Azure e Atlas.
+Não há MQTT nem Azure IoT Hub: a comunicação é HTTPS e a mensageria usa Azure Queue Storage. O RabbitMQ chegou a
+ser estudado e foi substituído pelo Queue Storage; a decisão está em [docs/architecture.md](docs/architecture.md).
 
-Usar functions/local.settings.example.json como modelo local, mantendo o Consumer
-desabilitado até Backend, segredo, índice e proprietário estarem prontos.
-Publicar com scripts/package-functions.ps1 e scripts/deploy-code.ps1: pacote POSIX
-com dependências de produção, sem build remoto. Rollback: scripts/rollback-code.ps1.
+## Componentes
 
-A conta técnica foi criada com autorização explícita do usuário. Suas credenciais
-ficam nas configurações protegidas e em .secrets, ignorado pelo Git.
+### Sensores e firmware
 
-## Documentação e evidências
+- Circuito: ESP32 DevKit C v4, **DHT22** (temperatura e umidade), **BMP180** (temperatura e pressão em hPa) e
+  um botão de envio.
+- [`firmware/wokwi-micropython`](firmware/wokwi-micropython): firmware **v2.2** em MicroPython.
+  - Sem credencial, o ESP32 pede um código à LoginAPICeos e o mostra no Serial (`XXXX-XXXX`, válido por 10 min).
+  - O usuário digita o código em **Meu IoT → Adicionar dispositivo**, e o dispositivo recebe sua credencial
+    sozinho.
+  - A credencial fica só na RAM, e o firmware verifica o certificado TLS.
+  - Responde ao pedido de leitura feito no painel (`READ_ONCE`) e ao botão físico.
+- [`firmware/esp32-ceos`](firmware/esp32-ceos): adaptação Arduino (C++) do mesmo circuito.
+- [`firmware/wokwi-public-demo`](firmware/wokwi-public-demo): demonstração MicroPython **sem envio** de dados.
 
-- [Arquitetura](docs/architecture.md), [contrato](docs/event-contract.md) e [Backend](docs/backend-integration.md).
-- [Retry, poison e idempotência](docs/reliability.md).
-- [Publicação e rollback](docs/deployment.md) e [diagnóstico](docs/troubleshooting.md).
-- [Matriz Jira: 36 subtarefas](docs/jira-acceptance-matrix.md).
-- [Auditoria de branches](docs/repository-audit.txt) e [PRs](docs/github-pr-audit.json).
-- [Integração local](docs/local-e2e-evidence.json) e [fluxo publicado](docs/live-e2e-evidence.json).
-- [Atlas](docs/atlas-evidence.json), [consulta REST](docs/rest-evidence.json) e [relatório final](docs/delivery-report.md).
+### Azure Functions (`functions/`, Node.js 22, modelo v4)
 
-A branch us20-funcoes-personalizadas e as demais branches fora do escopo foram preservadas.
-Nenhum force push foi utilizado. Credenciais MongoDB antigas no histórico precisam ser rotacionadas.
+| Function | Gatilho | Papel |
+|---|---|---|
+| `iot_device_measurements` | HTTP `POST /api/iot/measurements` | Valida a credencial do dispositivo e o contrato v2, e publica o evento na fila |
+| `registrar_leitura_ceos` | HTTP `POST /api/registrar-leitura` (Function Key) | Ingestão legada (contrato v1), mantida por compatibilidade |
+| `processar_medicao_ceos` | Queue Trigger `ceos-iot-medicoes` | Normaliza as quatro medições e grava via `POST /iot/internal/measurements` da LoginAPICeos |
+| `iot_command_dispatch` | Timer (a cada 15 s) | Prepara e despacha pedidos de leitura pendentes |
+
+### Confiabilidade
+
+- **Idempotência**: cada evento tem um `eventId` (UUID). A LoginAPICeos grava por índice único e upsert, então
+  entregas duplicadas não duplicam medições. O consumidor só conclui depois de confirmar as quatro gravações.
+- **Retentativas**: o host reprocessa a mensagem (`maxDequeueCount: 5`, `visibilityTimeout: 30s`, em
+  [functions/host.json](functions/host.json)). Uma indisponibilidade temporária da API (por exemplo, `503`) é
+  recuperada sem perda.
+- **Fila poison**: depois de 5 falhas, a mensagem vai para `ceos-iot-medicoes-poison`. A inspeção é feita com
+  `npm run poison:inspect`. O reprocessamento exige revisão e preserva o `eventId`. Detalhes em
+  [docs/reliability.md](docs/reliability.md).
+
+### Infraestrutura (`terraform/`)
+
+Terraform (≥ 1.5, provedor `azurerm` 4.x) que descreve:
+
+- Resource Group;
+- Storage Account com a fila `ceos-iot-medicoes` e o contêiner de deploy;
+- plano e Function App **Flex Consumption**;
+- Log Analytics e Application Insights.
+
+Os recursos já existem em produção (`rg-ceos-iot-v0kc1f`, `func-ceos-iot-v0kc1f`). **Não execute `apply`,
+`destroy` ou `import`** sem planejamento: o state não está neste repositório. Modelo de variáveis:
+[`terraform/terraform.tfvars.example`](terraform/terraform.tfvars.example).
+
+## Execução e testes locais
+
+Pré-requisitos:
+
+- Node.js 22 ou superior;
+- Python 3 (testes do firmware);
+- o repositório [LoginAPICeos](https://github.com/RHU4N/LoginAPICeos) clonado **ao lado** deste, com `npm ci`
+  (usado pelos testes de integração).
+
+```bash
+git clone https://github.com/RHU4N/ceos-mensageria.git
+cd ceos-mensageria/functions
+npm ci
+npm run lint
+npm test                      # testes unitários (node:test)
+npm run test:integration      # Azure Functions (Core Tools) + Azurite + LoginAPICeos com MongoDB em memória
+npm run test:firmware-e2e     # ESP32 simulado executando o main.py real contra a pilha local
+cd ..
+python -m unittest discover -s firmware/wokwi-micropython/tests
+```
+
+Resultados em 28/11/2026:
+
+- testes unitários: 40 aprovados;
+- integração local aprovada: idempotência, retentativa após `503`, fila poison após 5 tentativas,
+  reprocessamento, contrato legado, fluxo v2 e isolamento multiusuário;
+- E2E do firmware aprovado;
+- firmware: 23 testes (5 de TLS real são pulados por padrão).
+
+O workflow `CI - Mensageria CEOS` executa os jobs `firmware-contract`, `unit` e `integration` em cada push e
+pull request.
+
+Para executar as Functions localmente com `func start`, use
+[`functions/local.settings.example.json`](functions/local.settings.example.json) como modelo. Ele contém apenas
+valores fictícios e aponta para o Azurite. O arquivo real `local.settings.json` está no `.gitignore`.
+
+## Deploy
+
+As Functions são empacotadas com dependências de produção e publicadas pelos scripts em
+[`scripts/`](scripts):
+
+- `package-functions.ps1` e `deploy-code.ps1` para publicar;
+- `rollback-code.ps1` para reverter.
+
+Os segredos (chave de serviço e conexão do Storage) ficam nas configurações da Function App, nunca no
+repositório. Veja [docs/deployment.md](docs/deployment.md) e [docs/troubleshooting.md](docs/troubleshooting.md).
+
+## Limitações conhecidas — Wokwi
+
+- **A demonstração ao vivo no Wokwi não está funcionando** (verificado em 28/11/2026):
+  - o MicroPython padrão atual do Wokwi (v1.28) falhou ao conectar à rede `Wokwi-GUEST` nos testes, e, segundo
+    testes da equipe, não abre conexões HTTPS;
+  - fixado na v1.22, o emulador recusa a cadeia de certificados da Azure, embora ela seja válida.
+- Uma proposta de desligar a verificação de certificado TLS apenas no simulador **não foi adotada**, por expor a
+  credencial do dispositivo.
+- O fluxo completo (firmware v2.2 → Functions → fila → LoginAPICeos → MongoDB → painel) está comprovado pelo
+  `test:firmware-e2e` e por um teste em navegador com a pilha local.
+- O projeto público [480648856075158529](https://wokwi.com/projects/480648856075158529) ainda contém o firmware
+  anterior. O circuito original está em [477515597045938177](https://wokwi.com/projects/477515597045938177).
+- Não houve teste com hardware físico.
+
+## Documentação
+
+- [Arquitetura](docs/architecture.md), [contrato de eventos](docs/event-contract.md) e
+  [integração com o backend](docs/backend-integration.md).
+- [Retentativas, poison e idempotência](docs/reliability.md).
+- [Plataforma IoT multiusuário (US42)](docs/us42-platform.md) e [guia do circuito Wokwi](docs/wokwi-477515597045938177.md).
+- [Backup do MongoDB](ops/mongo-backup/README.md).
+- Evidências e relatórios das sprints em [`docs/`](docs), mantidos para rastreabilidade acadêmica.
+
+## Equipe
+
+Projeto Integrador VI — Fatec Cotia:
+
+- Leonardo Torres
+- Maurício Maia
+- Rhuan Silva
+- Vitor Bastos
+
+## Licença
+
+Este repositório não declara licença. Todos os direitos estão reservados aos autores.
