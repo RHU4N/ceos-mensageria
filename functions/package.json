@@ -9,6 +9,7 @@
     "start": "func start",
     "lint": "node scripts/check-js.cjs",
     "test:integration": "node test/integration/azure-runtime.cjs",
+    "test:firmware-e2e": "node test/integration/firmware-e2e.cjs",
     "poison:inspect": "node scripts/poison.cjs inspect"
   },
   "engines": {

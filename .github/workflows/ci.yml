@@ -60,7 +60,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: RHU4N/LoginAPICeos
-          ref: caed82abebfa8a2b7bede7d6b16eb46926fd73e9
+          # master com a associação por código (LoginAPICeos #24)
+          ref: 8048477ce36deaf6680fcb4674dd511e7d597f7a
           path: backend
       - uses: actions/setup-node@v4
         with:
@@ -72,6 +73,9 @@ jobs:
       - run: npm test
         working-directory: functions
       - run: npm run test:integration
+        working-directory: functions
+      - name: Simulador do firmware (main.py v2.2 de ponta a ponta)
+        run: npm run test:firmware-e2e
         working-directory: functions
       - uses: actions/upload-artifact@v4
         if: success()
