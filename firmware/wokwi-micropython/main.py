@@ -1,4 +1,4 @@
-# CEOS - Estacao meteorologica Wokwi (ESP32 + DHT22 + BMP180) - firmware v2.1 (MicroPython)
+# CEOS - Estacao meteorologica Wokwi (ESP32 + DHT22 + BMP180) - firmware v2.2 (MicroPython)
 #
 # Base: main.py do projeto Wokwi 480648856075158529 (fluxo v2 com pareamento em execucao).
 # Mudancas desta versao:
@@ -9,12 +9,15 @@
 #   2) READ_ONCE: consulta comandos a cada 10 s, confirma (ACK) e envia as 4 medicoes com requestId/leaseToken.
 #      Reentrega do mesmo requestId reutiliza os mesmos valores e o mesmo eventId (sem duplicar medicoes).
 #   3) Retry limitado (6 tentativas) com o mesmo eventId; depois pausa ate o botao ser pressionado.
+#   4) v2.2: associacao por CODIGO TEMPORARIO. O ESP32 exibe um codigo (ex.: K7P4-QX9M) no Serial;
+#      o usuario digita o codigo em CEOS > Meu IoT > Adicionar dispositivo. Ninguem copia tokens.
 #
-# Credenciais: o token de pareamento (uso unico, 15 min) e digitado no Serial; o deviceToken fica SOMENTE na RAM.
+# Credenciais: o deviceToken e entregue pela API apos a confirmacao do codigo e fica SOMENTE na RAM.
+# Modo legado (desenvolvimento): com DEVICE_ID real em config_ceos.py, o token de pareamento e digitado no Serial.
 # Nunca grave token, deviceToken ou Function Key em main.py, config_ceos.py ou diagram.json (projeto publico).
 # Circuito preservado: DHT22 GPIO15, BMP180 SDA21/SCL22, botao verde GPIO5.
 
-print("CEOS: main.py v2.1 iniciado")
+print("CEOS: main.py v2.2 iniciado")
 
 import network
 import time
@@ -32,7 +35,12 @@ except ImportError:
 
 from machine import Pin, SoftI2C
 from bmp180 import BMP180
-from config_ceos import DEVICE_ID
+try:
+    from config_ceos import DEVICE_ID as DEVICE_ID_LEGADO   # opcional (modo legado)
+except ImportError:
+    DEVICE_ID_LEGADO = None
+if not isinstance(DEVICE_ID_LEGADO, str) or not DEVICE_ID_LEGADO or DEVICE_ID_LEGADO.startswith("<"):
+    DEVICE_ID_LEGADO = None
 
 # ==========================================
 # CONFIGURACOES
@@ -46,6 +54,14 @@ INTERVALO_COMANDOS_MS = 10000
 INTERVALO_RETRY_MS = 3500
 MAX_TENTATIVAS = 6
 LIMITE_RESPOSTA = 16384
+MAX_CODIGOS = 3          # codigos gerados por boot antes de desistir
+
+SENSORES = [
+    {"sensorId": "dht22-temperatura", "nome": "Temperatura DHT22", "tipo": "temperatura", "unidade": "C"},
+    {"sensorId": "dht22-umidade", "nome": "Umidade DHT22", "tipo": "umidade", "unidade": "%"},
+    {"sensorId": "bmp180-temperatura", "nome": "Temperatura BMP180", "tipo": "temperatura", "unidade": "C"},
+    {"sensorId": "bmp180-pressao", "nome": "Pressao BMP180", "tipo": "pressao", "unidade": "hPa"},
+]
 
 # Ancora publica (nao e segredo): DigiCert Global Root G2, SHA-256
 # CB3CCBB76031E5E0138F8DD39A23F9DE47FFC35E43C1144CEA27D46A5AB1CB5F, valida ate 2038-01-15.
@@ -62,6 +78,7 @@ RAIZ_CA = ubinascii.a2b_base64(RAIZ_CA_B64)
 # ==========================================
 
 token = None          # deviceToken: nunca impresso, nunca gravado
+device_id = None      # recebido na associacao (nao e segredo)
 tls_confiavel = False
 pendente = None       # evento aguardando 202 (mesmo eventId em todos os retries)
 tentativas = 0
@@ -249,7 +266,7 @@ def https(metodo, url, corpo=None, autenticado=False):
     i = resto.find("/")
     host = resto if i < 0 else resto[:i]
     caminho = "/" if i < 0 else resto[i:]
-    cab = [metodo + " " + caminho + " HTTP/1.1", "Host: " + host, "User-Agent: ceos-esp32/2.1",
+    cab = [metodo + " " + caminho + " HTTP/1.1", "Host: " + host, "User-Agent: ceos-esp32/2.2",
            "Accept: application/json", "Connection: close"]
     dados = b""
     if corpo is not None:
@@ -260,7 +277,7 @@ def https(metodo, url, corpo=None, autenticado=False):
         if not tls_confiavel or token is None:
             raise OSError("credencial bloqueada: TLS nao verificado ou dispositivo nao pareado")
         cab.append("Authorization: Bearer " + token)
-        cab.append("x-ceos-device-id: " + DEVICE_ID)
+        cab.append("x-ceos-device-id: " + device_id)
     pedido = ("\r\n".join(cab) + "\r\n\r\n").encode() + dados
     gc.collect()
     s = _conectar(host, RAIZ_CA)
@@ -313,11 +330,93 @@ def uuid_valido(valor):
 # PAREAMENTO
 # ==========================================
 
+def identificador_hardware():
+    try:
+        return ubinascii.hexlify(wifi.config("mac"), ":").decode()
+    except Exception:
+        return ""
+
+
+def descricao_dispositivo():
+    return {
+        "nome": "Estacao meteorologica Wokwi",
+        "modelo": "ESP32 DevKit + DHT22 + BMP180 (Wokwi)",
+        "fabricante": "Espressif",
+        "tipoDispositivo": "estacao-meteorologica",
+        "hardwareId": identificador_hardware(),
+        "sensores": SENSORES,
+        "capacidades": {"supportsPush": True, "supportsOnDemand": True,
+                        "supportsCommandPolling": True, "supportsMultipleSensors": True},
+    }
+
+
 def parear():
-    global token
     if not tls_confiavel:
         print("Pareamento bloqueado: TLS nao verificado.")
         return False
+    if DEVICE_ID_LEGADO:
+        return parear_com_token()
+    for _ in range(MAX_CODIGOS):
+        resultado = parear_por_codigo()
+        if resultado != "EXPIRADO":
+            return resultado == "PAREADO"
+        print("Codigo expirado. Gerando um novo codigo...")
+    print("Nenhum codigo foi confirmado. Reinicie a simulacao para tentar de novo.")
+    return False
+
+
+def parear_por_codigo():
+    global token, device_id
+    status, dados = chamar("POST", API_CEOS + "/iot/device/claim", descricao_dispositivo())
+    if status != 201 or not isinstance(dados, dict):
+        print("Nao foi possivel solicitar o codigo. HTTP:", status)
+        return "FALHA"
+    d = dados.get("data") or {}
+    claim_id, segredo, codigo = d.get("claimId"), d.get("pollSecret"), d.get("pairingCode")
+    if not isinstance(claim_id, str) or not isinstance(segredo, str) or not isinstance(codigo, str):
+        print("Resposta de associacao invalida.")
+        return "FALHA"
+    intervalo = d.get("pollIntervalSeconds") if isinstance(d.get("pollIntervalSeconds"), int) else 5
+    print("")
+    print("================================")
+    print("ASSOCIAR ESTE DISPOSITIVO")
+    print("================================")
+    print("No CEOS: Meu IoT > Adicionar dispositivo")
+    print("Digite o codigo:")
+    print("")
+    print("        " + codigo)
+    print("")
+    print("O codigo vale 10 minutos e so pode ser usado uma vez.")
+    print("Aguardando confirmacao...")
+    inicio = time.ticks_ms()
+    while time.ticks_diff(time.ticks_ms(), inicio) < 11 * 60000:
+        time.sleep_ms(max(3, intervalo) * 1000)
+        status, dados = chamar("POST", API_CEOS + "/iot/device/claim/poll",
+                               {"claimId": claim_id, "pollSecret": segredo})
+        if status == 200 and isinstance(dados, dict):
+            r = dados.get("data") or {}
+            if r.get("status") == "APPROVED":
+                novo, ident = r.get("deviceToken"), r.get("deviceId")
+                if isinstance(novo, str) and len(novo) == 43 and isinstance(ident, str):
+                    token, device_id = novo, ident
+                    print("")
+                    print("ASSOCIADO COM SUCESSO!")
+                    print("Dispositivo:", device_id)
+                    print("Credencial guardada somente na RAM.")
+                    return "PAREADO"
+                print("Resposta de associacao invalida.")
+                return "FALHA"
+        elif status == 410:
+            return "EXPIRADO"
+        elif status in (401, 409):
+            print("Associacao recusada ou cancelada. HTTP:", status)
+            return "FALHA"
+    return "EXPIRADO"
+
+
+def parear_com_token():
+    # Modo legado de desenvolvimento: deviceId em config_ceos.py + token digitado no Serial.
+    global token, device_id
     print("")
     print("================================")
     print("PAREAMENTO CEOS")
@@ -329,13 +428,14 @@ def parear():
         print("Token invalido.")
         return False
     status, dados = chamar("POST", API_CEOS + "/iot/device/pair",
-                           {"deviceId": DEVICE_ID, "provisioningToken": provis})
+                           {"deviceId": DEVICE_ID_LEGADO, "provisioningToken": provis})
     provis = None
     if status == 200 and isinstance(dados, dict):
         resultado = dados.get("data") or {}
         novo = resultado.get("deviceToken")
         if isinstance(novo, str) and len(novo) == 43:
             token = novo
+            device_id = DEVICE_ID_LEGADO
             print("")
             print("PAREADO COM SUCESSO!")
             print("Credencial guardada somente na RAM.")
@@ -378,7 +478,7 @@ def ler_sensores():
 # ==========================================
 
 def preparar_evento():
-    return {"eventId": gerar_uuid(), "deviceId": DEVICE_ID, "measurements": ler_sensores()}
+    return {"eventId": gerar_uuid(), "deviceId": device_id, "measurements": ler_sensores()}
 
 
 def enviar_medicao():
@@ -466,7 +566,7 @@ def executar_read_once(cmd):
                    {"leaseToken": lease, "errorCode": "SENSOR_READ_FAILED"}, True)
             return "FALHA_SENSOR"
         pedido_cache = {"requestId": rid, "eventId": gerar_uuid(), "measurements": medicoes}
-    pendente = {"eventId": pedido_cache["eventId"], "deviceId": DEVICE_ID, "requestId": rid,
+    pendente = {"eventId": pedido_cache["eventId"], "deviceId": device_id, "requestId": rid,
                 "leaseToken": lease, "measurements": pedido_cache["measurements"]}
     tentativas = 0
     return enviar_medicao()
@@ -502,7 +602,7 @@ def laco():
             ultimo_comando = agora
             cmd = verificar_comandos()
             if cmd == "REVOGADO":
-                print("Credencial recusada (revogada ou rotacionada). Pareie novamente.")
+                print("Credencial recusada (revogada, reconectada ou removida). Associe novamente.")
                 if not parear():
                     return
             elif cmd:

@@ -80,6 +80,8 @@ class ServidorFalso:
         self.comandos = []           # fila de respostas para GET commands
         self.ack_status = 200
         self.pair_token = "D" * 43
+        self.claim_status = 201
+        self.poll_respostas = []     # fila de (status, data) para POST claim/poll
 
     def https(self, metodo, url, corpo=None, autenticado=False):
         if autenticado and (not fw.tls_confiavel or fw.token is None):
@@ -89,6 +91,13 @@ class ServidorFalso:
             if corpo.get("provisioningToken") == "P" * 43:
                 return 200, {"success": True, "data": {"deviceId": DEVICE, "deviceToken": self.pair_token}}
             return 401, {}
+        if url.endswith("/iot/device/claim"):
+            return self.claim_status, {"success": True, "data": {
+                "claimId": "claim-1", "pairingCode": "K7P4-QX9M", "pollSecret": "S" * 43,
+                "pollIntervalSeconds": 5}}
+        if url.endswith("/iot/device/claim/poll"):
+            st, data = self.poll_respostas.pop(0) if self.poll_respostas else (410, {})
+            return st, {"success": True, "data": data}
         if url.endswith("/iot/device/commands"):
             return self.comandos.pop(0) if self.comandos else (200, {"data": []})
         if "/ack" in url:
@@ -105,7 +114,7 @@ class TesteLogica(unittest.TestCase):
         self.srv = ServidorFalso()
         fw.https = self.srv.https
         fw.iniciar_hardware()
-        fw.token = None; fw.tls_confiavel = True; fw.pendente = None; fw.tentativas = 0
+        fw.token = None; fw.device_id = None; fw.tls_confiavel = True; fw.pendente = None; fw.tentativas = 0
         fw.pausado = False; fw.pedido_cache = None; fw.ultimo_sensor = None
         DHT22.leituras = 0
 
@@ -140,6 +149,61 @@ class TesteLogica(unittest.TestCase):
 
     def test_token_com_tamanho_errado_nem_e_enviado(self):
         ok, _ = self.parear("curto")
+        self.assertFalse(ok)
+        self.assertEqual(self.srv.chamadas, [])
+
+    def associar(self):
+        saida = io.StringIO()
+        legado = fw.DEVICE_ID_LEGADO
+        fw.DEVICE_ID_LEGADO = None
+        try:
+            with redirect_stdout(saida):
+                ok = fw.parear()
+        finally:
+            fw.DEVICE_ID_LEGADO = legado
+        return ok, saida.getvalue()
+
+    def test_associacao_por_codigo_exibe_codigo_e_nao_imprime_segredos(self):
+        self.srv.poll_respostas = [
+            (200, {"status": "PENDING"}),
+            (200, {"status": "APPROVED", "deviceId": "ceos-novo", "deviceToken": "T" * 43}),
+        ]
+        ok, saida = self.associar()
+        self.assertTrue(ok)
+        self.assertEqual(fw.token, "T" * 43)
+        self.assertEqual(fw.device_id, "ceos-novo")
+        self.assertIn("K7P4-QX9M", saida)
+        self.assertNotIn("T" * 43, saida)
+        self.assertNotIn("S" * 43, saida)
+        metodo, url, corpo, aut = self.srv.chamadas[0]
+        self.assertTrue(url.endswith("/iot/device/claim"))
+        self.assertFalse(aut)
+        self.assertEqual([x["sensorId"] for x in corpo["sensores"]],
+                         ["dht22-temperatura", "dht22-umidade", "bmp180-temperatura", "bmp180-pressao"])
+        self.assertTrue(corpo["capacidades"]["supportsOnDemand"])
+        self.assertEqual(self.srv.chamadas[1][2], {"claimId": "claim-1", "pollSecret": "S" * 43})
+        # Depois de associado, eventos usam o deviceId recebido.
+        with redirect_stdout(io.StringIO()):
+            fw.medicao_espontanea()
+        self.assertEqual(self.srv.chamadas[-1][2]["deviceId"], "ceos-novo")
+
+    def test_codigo_expirado_gera_novo_ate_o_limite(self):
+        ok, saida = self.associar()
+        self.assertFalse(ok)
+        pedidos = [c for c in self.srv.chamadas if c[1].endswith("/iot/device/claim")]
+        self.assertEqual(len(pedidos), fw.MAX_CODIGOS)
+        self.assertIsNone(fw.token)
+
+    def test_associacao_recusada_nao_guarda_credencial(self):
+        self.srv.poll_respostas = [(409, {})]
+        ok, _ = self.associar()
+        self.assertFalse(ok)
+        self.assertIsNone(fw.token)
+        self.assertEqual(len([c for c in self.srv.chamadas if c[1].endswith("/iot/device/claim")]), 1)
+
+    def test_associacao_bloqueada_sem_tls(self):
+        fw.tls_confiavel = False
+        ok, _ = self.associar()
         self.assertFalse(ok)
         self.assertEqual(self.srv.chamadas, [])
 

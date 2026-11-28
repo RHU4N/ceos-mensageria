@@ -22,6 +22,8 @@ jobs:
       - run: node --test firmware/tests/circuit.test.cjs
       - name: Verificar sintaxe MicroPython sem executar sensores
         run: python3 -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('firmware/wokwi-public-demo').glob('*.py')]"
+      - name: Testar lógica do firmware MicroPython (pareamento por código, retry, READ_ONCE)
+        run: python3 -m unittest discover -s firmware/wokwi-micropython/tests -v
       - name: Verificar política de transporte, retry e contrato C++
         run: g++ -std=c++17 -I.cache/ci-arduinojson/src firmware/tests/policy-event.cpp -o /tmp/ceos-firmware-test && /tmp/ceos-firmware-test
   unit:
