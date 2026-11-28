@@ -1,6 +1,18 @@
-# Firmware Wokwi MicroPython v2.1 (ESP32 + DHT22 + BMP180)
+# Firmware Wokwi MicroPython v2.2 (ESP32 + DHT22 + BMP180)
 
 Fluxo: **Wokwi ESP32 → Function `func-ceos-iot-v0kc1f` (`/api/iot/measurements`, v2) → fila `ceos-iot-medicoes` → Consumer → LoginAPI → MongoDB Atlas → CEOS (Vercel)**.
+
+## v2.2 — associação por código (sem tokens para o usuário)
+
+Ao iniciar sem credencial, o ESP32 chama `POST /iot/device/claim` e mostra no Serial um código como `K7P4-QX9M`.
+O usuário abre **CEOS → Meu IoT → Adicionar dispositivo**, digita o código, confere modelo e sensores e confirma
+(novo dispositivo ou "Reconectar" um existente, mantendo o histórico). O firmware consulta
+`/iot/device/claim/poll` e recebe o `deviceToken`, que fica só na RAM. `config_ceos.py` deixa de ser necessário.
+Modo legado: se `config_ceos.py` tiver um `DEVICE_ID` real, o firmware usa o fluxo antigo (token digitado no Serial).
+
+Roteiro curto da demonstração: iniciar a simulação → esperar `TLS verificado` e o código → digitar o código no
+CEOS → Serial mostra `ASSOCIADO COM SUCESSO!` → pressionar o botão verde → conferir medições no dashboard.
+Após reiniciar a simulação, escolher "Reconectar" para manter o mesmo dispositivo e histórico.
 
 ## Qual projeto Wokwi é qual (verificado em 16/11/2026 por SHA-256 dos arquivos públicos)
 
