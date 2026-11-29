@@ -9,6 +9,8 @@
 #   Usa a rede e o TLS do PROPRIO firmware (raiz DigiCert fixada, hostname verificado, autoteste negativo)
 #   contra o CEOS publicado. Nenhuma credencial fica no codigo: o deviceToken vem da associacao por codigo
 #   e fica so na memoria. ENTER no terminal = botao verde. --somente-tls roda so o autoteste (somente leitura).
+#   Opcional: CEOS_SIM_BOTAO=<arquivo> -> criar o arquivo tambem "aperta" o botao (uso sem terminal interativo).
+#   O dispositivo se identifica no CEOS como "Emissor virtual (simulacao)", nunca como Wokwi.
 import http.client, json, os, sys, time, types, binascii, threading, urllib.parse
 
 PRODUCAO = len(sys.argv) > 1 and sys.argv[1] == "--producao"
@@ -47,7 +49,11 @@ class Pin:
     IN = 0; PULL_UP = 1
     def __init__(self, *_a, **_k): pass
     def value(self):
-        if PRODUCAO:  # ENTER no terminal "aperta" o botao uma vez
+        if PRODUCAO:  # ENTER no terminal (ou o arquivo CEOS_SIM_BOTAO) "aperta" o botao uma vez
+            arquivo = os.environ.get("CEOS_SIM_BOTAO")
+            if arquivo and os.path.exists(arquivo):
+                os.remove(arquivo)
+                return 0
             if _botao_pressionado.is_set():
                 _botao_pressionado.clear()
                 return 0
@@ -79,8 +85,18 @@ sys.path.insert(0, FIRMWARE)
 import main as fw  # main.py v2.2 original
 
 if PRODUCAO:
+    _descricao_original = fw.descricao_dispositivo
+    def _descricao_simulacao():
+        # Mesmo contrato e sensores do ESP32; nome e modelo deixam claro que e uma simulacao.
+        d = _descricao_original()
+        d["nome"] = "Emissor virtual CEOS (simulacao)"
+        d["modelo"] = "Emissor virtual - firmware v2.2 em CPython (simulacao, nao e Wokwi)"
+        d["fabricante"] = "CEOS (simulacao)"
+        return d
+    fw.descricao_dispositivo = _descricao_simulacao
     print("=" * 64)
-    print("EMISSOR VIRTUAL ESP32 -> CEOS PUBLICADO (hardware simulado, firmware main.py real)")
+    print("SIMULACAO - EMISSOR VIRTUAL (nao e o Wokwi) -> CEOS PUBLICADO")
+    print("Hardware simulado; firmware main.py v2.2 real executado em CPython.")
     print("TLS: raiz fixada + hostname, com autoteste negativo. Sem modo sem verificacao.")
     print("Sensores simulados: DHT22 24,6 C / 61,3 %; BMP180 25,1 C / 1013,25 hPa.")
     print("ENTER = botao verde. Ctrl+C encerra.")
