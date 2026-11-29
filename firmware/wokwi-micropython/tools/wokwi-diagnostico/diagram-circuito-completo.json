@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "author": "CEOS (circuito original; MicroPython v1.22 fixado)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 323.4,
+      "left": -189.2,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -37.58,
+      "left": -96.37,
+      "attrs": {
+        "env": "micropython-20231227-v1.22.0"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -32.2,
+      "left": 40.16,
+      "attrs": {}
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": 34.24,
+      "left": -239.74,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 412.7,
+      "left": -82.9,
+      "rotate": 90,
+      "attrs": {
+        "color": "green",
+        "xray": "1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v109.3",
+        "h-170.36",
+        "v-200.78"
+      ]
+    ],
+    [
+      "dht1:SDA",
+      "esp:15",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v99.7",
+        "h-189.56",
+        "v-66.38"
+      ]
+    ],
+    [
+      "bmp1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h19.2",
+        "v67.39",
+        "h61.84"
+      ]
+    ],
+    [
+      "bmp1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h57.6",
+        "v-47.18"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "bb1:12t.a",
+      "black",
+      [
+        "v143.18",
+        "h34.16"
+      ]
+    ],
+    [
+      "esp:5",
+      "bb1:14t.a",
+      "violet",
+      [
+        "h34.01",
+        "v296.78"
+      ]
+    ],
+    [
+      "btn1:1.l",
+      "bb1:14t.d",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "btn1:2.l",
+      "bb1:12t.d",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "btn1:1.r",
+      "bb1:14b.i",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "btn1:2.r",
+      "bb1:12b.i",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "bmp1:SCL",
+      "esp:22",
+      "green",
+      [
+        "h9.6",
+        "v-95.81",
+        "h167.59"
+      ]
+    ],
+    [
+      "bmp1:SDA",
+      "esp:21",
+      "green",
+      [
+        "v134.59",
+        "h192",
+        "v-162.38"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
