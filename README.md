@@ -53,7 +53,10 @@ ser estudado e foi substituído pelo Queue Storage; a decisão está em [docs/ar
   - Sem credencial, o ESP32 pede um código à LoginAPICeos e o mostra no Serial (`XXXX-XXXX`, válido por 10 min).
   - O usuário digita o código em **Meu IoT → Adicionar dispositivo**, e o dispositivo recebe sua credencial
     sozinho.
-  - A credencial fica só na RAM, e o firmware verifica o certificado TLS.
+  - A credencial fica só na RAM, e o firmware sempre verifica o certificado TLS (raiz fixada e hostname). Não
+    existe modo sem verificação. Falhas transitórias de rede têm novas tentativas.
+  - `sim/esp32_sim.py --producao` roda o mesmo `main.py` como **emissor virtual** contra o CEOS publicado, com o
+    TLS do próprio firmware (alternativa ao Wokwi para demonstração).
   - Responde ao pedido de leitura feito no painel (`READ_ONCE`) e ao botão físico.
 - [`firmware/esp32-ceos`](firmware/esp32-ceos): adaptação Arduino (C++) do mesmo circuito.
 - [`firmware/wokwi-public-demo`](firmware/wokwi-public-demo): demonstração MicroPython **sem envio** de dados.
@@ -112,13 +115,14 @@ cd ..
 python -m unittest discover -s firmware/wokwi-micropython/tests
 ```
 
-Resultados em 28/11/2026:
+Resultados em 29/11/2026:
 
 - testes unitários: 40 aprovados;
 - integração local aprovada: idempotência, retentativa após `503`, fila poison após 5 tentativas,
   reprocessamento, contrato legado, fluxo v2 e isolamento multiusuário;
 - E2E do firmware aprovado;
-- firmware: 23 testes (5 de TLS real são pulados por padrão).
+- firmware: 31 testes (os 5 de TLS real são pulados por padrão; com `CEOS_TLS_REAL=1`, 31/31 contra a produção,
+  só com handshakes e `GET /health`).
 
 O workflow `CI - Mensageria CEOS` executa os jobs `firmware-contract`, `unit` e `integration` em cada push e
 pull request.
@@ -144,8 +148,13 @@ repositório. Veja [docs/deployment.md](docs/deployment.md) e [docs/troubleshoot
   - o MicroPython padrão atual do Wokwi (v1.28) falhou ao conectar à rede `Wokwi-GUEST` nos testes, e, segundo
     testes da equipe, não abre conexões HTTPS;
   - fixado na v1.22, o emulador recusa a cadeia de certificados da Azure, embora ela seja válida.
-- Uma proposta de desligar a verificação de certificado TLS apenas no simulador **não foi adotada**, por expor a
-  credencial do dispositivo.
+- Causa provável (29/11/2026, ainda não comprovada no Wokwi): a cadeia Azure tem intermediários **RSA-4096** com
+  SHA-384, e o ESP32 emulado não conclui essa verificação. O handshake sem verificação, que confere uma
+  assinatura RSA-2048, funciona.
+- [`tools/diagnostico_tls.py`](firmware/wokwi-micropython/tools/diagnostico_tls.py) confirma ou descarta essa
+  causa numa única execução no Wokwi, comparando com a cadeia da Vercel (somente RSA-2048). Não usa credenciais.
+- Uma proposta de desligar a verificação de certificado TLS apenas no simulador (PR #14) **foi encerrada sem
+  merge**, por expor a credencial do dispositivo. As novas tentativas de rede dela foram aproveitadas no PR #16.
 - O fluxo completo (firmware v2.2 → Functions → fila → LoginAPICeos → MongoDB → painel) está comprovado pelo
   `test:firmware-e2e` e por um teste em navegador com a pilha local.
 - O projeto público [480648856075158529](https://wokwi.com/projects/480648856075158529) ainda contém o firmware
