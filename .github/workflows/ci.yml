@@ -60,8 +60,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: RHU4N/LoginAPICeos
-          # master com a associação por código (LoginAPICeos #24)
-          ref: 8048477ce36deaf6680fcb4674dd511e7d597f7a
+          # master com IDs IoT tipados e limite por IP (LoginAPICeos #28)
+          ref: fe6413b50b68be2f43675f0de18b637358317967
           path: backend
       - uses: actions/setup-node@v4
         with:
