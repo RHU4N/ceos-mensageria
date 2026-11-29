@@ -1,10 +1,27 @@
 # Simulador do ESP32 (Wokwi) para o main.py v2.2, SEM alterar o firmware.
 # Hardware simulado: Wi-Fi, DHT22, BMP180 e botao verde (GPIO5).
-# Rede: as URLs de producao do firmware sao redirecionadas para a pilha LOCAL
-# (LoginAPI + Azure Functions + Azurite); nada sai desta maquina.
+#
+# Modo local (testes, CI):   esp32_sim.py FIRMWARE BACKEND_URL FUNCAO_URL ARQUIVO_BOTAO
+#   As URLs de producao do firmware sao redirecionadas para a pilha LOCAL
+#   (LoginAPI + Azure Functions + Azurite); nada sai desta maquina.
+#
+# Modo producao (emissor virtual para demonstracao):   esp32_sim.py --producao FIRMWARE [--somente-tls]
+#   Usa a rede e o TLS do PROPRIO firmware (raiz DigiCert fixada, hostname verificado, autoteste negativo)
+#   contra o CEOS publicado. Nenhuma credencial fica no codigo: o deviceToken vem da associacao por codigo
+#   e fica so na memoria. ENTER no terminal = botao verde. --somente-tls roda so o autoteste (somente leitura).
 import http.client, json, os, sys, time, types, binascii, threading, urllib.parse
 
-FIRMWARE, BACKEND, FUNCAO, CONTROLE = sys.argv[1:5]
+PRODUCAO = len(sys.argv) > 1 and sys.argv[1] == "--producao"
+SOMENTE_TLS = PRODUCAO and "--somente-tls" in sys.argv
+if PRODUCAO:
+    FIRMWARE, BACKEND, FUNCAO, CONTROLE = sys.argv[2], None, None, None
+    _botao_pressionado = threading.Event()
+    def _ler_enter():
+        for _linha in sys.stdin:
+            _botao_pressionado.set()
+    threading.Thread(target=_ler_enter, daemon=True).start()
+else:
+    FIRMWARE, BACKEND, FUNCAO, CONTROLE = sys.argv[1:5]
 
 t0 = time.monotonic()
 time.ticks_ms = lambda: int((time.monotonic() - t0) * 1000)
@@ -30,6 +47,11 @@ class Pin:
     IN = 0; PULL_UP = 1
     def __init__(self, *_a, **_k): pass
     def value(self):
+        if PRODUCAO:  # ENTER no terminal "aperta" o botao uma vez
+            if _botao_pressionado.is_set():
+                _botao_pressionado.clear()
+                return 0
+            return 1
         # botao: o orquestrador cria o arquivo CONTROLE para "apertar" uma vez
         if os.path.exists(CONTROLE):
             os.remove(CONTROLE)
@@ -55,6 +77,21 @@ sys.modules["ntptime"] = types.SimpleNamespace(settime=lambda: None)
 
 sys.path.insert(0, FIRMWARE)
 import main as fw  # main.py v2.2 original
+
+if PRODUCAO:
+    print("=" * 64)
+    print("EMISSOR VIRTUAL ESP32 -> CEOS PUBLICADO (hardware simulado, firmware main.py real)")
+    print("TLS: raiz fixada + hostname, com autoteste negativo. Sem modo sem verificacao.")
+    print("Sensores simulados: DHT22 24,6 C / 61,3 %; BMP180 25,1 C / 1013,25 hPa.")
+    print("ENTER = botao verde. Ctrl+C encerra.")
+    print("=" * 64)
+    if SOMENTE_TLS:
+        fw.iniciar_hardware()
+        ok = fw.autoteste_tls()
+        print("AUTOTESTE TLS:", "APROVADO" if ok else "REPROVADO")
+        sys.exit(0 if ok else 1)
+    fw.iniciar()
+    sys.exit(0)
 
 fw.INTERVALO_COMANDOS_MS = 2000  # acelera a consulta de comandos (10 s no Wokwi)
 DESTINOS = {

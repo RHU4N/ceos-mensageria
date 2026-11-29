@@ -194,6 +194,28 @@ class TesteLogica(unittest.TestCase):
         self.assertEqual(len(pedidos), fw.MAX_CODIGOS)
         self.assertIsNone(fw.token)
 
+    def test_falha_de_rede_ao_pedir_codigo_tenta_de_novo(self):
+        self.srv.poll_respostas = [(200, {"status": "APPROVED", "deviceId": "ceos-novo", "deviceToken": "T" * 43})]
+        original = self.srv.https
+        falhas = [OSError(116)]
+        def https_instavel(metodo, url, corpo=None, autenticado=False):
+            if url.endswith("/iot/device/claim") and falhas:
+                raise falhas.pop(0)
+            return original(metodo, url, corpo, autenticado)
+        fw.https = https_instavel
+        ok, saida = self.associar()
+        self.assertTrue(ok)
+        self.assertIn("Nova tentativa 1 de", saida)
+        self.assertEqual(fw.token, "T" * 43)
+
+    def test_falha_de_rede_persistente_desiste_sem_credencial(self):
+        def https_fora(*_a, **_k):
+            raise OSError(116)
+        fw.https = https_fora
+        ok, _ = self.associar()
+        self.assertFalse(ok)
+        self.assertIsNone(fw.token)
+
     def test_associacao_recusada_nao_guarda_credencial(self):
         self.srv.poll_respostas = [(409, {})]
         ok, _ = self.associar()
@@ -312,6 +334,111 @@ class TesteLogica(unittest.TestCase):
         self.assertNotIn("code=", texto)
         self.assertNotIn("api-pi-ceos-iot", texto)
         self.assertIn('DEVICE_ID', texto)
+
+
+class TesteRedeETlsVerificado(unittest.TestCase):
+    """Novas tentativas de rede e Wi-Fi configuravel, sempre com TLS verificado (sem modo de excecao)."""
+    def setUp(self):
+        self.srv = ServidorFalso()
+        self.https_original = fw.https
+        self.conectar_original = fw._conectar
+        fw.https = self.srv.https
+        fw.iniciar_hardware()
+        fw.tls_confiavel = False
+        # O autoteste negativo (raiz errada) precisa ser RECUSADO para o autoteste seguir.
+        fw._conectar = lambda host, cadata: (_ for _ in ()).throw(OSError("handshake recusado"))
+
+    def tearDown(self):
+        fw.https = self.https_original
+        fw._conectar = self.conectar_original
+
+    def autoteste(self):
+        saida = io.StringIO()
+        with redirect_stdout(saida):
+            ok = fw.autoteste_tls()
+        return ok, saida.getvalue()
+
+    def test_firmware_nao_tem_modo_tls_sem_verificacao(self):
+        fonte = open(os.path.join(os.path.dirname(fw.__file__), "main.py"), encoding="utf-8").read()
+        self.assertNotIn("CERT_NONE", fonte)
+        self.assertNotIn("check_hostname = False", fonte)
+        self.assertFalse(hasattr(fw, "SIMULADOR_TLS_SEM_VERIFICACAO"))
+
+    def test_flag_antiga_no_config_e_ignorada(self):
+        cfg = sys.modules["config_ceos"]
+        cfg.SIMULADOR_TLS_SEM_VERIFICACAO = True
+        try:
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(fw)
+            fw.https = self.srv.https
+            fw.iniciar_hardware()
+            fw._conectar = lambda host, cadata: (_ for _ in ()).throw(OSError("handshake recusado"))
+            ok, saida = self.autoteste()
+        finally:
+            del cfg.SIMULADOR_TLS_SEM_VERIFICACAO
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(fw)
+            self.conectar_original = fw._conectar
+        self.assertTrue(ok)
+        self.assertIn("TLS verificado (certificado e hostname).", saida)
+
+    def test_wifi_padrao_wokwi_e_configuravel_para_placa_fisica(self):
+        self.assertEqual((fw.WIFI_SSID, fw.WIFI_SENHA), ("Wokwi-GUEST", ""))
+        cfg = sys.modules["config_ceos"]
+        cfg.WIFI_SSID, cfg.WIFI_SENHA = "RedeDeTeste", "senha-ficticia"
+        try:
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(fw)
+            self.assertEqual((fw.WIFI_SSID, fw.WIFI_SENHA), ("RedeDeTeste", "senha-ficticia"))
+            fw.iniciar_hardware()
+            conectado = []
+            fw.wifi.ok = False
+            fw.wifi.connect = lambda ssid, senha: (conectado.append((ssid, senha)), setattr(fw.wifi, "ok", True))
+            with redirect_stdout(io.StringIO()) as saida:
+                fw.conectar_wifi()
+            self.assertEqual(conectado, [("RedeDeTeste", "senha-ficticia")])
+            self.assertNotIn("senha-ficticia", saida.getvalue())
+        finally:
+            del cfg.WIFI_SSID, cfg.WIFI_SENHA
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(fw)
+            self.conectar_original = fw._conectar
+
+    def test_health_tenta_de_novo_apos_falha_transitoria(self):
+        respostas = [OSError(16), (200, {})]
+        def https_instavel(*_a, **_k):
+            r = respostas.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        fw.https = https_instavel
+        ok, saida = self.autoteste()
+        self.assertTrue(ok)
+        self.assertTrue(fw.tls_confiavel)
+        self.assertIn("tentativa 1 de 3", saida)
+        self.assertIn("TLS verificado (certificado e hostname).", saida)
+        self.assertEqual(respostas, [])
+
+    def test_falha_persistente_desiste_apos_tres_tentativas(self):
+        chamadas = []
+        def https_quebrado(*_a, **_k):
+            chamadas.append(1)
+            raise OSError(16)
+        fw.https = https_quebrado
+        ok, _ = self.autoteste()
+        self.assertFalse(ok)
+        self.assertEqual(len(chamadas), 3)
+        self.assertFalse(fw.tls_confiavel)
+
+    def test_raiz_errada_aceita_bloqueia_credenciais(self):
+        # Se o handshake com a raiz ERRADA conectar, a verificacao nao esta ativa: bloquear.
+        class SockFalso:
+            def close(self): pass
+        fw._conectar = lambda host, cadata: SockFalso()
+        ok, saida = self.autoteste()
+        self.assertFalse(ok)
+        self.assertFalse(fw.tls_confiavel)
+        self.assertIn("TLS INSEGURO", saida)
 
 
 @unittest.skipUnless(os.environ.get("CEOS_TLS_REAL") == "1", "defina CEOS_TLS_REAL=1 para testar TLS real")

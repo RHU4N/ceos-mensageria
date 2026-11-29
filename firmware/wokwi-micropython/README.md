@@ -51,12 +51,47 @@ cd functions && npm ci && npm run test:firmware-e2e
 
 O roteiro verifica: código exibido no Serial → usuário confirma pelas rotas da tela "Adicionar dispositivo" → firmware recebe a credencial (só RAM) → leitura pedida no painel (READ_ONCE) → HTTP 202 → fila → 4 medições gravadas e pedido `COMPLETED` → botão gera nova medição sem duplicar → painel mostra `CONECTADO` → "Desconectar" faz o firmware receber 401 e gerar um novo código. Roda no CI (job `integration`). A verificação TLS real fica com os testes acima, porque a pilha local usa HTTP.
 
+## Emissor virtual contra o CEOS publicado (alternativa ao Wokwi)
+
+Roda o **mesmo `main.py`** em CPython, com o hardware simulado (Wi-Fi, DHT22, BMP180 e botão), mas com a rede e o TLS **do próprio firmware**: raiz DigiCert fixada, hostname verificado e autoteste negativo. Fala com o CEOS publicado, usando a associação por código e sem nenhuma credencial no código.
+
+```bash
+cd firmware/wokwi-micropython
+python -u -I sim/esp32_sim.py --producao . --somente-tls   # só o autoteste TLS (GET /health), não grava nada
+python -u -I sim/esp32_sim.py --producao .                 # demonstração: código no terminal, ENTER = botão verde
+```
+
+O modo completo **grava dados reais** na conta que confirmar o código (dispositivo, medições, histórico). Use a sua conta de demonstração. Para encerrar o vínculo, use "Desconectar" no CEOS. Os valores dos sensores são fixos: 24,6 °C e 61,3 % no DHT22; 25,1 °C e 1013,25 hPa no BMP180.
+
+## Limitação conhecida no Wokwi e diagnóstico TLS (29/11/2026)
+
+Testes feitos no Wokwi em 28/11/2026 (detalhes no PR #14, que foi encerrado sem merge):
+
+| MicroPython no Wokwi | Resultado |
+|---|---|
+| v1.28.0 (padrão atual) | Nenhum HTTPS funciona, nem sem verificação (`MBEDTLS_ERR_PK_INVALID_PUBKEY`). |
+| v1.22.0 (`"env": "micropython-20231227-v1.22.0"` no `diagram.json`) | O handshake funciona, mas a verificação da cadeia Azure falha (`The certificate is not correctly signed by the trusted CA`), tanto com a DigiCert G2 quanto com a "Microsoft TLS RSA Root G2" como âncora. |
+
+A cadeia dos dois hosts Azure é `*.azurewebsites.net` (RSA-2048) → `Microsoft TLS G2 RSA CA OCSP 16/02` (**RSA-4096**) → `Microsoft TLS RSA Root G2` (**RSA-4096**), com certificado cruzado pela DigiCert Global Root G2, tudo em `sha384WithRSAEncryption`. Ela valida no OpenSSL, no CPython e nos testes `TesteTlsReal`. Sem verificação, o handshake na v1.22 funciona, e mesmo assim o mbedTLS confere a assinatura do servidor com a chave RSA-2048 da folha. **Hipótese:** o ESP32 emulado falha ao verificar assinaturas feitas com chaves RSA-4096. Ela ainda não foi comprovada no Wokwi.
+
+**Diagnóstico para rodar uma vez no Wokwi:** `tools/diagnostico_tls.py` (colar como `main.py` numa **cópia** do projeto, com o MicroPython v1.22.0 fixado). Ele não usa credenciais: faz só handshakes e `GET /health`, testando cinco casos com verificação obrigatória:
+
+1. Azure LoginAPI com âncora DigiCert G2;
+2. Azure Function com âncora DigiCert G2;
+3. Vercel (`ceos-puce.vercel.app`) com âncora no intermediário GTS WR1, que usa somente RSA-2048/SHA-256;
+4. Vercel com âncora GTS Root R1 (RSA-4096);
+5. caso negativo com uma raiz não relacionada, que precisa falhar.
+
+Se os casos 1, 2 e 4 falharem e o 3 passar, a causa é o RSA-4096 no emulador. A rota segura seria então o ESP32 falar com o CEOS pela Vercel (o rewrite `/api/login/*` já existe; a ingestão precisaria de um rewrite novo), sempre com verificação. No CPython, os cinco casos dão o resultado esperado.
+
+**Decisão:** o firmware **não tem modo sem verificação TLS**. Se o certificado não puder ser verificado, ele não envia credenciais. Para a apresentação, a alternativa validada é o emissor virtual acima. O projeto Wokwi fica preservado, com esta limitação documentada.
+
 ## Roteiro manual da demonstração (Wokwi real)
 
 Pré-requisito: conta CEOS própria. Não é preciso cadastrar o dispositivo antes.
 
 1. No projeto **480648856075158529**, substituir o conteúdo de `main.py` por este arquivo e **apagar `config_ceos.py`** (com um `DEVICE_ID` real o firmware entra no modo legado de token). Não alterar `diagram.json` nem `bmp180.py`.
-2. Iniciar a simulação. No Serial, esperar `Wi-Fi conectado!`, `Horario sincronizado (NTP).` e **`TLS verificado (certificado e hostname).`** — se aparecer `TLS INSEGURO` ou `Falha TLS`, **parar**.
+2. Iniciar a simulação. No Serial, esperar `Wi-Fi conectado!`, `Horario sincronizado (NTP).` e **`TLS verificado (certificado e hostname).`** — se aparecer `TLS INSEGURO` ou `Falha TLS`, **parar**. **No Wokwi atual (29/11/2026) este passo falha com `Falha TLS com a raiz correta`; ver a seção de limitação acima.**
 3. O Serial mostra **ASSOCIAR ESTE DISPOSITIVO** e um código como `K7P4-QX9M`. No CEOS (Vercel ou app), **Meu IoT → Adicionar dispositivo**, digitar o código, conferir modelo e sensores e confirmar (**Novo dispositivo**, ou **Reconectar** um existente para manter o histórico). Esperado no Serial: `ASSOCIADO COM SUCESSO!` e `DISPOSITIVO PRONTO!`. Se o código expirar (10 min), o firmware gera outro, até 3 vezes.
 4. Ajustar os sensores no Wokwi (ex.: 24,16 °C / 60,16 %) e **pressionar o botão verde**. Esperado: 4 leituras no Serial, `AZURE HTTP: 202` e o `EventId`.
 5. **202 não é persistência.** No CEOS, abrir o painel do dispositivo e confirmar as 4 medições com o mesmo horário; o cartão do dispositivo mostra **Conectado**.

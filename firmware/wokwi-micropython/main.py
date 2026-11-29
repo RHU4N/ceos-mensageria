@@ -11,6 +11,8 @@
 #   3) Retry limitado (6 tentativas) com o mesmo eventId; depois pausa ate o botao ser pressionado.
 #   4) v2.2: associacao por CODIGO TEMPORARIO. O ESP32 exibe um codigo (ex.: K7P4-QX9M) no Serial;
 #      o usuario digita o codigo em CEOS > Meu IoT > Adicionar dispositivo. Ninguem copia tokens.
+#   5) TLS SEMPRE verificado (raiz fixada + hostname). Nao existe modo sem verificacao: se o certificado nao
+#      puder ser verificado, o firmware nao envia credenciais. Falhas transitorias de rede tem novas tentativas.
 #
 # Credenciais: o deviceToken e entregue pela API apos a confirmacao do codigo e fica SOMENTE na RAM.
 # Modo legado (desenvolvimento): com DEVICE_ID real em config_ceos.py, o token de pareamento e digitado no Serial.
@@ -36,9 +38,10 @@ except ImportError:
 from machine import Pin, SoftI2C
 from bmp180 import BMP180
 try:
-    from config_ceos import DEVICE_ID as DEVICE_ID_LEGADO   # opcional (modo legado)
+    import config_ceos as _config   # opcional: modo legado e/ou Wi-Fi da placa fisica
 except ImportError:
-    DEVICE_ID_LEGADO = None
+    _config = None
+DEVICE_ID_LEGADO = getattr(_config, "DEVICE_ID", None)
 if not isinstance(DEVICE_ID_LEGADO, str) or not DEVICE_ID_LEGADO or DEVICE_ID_LEGADO.startswith("<"):
     DEVICE_ID_LEGADO = None
 
@@ -46,7 +49,9 @@ if not isinstance(DEVICE_ID_LEGADO, str) or not DEVICE_ID_LEGADO or DEVICE_ID_LE
 # CONFIGURACOES
 # ==========================================
 
-WIFI_SSID = "Wokwi-GUEST"
+# Wokwi: rede aberta "Wokwi-GUEST". ESP32 fisica: WIFI_SSID/WIFI_SENHA em config_ceos.py (somente na placa).
+WIFI_SSID = getattr(_config, "WIFI_SSID", None) or "Wokwi-GUEST"
+WIFI_SENHA = getattr(_config, "WIFI_SENHA", None) or ""
 API_CEOS = "https://loginapi-ceos.azurewebsites.net"
 API_IOT = "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements"
 
@@ -55,6 +60,7 @@ INTERVALO_RETRY_MS = 3500
 MAX_TENTATIVAS = 6
 LIMITE_RESPOSTA = 16384
 MAX_CODIGOS = 3          # codigos gerados por boot antes de desistir
+MAX_FALHAS_REDE_CODIGO = 5   # falhas de rede (sem resposta HTTP) ao pedir o codigo
 
 SENSORES = [
     {"sensorId": "dht22-temperatura", "nome": "Temperatura DHT22", "tipo": "temperatura", "unidade": "C"},
@@ -79,7 +85,7 @@ RAIZ_CA = ubinascii.a2b_base64(RAIZ_CA_B64)
 
 token = None          # deviceToken: nunca impresso, nunca gravado
 device_id = None      # recebido na associacao (nao e segredo)
-tls_confiavel = False
+tls_confiavel = False  # libera o uso de credenciais somente apos o autoteste TLS verificado
 pendente = None       # evento aguardando 202 (mesmo eventId em todos os retries)
 tentativas = 0
 pausado = False
@@ -110,7 +116,7 @@ def conectar_wifi():
     if wifi.isconnected():
         return True
     print("Conectando ao Wi-Fi...")
-    wifi.connect(WIFI_SSID, "")
+    wifi.connect(WIFI_SSID, WIFI_SENHA)
     inicio = time.ticks_ms()
     while not wifi.isconnected():
         if time.ticks_diff(time.ticks_ms(), inicio) > 30000:
@@ -164,6 +170,22 @@ def _conectar(host, cadata):
         raise
 
 
+TENTATIVAS_HEALTH = 3
+
+
+def _health(rotulo_falha):
+    # GET /health com ate 3 tentativas: a primeira conexao apos o boot pode falhar (ex.: EBUSY no Wokwi).
+    for tentativa in range(1, TENTATIVAS_HEALTH + 1):
+        try:
+            status, _ = https("GET", API_CEOS + "/health")
+            return status
+        except Exception as erro:
+            print(rotulo_falha, repr(erro), "| tentativa", tentativa, "de", TENTATIVAS_HEALTH)
+            if tentativa < TENTATIVAS_HEALTH:
+                time.sleep_ms(2000)
+    return None
+
+
 def autoteste_tls():
     # Precisa FALHAR com a raiz errada; se conectar, a verificacao nao esta ativa -> bloquear credenciais.
     global tls_confiavel
@@ -179,10 +201,8 @@ def autoteste_tls():
         return False
     except Exception:
         pass
-    try:
-        status, _ = https("GET", API_CEOS + "/health")
-    except Exception as erro:
-        print("Falha TLS com a raiz correta:", repr(erro))
+    status = _health("Falha TLS com a raiz correta:")
+    if status is None:
         return False
     if status == 200:
         tls_confiavel = True
@@ -356,10 +376,18 @@ def parear():
         return False
     if DEVICE_ID_LEGADO:
         return parear_com_token()
-    for _ in range(MAX_CODIGOS):
+    codigos = 0
+    falhas_rede = 0
+    while codigos < MAX_CODIGOS and falhas_rede < MAX_FALHAS_REDE_CODIGO:
         resultado = parear_por_codigo()
+        if resultado == "REDE":
+            falhas_rede += 1
+            print("Falha de rede ao pedir o codigo. Nova tentativa", falhas_rede, "de", MAX_FALHAS_REDE_CODIGO)
+            time.sleep_ms(3000)
+            continue
         if resultado != "EXPIRADO":
             return resultado == "PAREADO"
+        codigos += 1
         print("Codigo expirado. Gerando um novo codigo...")
     print("Nenhum codigo foi confirmado. Reinicie a simulacao para tentar de novo.")
     return False
@@ -368,6 +396,8 @@ def parear():
 def parear_por_codigo():
     global token, device_id
     status, dados = chamar("POST", API_CEOS + "/iot/device/claim", descricao_dispositivo())
+    if status is None:
+        return "REDE"
     if status != 201 or not isinstance(dados, dict):
         print("Nao foi possivel solicitar o codigo. HTTP:", status)
         return "FALHA"
