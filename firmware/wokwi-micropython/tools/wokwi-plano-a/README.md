@@ -23,6 +23,14 @@ passa. Não existe nenhum modo sem verificação.
 Validado no Wokwi real (29/11/2026, MicroPython v1.22.0 e v1.28.0, circuito original): `Wi-Fi conectado!`,
 `Horario sincronizado (NTP).`, **`TLS verificado (certificado e hostname).`** e `ASSOCIAR ESTE DISPOSITIVO`.
 
+**Ensaio completo em produção (29/11/2026, v1.22):**
+- associação pela Web;
+- botão verde → `AZURE HTTP: 202`;
+- 4 medições no MongoDB em cerca de 4 s (DHT22 24,0 °C / 40 %, BMP180 24,0 °C / 1013,23 hPa);
+- READ_ONCE recebido pelo ESP32 em cerca de 18 s e `COMPLETED` em cerca de 44 s;
+- ponto de orvalho de 9,56 °C (igual na MathAPI);
+- Desconectar (o Serial mostra `Credencial recusada`) e Remover.
+
 ## Montar o projeto no Wokwi (cerca de 5 minutos)
 
 Use um projeto **novo**, ou uma cópia; não sobrescreva os projetos antigos.
@@ -50,8 +58,10 @@ Use um projeto **novo**, ou uma cópia; não sobrescreva os projetos antigos.
 8. Clique no **botão verde** do circuito para enviar as medições. Os valores vêm dos sensores do Wokwi: clique no
    DHT22 ou no BMP180 para mudar os valores. Espere `AZURE HTTP: 202`.
 
-Se o Wi-Fi do Wokwi falhar (`Wi-Fi indisponivel.`), pare e inicie a simulação de novo. O gateway público
-`Wokwi-GUEST` às vezes demora.
+O firmware tenta o Wi-Fi até 3 vezes, 30 s cada (`Wi-Fi: nova tentativa 2 de 3`). Se ainda assim aparecer
+`Wi-Fi indisponivel.`, pare e inicie a simulação de novo: o gateway público `Wokwi-GUEST` às vezes falha (1 de 2
+simulações no ensaio). O botão verde é lido por interrupção, então um clique normal basta, mesmo enquanto o
+firmware está no meio de uma conexão HTTPS.
 
 Para ver a memória, troque `MEDIR = False` por `MEDIR = True` no carregador. Ele imprime `idf_livre` e
 `maior_bloco` antes e depois de carregar o firmware.

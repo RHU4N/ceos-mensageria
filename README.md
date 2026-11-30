@@ -157,9 +157,19 @@ repositório. Veja [docs/deployment.md](docs/deployment.md) e [docs/troubleshoot
   `ceos_firmware.py`, e um `main.py` pequeno o compila em blocos. A memória fica em cerca de 139 KB.
 - **Validado no Wokwi real (v1.22 e v1.28):** `TLS verificado (certificado e hostname).` e código de associação
   exibido.
-- **Ainda não comprovado:** o fluxo de pareamento e envio pelo Wokwi em produção. O emissor virtual
-  (`sim/esp32_sim.py --producao`) continua como Plano B, já ensaiado em produção.
-- **Wi-Fi:** o `Wokwi-GUEST` às vezes não conecta. Nesse caso, reinicie a simulação.
+- **Comprovado em produção (29/11/2026), Wokwi real com o circuito original:**
+  - código exibido;
+  - associação pela Web;
+  - botão verde → `AZURE HTTP: 202` → fila → MongoDB, com 4 medições;
+  - painel;
+  - READ_ONCE pedido na Web e executado pelo ESP32 (`COMPLETED`);
+  - ponto de orvalho;
+  - desconexão e remoção.
+- **Correções feitas durante o ensaio:**
+  - Wi-Fi com até 3 tentativas de 30 s (PR #21);
+  - botão por interrupção, para que toques não se percam durante um HTTPS de vários segundos (PR #22).
+- **Wi-Fi:** o `Wokwi-GUEST` ainda falha às vezes, mesmo depois das 3 tentativas (1 de 2 simulações no ensaio).
+  Nesse caso, reinicie a simulação. O emissor virtual (`sim/esp32_sim.py --producao`) continua como Plano B.
 - **TLS sem verificação:** a proposta do PR #14 foi encerrada sem merge.
 - **Hardware:** não houve teste com hardware físico. O mesmo limite de memória valeria numa placa com MicroPython.
 
