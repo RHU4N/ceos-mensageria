@@ -61,6 +61,8 @@ MAX_TENTATIVAS = 6
 LIMITE_RESPOSTA = 16384
 MAX_CODIGOS = 3          # codigos gerados por boot antes de desistir
 MAX_FALHAS_REDE_CODIGO = 5   # falhas de rede (sem resposta HTTP) ao pedir o codigo
+WIFI_TENTATIVAS = 3          # conexoes ao Wi-Fi antes de desistir
+WIFI_TIMEOUT_MS = 30000      # espera por tentativa
 
 SENSORES = [
     {"sensorId": "dht22-temperatura", "nome": "Temperatura DHT22", "tipo": "temperatura", "unidade": "C"},
@@ -116,13 +118,23 @@ def conectar_wifi():
     if wifi.isconnected():
         return True
     print("Conectando ao Wi-Fi...")
-    wifi.connect(WIFI_SSID, WIFI_SENHA)
-    inicio = time.ticks_ms()
-    while not wifi.isconnected():
-        if time.ticks_diff(time.ticks_ms(), inicio) > 30000:
-            print("Wi-Fi indisponivel.")
-            return False
-        time.sleep_ms(250)
+    # O gateway Wokwi-GUEST as vezes leva mais de 30 s: ate 3 tentativas, chamando connect de novo.
+    for tentativa in range(1, WIFI_TENTATIVAS + 1):
+        if tentativa > 1:
+            print("Wi-Fi: nova tentativa", tentativa, "de", WIFI_TENTATIVAS)
+            try:
+                wifi.disconnect()
+            except Exception:
+                pass
+        wifi.connect(WIFI_SSID, WIFI_SENHA)
+        inicio = time.ticks_ms()
+        while not wifi.isconnected() and time.ticks_diff(time.ticks_ms(), inicio) <= WIFI_TIMEOUT_MS:
+            time.sleep_ms(250)
+        if wifi.isconnected():
+            break
+    else:
+        print("Wi-Fi indisponivel.")
+        return False
     print("Wi-Fi conectado!")
     print("IP:", wifi.ifconfig()[0])
     return True
