@@ -441,6 +441,55 @@ class TesteRedeETlsVerificado(unittest.TestCase):
         self.assertIn("TLS INSEGURO", saida)
 
 
+def _ler_carregador():
+    with open(os.path.join(FIRMWARE, "tools", "wokwi-plano-a", "main.py"), encoding="utf-8") as f:
+        return f.read()
+
+
+class TesteCarregadorWokwi(unittest.TestCase):
+    """tools/wokwi-plano-a/main.py compila o firmware em blocos; o resultado precisa ser o mesmo firmware."""
+
+    def carregar(self):
+        import shutil, tempfile
+        pasta = tempfile.mkdtemp()
+        try:
+            shutil.copy(os.path.join(FIRMWARE, "main.py"), os.path.join(pasta, "ceos_firmware.py"))
+            fonte = _ler_carregador()
+            self.assertEqual(fonte.count('_G["iniciar"]()'), 1)
+            # Mesmo carregador, sem iniciar o laço infinito do dispositivo; conta os blocos compilados.
+            fonte = fonte.replace('_G["iniciar"]()', "RESULTADO = _G")
+            fonte = fonte.replace('exec("".join(_bloco), _G)', 'exec("".join(_bloco), _G); BLOCOS.append(_tamanho)')
+            ns = {"BLOCOS": []}
+            anterior = os.getcwd()
+            os.chdir(pasta)
+            try:
+                with redirect_stdout(io.StringIO()):
+                    exec(compile(fonte, "carregador", "exec"), ns)
+            finally:
+                os.chdir(anterior)
+            return ns["RESULTADO"], ns["BLOCOS"]
+        finally:
+            shutil.rmtree(pasta, ignore_errors=True)
+
+    def test_blocos_reproduzem_o_mesmo_firmware(self):
+        g, blocos = self.carregar()
+        self.assertGreater(len(blocos), 4)
+        self.assertLess(max(blocos), 9000)  # nenhum bloco perto dos 27 KB do arquivo inteiro
+        nomes_fw = {n for n in dir(fw) if not n.startswith("__")}
+        nomes_carregador = {n for n in g if not n.startswith("__")}
+        self.assertEqual(nomes_fw, nomes_carregador)
+        for nome in ("iniciar", "autoteste_tls", "https", "parear", "enviar_medicao"):
+            self.assertTrue(callable(g[nome]), nome)
+        self.assertEqual(g["RAIZ_CA"], fw.RAIZ_CA)
+        self.assertEqual(g["API_CEOS"], fw.API_CEOS)
+
+    def test_carregador_nao_tem_atalho_de_tls(self):
+        fonte = _ler_carregador()
+        self.assertNotIn("CERT_NONE", fonte)
+        self.assertNotIn("check_hostname", fonte)
+        self.assertIn("MEDIR = False", fonte)
+
+
 @unittest.skipUnless(os.environ.get("CEOS_TLS_REAL") == "1", "defina CEOS_TLS_REAL=1 para testar TLS real")
 class TesteTlsReal(unittest.TestCase):
     """Usa as funcoes TLS do proprio firmware contra os hosts reais (somente GET /health e handshakes)."""

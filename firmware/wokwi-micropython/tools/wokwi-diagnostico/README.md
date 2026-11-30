@@ -43,3 +43,12 @@ abertos nem alterados. O script só faz handshakes TLS e `GET /health`; não usa
 
 O MicroPython verifica a cadeia Azure quando o mbedTLS roda em software. Se o Wokwi falhar nos casos 1 e 2, a
 causa está na emulação do ESP32, não no firmware nem nos certificados.
+
+## Resultado no Wokwi real (29/11/2026)
+
+Executado por navegador automatizado, num projeto novo não salvo:
+
+- **v1.22 e v1.28:** todos os casos deram o resultado esperado, inclusive a cadeia Azure verificada.
+- **Com o heap inflado antes:** os casos RSA-4096 falharam, e o RSA-2048 passou.
+
+A falha do firmware era falta de memória do sistema. Correção em [`../wokwi-plano-a`](../wokwi-plano-a).

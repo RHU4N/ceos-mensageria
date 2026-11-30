@@ -63,35 +63,39 @@ python -u -I sim/esp32_sim.py --producao .                 # demonstração: có
 
 O modo completo **grava dados reais** na conta que confirmar o código (dispositivo, medições, histórico). Use a sua conta de demonstração. Para encerrar o vínculo, use "Desconectar" no CEOS. Os valores dos sensores são fixos: 24,6 °C e 61,3 % no DHT22; 25,1 °C e 1013,25 hPa no BMP180.
 
-## Limitação conhecida no Wokwi e diagnóstico TLS (29/11/2026)
+## Wokwi: falta de memória, não certificado (diagnóstico de 29/11/2026)
 
-Testes feitos no Wokwi em 28/11/2026 (detalhes no PR #14, que foi encerrado sem merge):
+**Sintoma (28/11, PR #14):** colado como `main.py`, o firmware falhava em `Falha TLS com a raiz correta: The
+certificate is not correctly signed by the trusted CA`. Às vezes também falhavam o Wi-Fi ou o HTTPS na v1.28.
 
-| MicroPython no Wokwi | Resultado |
+**Diagnóstico no Wokwi real** (navegador automatizado, projeto novo não salvo, sem credenciais):
+
+| Teste | Resultado |
 |---|---|
-| v1.28.0 (padrão atual) | Nenhum HTTPS funciona, nem sem verificação (`MBEDTLS_ERR_PK_INVALID_PUBKEY`). |
-| v1.22.0 (`"env": "micropython-20231227-v1.22.0"` no `diagram.json`) | O handshake funciona, mas a verificação da cadeia Azure falha (`The certificate is not correctly signed by the trusted CA`), tanto com a DigiCert G2 quanto com a "Microsoft TLS RSA Root G2" como âncora. |
+| `tools/diagnostico_tls.py` (pequeno), v1.22 e v1.28 | Wi-Fi, NTP e **cadeia Azure verificada**; `/health` 200; raiz errada recusada |
+| Mesmo diagnóstico, com o heap do Python inflado antes | Memória do sistema de 139 KB → 84 KB; Azure (RSA-4096) **falha** com "not correctly signed"; Vercel (RSA-2048) passa; depois, `abort()` |
+| Firmware como `main.py` (27 KB) | "not correctly signed" ou Wi-Fi indisponível; com medição, memória do sistema de 144 KB → 82 KB (maior bloco de 55 KB) |
+| Firmware **inalterado** como `ceos_firmware.py` + carregador [`tools/wokwi-plano-a/main.py`](tools/wokwi-plano-a/main.py), v1.22 e v1.28 | memória do sistema em 139 KB (maior bloco de 110 KB); **`TLS verificado (certificado e hostname).`** e código exibido |
 
-A cadeia dos dois hosts Azure é `*.azurewebsites.net` (RSA-2048) → `Microsoft TLS G2 RSA CA OCSP 16/02` (**RSA-4096**) → `Microsoft TLS RSA Root G2` (**RSA-4096**), com certificado cruzado pela DigiCert Global Root G2, tudo em `sha384WithRSAEncryption`. Ela valida no OpenSSL, no CPython e nos testes `TesteTlsReal`. Sem verificação, o handshake na v1.22 funciona, e mesmo assim o mbedTLS confere a assinatura do servidor com a chave RSA-2048 da folha. **Hipótese:** o ESP32 emulado falha ao verificar assinaturas feitas com chaves RSA-4096. Ela ainda não foi comprovada no Wokwi.
+**Causa:** o MicroPython do ESP32 compila o `main.py` inteiro de uma vez. Para cerca de 27 KB, o heap do Python cresce
+tomando memória do ESP-IDF, e essa memória não volta. O mbedTLS e o Wi-Fi alocam dessa mesma memória, e a
+verificação RSA-4096/SHA-384 da cadeia Azure falha por falta dela; o mbedTLS relata isso como "not correctly
+signed". Não é defeito do emulador nem da cadeia, e uma placa física com o mesmo MicroPython teria o mesmo
+limite. A hipótese anterior, de RSA-4096 não suportado pelo emulador, foi descartada.
 
-**Diagnóstico para rodar uma vez no Wokwi:** `tools/diagnostico_tls.py` (colar como `main.py` numa **cópia** do projeto, com o MicroPython v1.22.0 fixado). Ele não usa credenciais: faz só handshakes e `GET /health`, testando cinco casos com verificação obrigatória:
+**Correção:** [`tools/wokwi-plano-a`](tools/wokwi-plano-a), com o passo a passo. O firmware não muda, a verificação
+TLS continua obrigatória, e não há modo sem verificação. O teste `TesteCarregadorWokwi` garante que a compilação
+em blocos produz exatamente as mesmas funções e constantes do firmware.
 
-1. Azure LoginAPI com âncora DigiCert G2;
-2. Azure Function com âncora DigiCert G2;
-3. Vercel (`ceos-puce.vercel.app`) com âncora no intermediário GTS WR1, que usa somente RSA-2048/SHA-256;
-4. Vercel com âncora GTS Root R1 (RSA-4096);
-5. caso negativo com uma raiz não relacionada, que precisa falhar.
-
-Se os casos 1, 2 e 4 falharem e o 3 passar, a causa é o RSA-4096 no emulador. A rota segura seria então o ESP32 falar com o CEOS pela Vercel (o rewrite `/api/login/*` já existe; a ingestão precisaria de um rewrite novo), sempre com verificação. No CPython, os cinco casos dão o resultado esperado.
-
-**Decisão:** o firmware **não tem modo sem verificação TLS**. Se o certificado não puder ser verificado, ele não envia credenciais. Para a apresentação, a alternativa validada é o emissor virtual acima. O projeto Wokwi fica preservado, com esta limitação documentada.
+O diagnóstico [`tools/diagnostico_tls.py`](tools/diagnostico_tls.py) e o passo a passo de
+[`tools/wokwi-diagnostico`](tools/wokwi-diagnostico) continuam disponíveis.
 
 ## Roteiro manual da demonstração (Wokwi real)
 
 Pré-requisito: conta CEOS própria. Não é preciso cadastrar o dispositivo antes.
 
-1. No projeto **480648856075158529**, substituir o conteúdo de `main.py` por este arquivo e **apagar `config_ceos.py`** (com um `DEVICE_ID` real o firmware entra no modo legado de token). Não alterar `diagram.json` nem `bmp180.py`.
-2. Iniciar a simulação. No Serial, esperar `Wi-Fi conectado!`, `Horario sincronizado (NTP).` e **`TLS verificado (certificado e hostname).`** — se aparecer `TLS INSEGURO` ou `Falha TLS`, **parar**. **No Wokwi atual (29/11/2026) este passo falha com `Falha TLS com a raiz correta`; ver a seção de limitação acima.**
+1. Montar o projeto conforme [`tools/wokwi-plano-a`](tools/wokwi-plano-a): carregador em `main.py`, este firmware **inalterado** em `ceos_firmware.py`, mais `bmp180.py` e o circuito original. **Sem `config_ceos.py`**: com um `DEVICE_ID` real, o firmware entra no modo legado de token. Colar o firmware direto como `main.py` esgota a memória do ESP32 e faz o TLS falhar.
+2. Iniciar a simulação. No Serial, esperar `Wi-Fi conectado!`, `Horario sincronizado (NTP).` e **`TLS verificado (certificado e hostname).`** — se aparecer `TLS INSEGURO` ou `Falha TLS`, **parar**. Com o carregador, este passo foi aprovado no Wokwi real em 29/11/2026 (v1.22 e v1.28).
 3. O Serial mostra **ASSOCIAR ESTE DISPOSITIVO** e um código como `K7P4-QX9M`. No CEOS (Vercel ou app), **Meu IoT → Adicionar dispositivo**, digitar o código, conferir modelo e sensores e confirmar (**Novo dispositivo**, ou **Reconectar** um existente para manter o histórico). Esperado no Serial: `ASSOCIADO COM SUCESSO!` e `DISPOSITIVO PRONTO!`. Se o código expirar (10 min), o firmware gera outro, até 3 vezes.
 4. Ajustar os sensores no Wokwi (ex.: 24,16 °C / 60,16 %) e **pressionar o botão verde**. Esperado: 4 leituras no Serial, `AZURE HTTP: 202` e o `EventId`.
 5. **202 não é persistência.** No CEOS, abrir o painel do dispositivo e confirmar as 4 medições com o mesmo horário; o cartão do dispositivo mostra **Conectado**.
