@@ -98,6 +98,7 @@ wifi = None
 sensor_dht = None
 sensor_bmp = None
 botao = None
+toque_registrado = False  # setado pela interrupcao do botao; consumido no laco
 
 
 def iniciar_hardware():
@@ -108,6 +109,26 @@ def iniciar_hardware():
     i2c = SoftI2C(sda=Pin(21), scl=Pin(22), freq=100000)
     sensor_bmp = BMP180(i2c)
     botao = Pin(5, Pin.IN, Pin.PULL_UP)
+    # Interrupcao na borda de descida: um toque curto durante um HTTPS demorado (varios segundos no
+    # Wokwi) nao se perde. Sem suporte a IRQ (simuladores), o laco continua lendo o pino.
+    try:
+        botao.irq(trigger=Pin.IRQ_FALLING, handler=_ao_tocar)
+    except Exception:
+        pass
+
+
+def _ao_tocar(_pino):
+    # Executa no contexto da interrupcao: so marca o toque (sem alocar memoria nem imprimir).
+    global toque_registrado
+    toque_registrado = True
+
+
+def toque_pendente():
+    global toque_registrado
+    if toque_registrado:
+        toque_registrado = False
+        return True
+    return False
 
 
 # ==========================================
@@ -627,7 +648,8 @@ def laco():
     while True:
         agora = time.ticks_ms()
         estado = botao.value()
-        if estado_anterior == 1 and estado == 0 and time.ticks_diff(agora, ultimo_toque) > 300:
+        tocou = toque_pendente() or (estado_anterior == 1 and estado == 0)
+        if tocou and time.ticks_diff(agora, ultimo_toque) > 300:
             ultimo_toque = agora
             print("")
             print("BOTAO VERDE PRESSIONADO!")

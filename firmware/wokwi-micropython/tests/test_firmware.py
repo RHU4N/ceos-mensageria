@@ -526,6 +526,43 @@ class TesteWifiRetentativas(unittest.TestCase):
         self.assertIn("Wi-Fi indisponivel.", saida.getvalue())
 
 
+class TesteBotaoInterrupcao(unittest.TestCase):
+    """O toque é registrado por IRQ e não se perde durante um HTTPS demorado."""
+
+    class PinComIrq:
+        IN = 0; PULL_UP = 1; IRQ_FALLING = 2
+        def __init__(self, *_a, **_k): self.v, self.handler, self.trigger = 1, None, None
+        def value(self): return self.v
+        def irq(self, trigger=None, handler=None): self.trigger, self.handler = trigger, handler
+
+    def setUp(self):
+        self.pin_original = fw.Pin
+        fw.Pin = self.PinComIrq
+        fw.toque_registrado = False
+        fw.iniciar_hardware()
+
+    def tearDown(self):
+        fw.Pin = self.pin_original
+        fw.toque_registrado = False
+        fw.iniciar_hardware()
+
+    def test_irq_registrada_na_borda_de_descida(self):
+        self.assertIs(fw.botao.handler, fw._ao_tocar)
+        self.assertEqual(fw.botao.trigger, self.PinComIrq.IRQ_FALLING)
+
+    def test_toque_durante_operacao_fica_pendente_ate_o_laco_consumir(self):
+        self.assertFalse(fw.toque_pendente())
+        fw.botao.handler(fw.botao)          # toque curto enquanto o laço estava ocupado
+        fw.botao.v = 1                      # já foi solto quando o laço volta a olhar o pino
+        self.assertTrue(fw.toque_pendente())
+        self.assertFalse(fw.toque_pendente())  # consumido uma única vez
+
+    def test_sem_suporte_a_irq_continua_por_leitura_do_pino(self):
+        fw.Pin = self.pin_original  # dublê sem irq(): não deve quebrar a inicialização
+        fw.iniciar_hardware()
+        self.assertFalse(hasattr(fw.botao, "handler"))
+
+
 @unittest.skipUnless(os.environ.get("CEOS_TLS_REAL") == "1", "defina CEOS_TLS_REAL=1 para testar TLS real")
 class TesteTlsReal(unittest.TestCase):
     """Usa as funcoes TLS do proprio firmware contra os hosts reais (somente GET /health e handshakes)."""
