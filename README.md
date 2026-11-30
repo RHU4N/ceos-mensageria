@@ -123,7 +123,7 @@ Resultados em 29/11/2026:
 - integração local aprovada: idempotência, retentativa após `503`, fila poison após 5 tentativas,
   reprocessamento, contrato legado, fluxo v2 e isolamento multiusuário;
 - E2E do firmware aprovado;
-- firmware: 35 testes (os 5 de TLS real são pulados por padrão; com `CEOS_TLS_REAL=1`, 31/31 contra a produção,
+- firmware: 38 testes (os 5 de TLS real são pulados por padrão; com `CEOS_TLS_REAL=1`, 31/31 contra a produção,
   só com handshakes e `GET /health`).
 
 O workflow `CI - Mensageria CEOS` executa os jobs `firmware-contract`, `unit` e `integration` em cada push e
