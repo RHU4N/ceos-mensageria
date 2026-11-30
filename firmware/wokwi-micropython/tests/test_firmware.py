@@ -490,6 +490,42 @@ class TesteCarregadorWokwi(unittest.TestCase):
         self.assertIn("MEDIR = False", fonte)
 
 
+class TesteWifiRetentativas(unittest.TestCase):
+    """O gateway Wokwi-GUEST pode passar de 30 s: o firmware tenta 3 vezes antes de desistir."""
+
+    class WlanLenta:
+        def __init__(self, conecta_na):
+            self.conecta_na, self.chamadas, self.ok = conecta_na, 0, False
+        def isconnected(self): return self.ok
+        def connect(self, *_):
+            self.chamadas += 1
+            self.ok = self.chamadas >= self.conecta_na
+        def disconnect(self): self.ok = False
+        def ifconfig(self): return ("10.10.0.2",)
+
+    def setUp(self):
+        self.wifi_original, self.timeout_original = fw.wifi, fw.WIFI_TIMEOUT_MS
+        fw.WIFI_TIMEOUT_MS = 30  # ms, para o teste não esperar 30 s
+
+    def tearDown(self):
+        fw.wifi, fw.WIFI_TIMEOUT_MS = self.wifi_original, self.timeout_original
+
+    def test_conecta_na_segunda_tentativa(self):
+        fw.wifi = self.WlanLenta(conecta_na=2)
+        with redirect_stdout(io.StringIO()) as saida:
+            self.assertTrue(fw.conectar_wifi())
+        self.assertEqual(fw.wifi.chamadas, 2)
+        self.assertIn("nova tentativa 2 de 3", saida.getvalue())
+        self.assertIn("Wi-Fi conectado!", saida.getvalue())
+
+    def test_desiste_apos_tres_tentativas(self):
+        fw.wifi = self.WlanLenta(conecta_na=99)
+        with redirect_stdout(io.StringIO()) as saida:
+            self.assertFalse(fw.conectar_wifi())
+        self.assertEqual(fw.wifi.chamadas, fw.WIFI_TENTATIVAS)
+        self.assertIn("Wi-Fi indisponivel.", saida.getvalue())
+
+
 @unittest.skipUnless(os.environ.get("CEOS_TLS_REAL") == "1", "defina CEOS_TLS_REAL=1 para testar TLS real")
 class TesteTlsReal(unittest.TestCase):
     """Usa as funcoes TLS do proprio firmware contra os hosts reais (somente GET /health e handshakes)."""
