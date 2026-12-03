@@ -175,6 +175,10 @@ repositório. Veja [docs/deployment.md](docs/deployment.md) e [docs/troubleshoot
 
 ## Documentação
 
+- **Para quem usa o CEOS:** [Meu IoT: guia de uso](docs/GUIA_IOT_USUARIO.md) (simulador, ESP32, estados,
+  reconexão e problemas comuns, sem detalhes técnicos).
+- [ESP32 físico: Wi-Fi, associação e credencial após reiniciar](docs/ESP32_PROVISIONAMENTO.md) (registro de
+  decisão e pendências).
 - [Arquitetura](docs/architecture.md), [contrato de eventos](docs/event-contract.md) e
   [integração com o backend](docs/backend-integration.md).
 - [Retentativas, poison e idempotência](docs/reliability.md).
