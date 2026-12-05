@@ -5,7 +5,7 @@
   "description": "Azure Functions Node.js v4 - Wokwi -> Azure Queue Storage",
   "main": "src/functions/*.js",
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node scripts/run-tests.cjs",
     "start": "func start",
     "lint": "node scripts/check-js.cjs",
     "test:integration": "node test/integration/azure-runtime.cjs",
