@@ -136,7 +136,7 @@ async function run() {
   const requestId = req.body.data.requestId;
   await until(async () => (await models.ReadRequest.findOne({ requestId }))?.status === "COMPLETED", "leitura COMPLETED", 60000);
   assert.match(fwLog, /READ_ONCE recebido/);
-  assert.match(fwLog, /AZURE HTTP: 202/);
+  assert.match(fwLog, /NUVEM HTTP: 202/);
   const n1 = await Measurement.countDocuments({ deviceId });
   assert.equal(n1, 4, "4 medições (DHT22 temp/umidade, BMP180 temp/pressão)");
   ok("leitura pedida no painel: firmware recebeu READ_ONCE, Azure respondeu 202, fila processou, 4 medições gravadas, pedido COMPLETED");
