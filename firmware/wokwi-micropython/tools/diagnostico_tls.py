@@ -40,8 +40,8 @@ ISRG_X1 = "MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAwTzELM
 
 CASOS = (
     # (descricao, host, caminho, ancora, deve_passar)
-    ("1 Azure LoginAPI  | ancora DigiCert G2 (cadeia RSA-4096/SHA-384)", "loginapi-ceos.azurewebsites.net", "/health", DIGICERT_G2, True),
-    ("2 Azure Function  | ancora DigiCert G2 (cadeia RSA-4096/SHA-384)", "func-ceos-iot-v0kc1f.azurewebsites.net", None, DIGICERT_G2, True),
+    ("1 Azure LoginAPI  | ancora DigiCert G2 (cadeia RSA-4096/SHA-384)", "ceos-loginapi.vercel.app", "/health", DIGICERT_G2, True),
+    ("2 Azure Function  | ancora DigiCert G2 (cadeia RSA-4096/SHA-384)", "ceos-iot.vercel.app", None, DIGICERT_G2, True),
     ("3 Vercel CEOS     | ancora GTS WR1 (somente RSA-2048/SHA-256)", "ceos-puce.vercel.app", "/api/login/health", GTS_WR1, True),
     ("4 Vercel CEOS     | ancora GTS Root R1 (RSA-4096)", "ceos-puce.vercel.app", None, GTS_ROOT_R1, True),
     ("5 NEGATIVO Vercel | raiz nao relacionada (ISRG X1): precisa FALHAR", "ceos-puce.vercel.app", None, ISRG_X1, False),

@@ -7,3 +7,8 @@ scripts/
 local.settings*.json
 .env*
 coverage/
+.vercel/
+api/
+public/
+vercel.json
+.vercelignore

@@ -6,9 +6,9 @@
 #define CEOS_PRIVATE_TRANSPORT false
 #define CEOS_PERIOD_MS 60000UL
 #define CEOS_LEGACY_MODE false
-#define CEOS_API "https://loginapi-ceos.azurewebsites.net"
-#define CEOS_INGRESS "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/iot/measurements"
-#define CEOS_LEGACY_URL "https://func-ceos-iot-v0kc1f.azurewebsites.net/api/registrar-leitura"
+#define CEOS_API "https://ceos-loginapi.vercel.app"
+#define CEOS_INGRESS "https://ceos-iot.vercel.app/api/iot/measurements"
+#define CEOS_LEGACY_URL "https://ceos-iot.vercel.app/api/registrar-leitura"
 #define CEOS_LEGACY_FUNCTION_KEY ""
 #define CEOS_DEVICE_ID "REPLACE_WITH_GENERATED_DEVICE_ID"
 #define CEOS_PROVISIONING_TOKEN ""
