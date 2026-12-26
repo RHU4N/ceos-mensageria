@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --omit=dev --ignore-scripts --no-audit --no-fund",
+  "outputDirectory": "public",
+  "functions": {
+    "api/iot/measurements.mjs": { "maxDuration": 60 },
+    "api/registrar-leitura.mjs": { "maxDuration": 60 },
+    "api/queues/processar-medicao.mjs": {
+      "maxDuration": 150,
+      "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "ceos-iot-medicoes", "maxConcurrency": 1 }]
+    }
+  }
+}

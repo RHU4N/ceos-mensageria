@@ -60,3 +60,5 @@ terraform.rc
 firmware/wokwi-micropython/config_ceos.py
 __pycache__/
 *.pyc
+# Vercel CLI: vínculo local do projeto
+.vercel/

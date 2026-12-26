@@ -111,8 +111,8 @@ if PRODUCAO:
 
 fw.INTERVALO_COMANDOS_MS = 2000  # acelera a consulta de comandos (10 s no Wokwi)
 DESTINOS = {
-    "https://loginapi-ceos.azurewebsites.net": BACKEND,
-    "https://func-ceos-iot-v0kc1f.azurewebsites.net": FUNCAO,
+    "https://ceos-loginapi.vercel.app": BACKEND,
+    "https://ceos-iot.vercel.app": FUNCAO,
 }
 
 def https_local(metodo, url, corpo=None, autenticado=False):

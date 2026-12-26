@@ -577,18 +577,18 @@ class TesteTlsReal(unittest.TestCase):
 
     def test_raiz_errada_e_rejeitada(self):
         with self.assertRaises(Exception):
-            fw._conectar("loginapi-ceos.azurewebsites.net", binascii.a2b_base64(fw.CA_ERRADA_B64))
+            fw._conectar("ceos-loginapi.vercel.app", binascii.a2b_base64(fw.CA_ERRADA_B64))
 
     def test_hostname_errado_e_rejeitado(self):
         import socket, ssl
-        ai = socket.getaddrinfo("loginapi-ceos.azurewebsites.net", 443, 0, socket.SOCK_STREAM)[0]
+        ai = socket.getaddrinfo("ceos-loginapi.vercel.app", 443, 0, socket.SOCK_STREAM)[0]
         s = socket.socket(ai[0], ai[1], ai[2]); s.settimeout(15); s.connect(ai[-1])
         with self.assertRaises(ssl.SSLError):
             fw._abrir_tls(s, "ceos-hostname-errado.example.com", fw.RAIZ_CA)
         s.close()
 
     def test_function_v2_tambem_valida_com_a_mesma_raiz(self):
-        s = fw._conectar("func-ceos-iot-v0kc1f.azurewebsites.net", fw.RAIZ_CA)
+        s = fw._conectar("ceos-iot.vercel.app", fw.RAIZ_CA)
         s.close()
 
     def test_health_real_por_https_verificado(self):
