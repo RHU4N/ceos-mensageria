@@ -1,6 +1,14 @@
 # Firmware Wokwi MicroPython v2.2 (ESP32 + DHT22 + BMP180)
 
-Fluxo: **Wokwi ESP32 → Function `func-ceos-iot-v0kc1f` (`/api/iot/measurements`, v2) → fila `ceos-iot-medicoes` → Consumer → LoginAPI → MongoDB Atlas → CEOS (Vercel)**.
+Fluxo atual (desde 26/12/2026): **Wokwi ESP32 → `ceos-iot.vercel.app/api/iot/measurements` → Vercel Queues → consumidor → LoginAPI → MongoDB Atlas → CEOS**.
+
+## Atualizar o projeto Wokwi em uso
+
+No projeto [482083225679215617](https://wokwi.com/projects/482083225679215617), entre com a conta dona, abra
+**`ceos_firmware.py`**, substitua todo o conteúdo pelo [`main.py`](main.py) desta pasta e salve. **Não** altere o
+`main.py` do Wokwi: ele é o carregador que evita falta de memória na verificação TLS. A raiz fixada agora é a
+GTS Root R1. Este procedimento foi executado no simulador em 26/12/2026, sem salvar o projeto: TLS, associação
+por código, botão verde e leitura sob demanda funcionaram. As seções abaixo que citam Azure são históricas.
 
 ## v2.2 — associação por código (sem tokens para o usuário)
 
